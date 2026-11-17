@@ -101,3 +101,48 @@ labeller, not two people: it checks the rules' blind spots but is not human agre
 **Status.** The reranker is switched on for the live site (`RERANK_MODEL` in `.env`, 15 Nov): first search after a
 restart about 4 s (loads the model), then about 0.25-0.45 s for the searches that use it.
 
+
+## Multi-query + HyDE (RAG-Fusion): measured, not adopted (17 Nov 2026)
+
+**What was tried.** For each question, an AI model (Gemini 3.5 Flash Lite) writes 2 other wordings of the search (one
+English, one Khmer: "kuy teav" -> "rice noodle soup", "គុយទាវ") and one made-up sentence describing an ideal place
+(HyDE). Each wording is scored like the question (BM25 + embeddings + menu), the HyDE sentence by embeddings only, and
+the ranked lists are merged with reciprocal rank fusion (k = 60). Guards: the conditions (price, area, open now, near)
+always come from the user's own words; the other wordings can only add matching places when the question alone finds 1
+to 4; place names and "near" questions skip it. With the reranker, the wordings only add candidates: the reranker reads
+the question's own top 10 and the merged top 10 together (`FUSION_AS_CANDIDATES`). The user's own wording counts 5 times
+in the merge (`FUSION_MAIN_WEIGHT`; 2 / 3 / 5 gave nDCG@5 0.913 / 0.918 / 0.919, chosen on the same questions).
+The wordings for the evaluation questions are saved in `data/eval/expansions.json` (142 of 160 have them; the others are
+"near" or place-name questions, which skip the step).
+
+**Results** (`results/eval_results*.csv`, nDCG@5 with 95% interval; paired = per-question difference to hybrid + reranker):
+
+| | 160 questions, word-rule labels | 79 questions, second-opinion labels |
+|---|---|---|
+| Hybrid | 0.886 (0.85-0.92) | 0.883 (0.82-0.93) |
+| Hybrid + multi-query + HyDE (no reranker) | 0.892 (0.85-0.93) | 0.824 (0.77-0.88) |
+| **Hybrid + reranker (as shipped)** | **0.922** (0.89-0.95) | **0.915** (0.86-0.96) |
+| + multi-query | 0.922, paired +0.000 [-0.003, +0.003] | 0.894, paired **-0.021** [-0.039, -0.006] |
+| + HyDE | 0.920, paired -0.002 [-0.005, +0.000] | 0.887, paired **-0.028** [-0.046, -0.011] |
+| + both (+ search again when nothing is found) | 0.920, paired -0.002 [-0.006, +0.002] | 0.873, paired **-0.042** [-0.064, -0.022] (17 worse, 2 better) |
+
+**Reading.** On the word-rule labels nothing changes (the reranker already puts the same places first). On the
+second-opinion labels, which do not come from the same word rules as BM25, both techniques make the ranking worse, and
+the interval clears zero. Looking at the losses: the AI's wordings drift. "grilled fish" got a made-up HyDE place with
+Mekong fish, rice noodles and tamarind sauce, which pulled general seafood places above the shops called "Grilled Fish";
+the Khmer wording of "fine dining" was garbled Khmer; a HyDE sentence named a real restaurant although told not to.
+Our documents are short, keyword-rich place listings, and the hybrid already expands the query with English/Khmer
+synonyms (`expand_query`), so the main thing HyDE and multi-query add elsewhere (a document-like query, other words for
+the same need) is already there, and the AI's extra details are noise. Without the reranker HyDE does help a little
+(MRR 0.930 -> 0.941 on the first set), consistent with the reranker doing the same job better.
+
+**Decision.** Off by default (`RAG_FUSION=0`, `RAG_HYDE=0`): no gain, a measurable loss on the fairer labels, and an AI
+call per search (1-2 s, and the free Gemini quota: the first evaluation run hit 429 "quota exceeded" on 118 of 160
+calls). The code stays, with tests (`tests/test_chatbot.py::TestFusion`), so it can be switched on and measured again,
+e.g. with a better prompt or a stronger model. **Caveats:** the weight 5 was picked on the same questions (it only
+moves the result towards the plain search); the AI's wordings change between runs, so the saved file is one sample.
+
+**Search again when nothing is found (adopted).** `search_with_retry`: when the conditions leave no place, they are
+dropped one at a time (open now, open late, price, rating, never the area) and the answer says so; when the words match
+nothing, an AI wording that names a known dish is searched. No evaluation question returns nothing, so it does not
+change the numbers above; it is tested on "amok open now" at 3:30 am, "sushi under $1" and an unknown word.

@@ -172,6 +172,14 @@ export interface DemoSteps {
   retrieve_ms: number;
   generate_ms: number;
   prompt_chars: number;
+  /** multi-query + HyDE: other wordings of the search and a made-up ideal place, written by the AI */
+  variants?: string[];
+  hyde?: string;
+  /** the ranked lists were merged with reciprocal rank fusion */
+  fused?: boolean;
+  expand_ms?: number;
+  /** what the search changed to find places ("Nothing matched open now, so I left that out."), or null */
+  retry?: string | null;
 }
 
 export interface ScoredRow {

@@ -1,10 +1,10 @@
-,questions,P@5,P@5,P@5,P@5,P@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5
-method,,BM25 + fuzzy,Embeddings,Hybrid,Hybrid (no filters),Hybrid + reranker,BM25 + fuzzy,Embeddings,Hybrid,Hybrid (no filters),Hybrid + reranker
-kind,,,,,,,,,,,
-area,12,0.8,0.37,0.95,0.35,0.97,0.83,0.4,0.95,0.35,0.98
-dish,24,0.68,0.66,0.78,0.78,0.83,0.69,0.68,0.83,0.83,0.87
-dish_kh,13,0.86,0.08,0.82,0.82,0.91,0.95,0.09,0.83,0.83,0.9
-meaning,8,0.68,0.9,0.78,0.78,0.8,0.7,0.93,0.81,0.81,0.81
-named,10,0.8,0.46,0.84,0.84,0.84,0.94,0.51,0.97,0.97,0.97
-near,5,0.12,0.28,0.96,0.12,0.96,0.11,0.25,1.0,0.1,1.0
-typo,7,0.83,0.46,0.91,0.91,0.91,0.83,0.48,0.94,0.94,0.93
+,questions,P@5,P@5,P@5,P@5,P@5,P@5,P@5,P@5,P@5,P@5,P@5,P@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5,nDCG@5
+method,,BM25 + fuzzy,Embeddings,Hybrid,Hybrid (no filters),Hybrid + HyDE,Hybrid + multi-query,Hybrid + multi-query + HyDE,Hybrid + reranker,Hybrid + reranker + HyDE,Hybrid + reranker + multi-query,Hybrid + reranker + multi-query + HyDE,Reranker + multi-query + HyDE + retry,BM25 + fuzzy,Embeddings,Hybrid,Hybrid (no filters),Hybrid + HyDE,Hybrid + multi-query,Hybrid + multi-query + HyDE,Hybrid + reranker,Hybrid + reranker + HyDE,Hybrid + reranker + multi-query,Hybrid + reranker + multi-query + HyDE,Reranker + multi-query + HyDE + retry
+kind,,,,,,,,,,,,,,,,,,,,,,,,,
+area,12,0.8,0.37,0.95,0.35,0.92,0.93,0.88,0.97,0.92,0.95,0.93,0.93,0.83,0.4,0.95,0.35,0.95,0.95,0.92,0.98,0.94,0.97,0.95,0.95
+dish,24,0.68,0.66,0.78,0.78,0.78,0.72,0.7,0.83,0.77,0.82,0.74,0.74,0.7,0.68,0.83,0.83,0.83,0.76,0.76,0.87,0.83,0.86,0.8,0.8
+dish_kh,13,0.83,0.08,0.8,0.8,0.77,0.8,0.74,0.91,0.88,0.91,0.88,0.88,0.92,0.09,0.82,0.82,0.79,0.82,0.76,0.9,0.87,0.9,0.87,0.87
+meaning,8,0.68,0.9,0.78,0.78,0.78,0.62,0.7,0.8,0.8,0.72,0.78,0.78,0.7,0.93,0.81,0.81,0.82,0.65,0.71,0.81,0.81,0.75,0.79,0.79
+named,10,0.8,0.46,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.94,0.51,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99
+near,5,0.12,0.28,0.96,0.12,0.96,0.96,0.96,0.96,0.96,0.96,0.96,0.96,0.11,0.25,1.0,0.1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+typo,7,0.83,0.46,0.91,0.91,0.8,0.83,0.74,0.91,0.89,0.83,0.86,0.86,0.83,0.48,0.94,0.94,0.82,0.83,0.76,0.93,0.91,0.84,0.86,0.86

@@ -150,11 +150,39 @@ or new search) always uses the default model when it is available; the chosen mo
 (nDCG@5 0.885 → 0.923 on 160 questions, see `docs/embedding-experiments.md`). It is off by default; set
 `RERANK_MODEL=BAAI/bge-reranker-v2-m3` in `.env` (2.2 GB download once, about 0.2 s more per search, not used for "near me").
 
+**Search again when nothing is found (always on):** if the conditions leave no place ("amok open now" at 3 am, "sushi
+under $1"), the search drops them one at a time (open now, then price, then rating) and says so ("Nothing matched open
+now, so I left that out."). If the words themselves match nothing, it tries the AI's other wording when that names a
+dish we know. The area the user named is never dropped.
+
+**Multi-query + HyDE (RAG-Fusion, measured, off by default):** the AI writes 2 other wordings of a search and a made-up
+"ideal place" sentence; each is searched and the lists are merged with reciprocal rank fusion (the chat's planning call
+writes them, so no extra call there). On our questions they did not beat hybrid + reranker and lost on the
+second-opinion labels (see `docs/embedding-experiments.md`), so they are off. To try them: `RAG_FUSION=1` and/or
+`RAG_HYDE=1` in `.env`; the demo page then shows the wordings.
+
+**RAG level:** `docs/rag-level.md` says which RAG techniques the app uses, how each is measured, and what is left.
+
+## Evaluation
+
+```bash
+venv/bin/python scrapers/eval_run.py --rerank BAAI/bge-reranker-v2-m3 --fusion   # retrieval: P@5, Recall@5, MRR, nDCG@5
+venv/bin/python scrapers/eval_run.py --queries data/eval/queries_llm.csv --tag llm --rerank BAAI/bge-reranker-v2-m3 --fusion
+venv/bin/python scrapers/eval_generation.py                                      # answers: faithfulness + relevance
+```
+
+`eval_run.py` scores 160 questions (`data/eval/queries.csv`, word-rule labels) or 79 (`queries_llm.csv`, labels by an AI
+model) for each method, with 95% bootstrap intervals, into `results/eval_results*.csv`. `--fusion` adds multi-query,
+HyDE and the full live search; the AI's wordings are saved in `data/eval/expansions.json`, so re-runs need no AI.
+`eval_generation.py` grades the AI's answers with a stronger model as judge (the RAGAS idea): each factual claim is
+checked against the place data the bot was given (faithfulness) and the answer is rated for how well it answers the
+question (relevance), for the 160 search answers and 40 follow-up answers, into `results/eval_generation*.csv`.
+
 ## Tests
 
 ```bash
 venv/bin/pip install pytest
-venv/bin/python -m pytest tests -q                  # 130 end-to-end tests (~1–2 min; Gemini and OpenStreetMap need internet)
+venv/bin/python -m pytest tests -q                  # ~270 end-to-end tests (~5 min; Gemini and OpenStreetMap need internet)
 venv/bin/python -m pytest tests -q -m "not network" # offline ones only
 ```
 

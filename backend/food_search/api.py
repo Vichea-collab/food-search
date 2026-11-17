@@ -869,7 +869,7 @@ async def ask(body: DemoAskRequest, request: Request):
             "matched": len(results),
             "total": len(search.df),
             "top_k": min(TOP_K, len(results)),
-            "method": attrs.get("method", "-"),
+            "method": attrs.get("method", "-").split(" + fusion")[0],      # the merge is shown as "fused" below
             "geocoded": bool(out["origin"] and out["origin"]["kind"] in ("place", "not_found")),
             "retrieve_ms": out["timing"]["retrieve_ms"],
             "generate_ms": out["timing"]["generate_ms"],

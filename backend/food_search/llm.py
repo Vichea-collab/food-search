@@ -444,7 +444,8 @@ def keep_expansion(query, exp) -> dict:
     """Checks what the AI wrote and keeps it for this search (the chat's plan writes it, the search reads it, and
     "more" finds the same places again)."""
     variants = [" ".join(str(v).split())[:80] for v in (exp or {}).get("variants") or [] if isinstance(v, str)]
-    variants = [v for v in dict.fromkeys(variants) if v and v.lower() != (query or "").lower()][:2]
+    own = {(query or "").lower(), expansion_key(query).lower()}
+    variants = [v for v in dict.fromkeys(variants) if v and v.lower() not in own][:2]
     hyde = " ".join(str((exp or {}).get("hyde") or "").split())[:300]
     clean = {"variants": variants if RAG_FUSION else [], "hyde": hyde if RAG_HYDE else ""}
     key = expansion_key(query)
@@ -720,9 +721,10 @@ def build_plan_prompt(message, history, places) -> str:
         '"any open now?" becomes "coffee open now near me". For the other actions "query" is "".\n'
         'For "followup", "places": the numbers of the places the message is about, or [] if it is about all of them '
         "or it is unclear.\n"
-        'For "search", also write, for the food of "query" (for the other actions [] and ""):\n' + EXPAND_RULES +
-        'Reply with JSON only: {"action": "followup" | "search" | "chat", "query": "...", "places": [1], '
-        '"variants": ["...", "..."], "hyde": "..."}'
+        + (('For "search", also write, for the food of "query" (for the other actions [] and ""):\n' + EXPAND_RULES +
+            'Reply with JSON only: {"action": "followup" | "search" | "chat", "query": "...", "places": [1], '
+            '"variants": ["...", "..."], "hyde": "..."}') if RAG_FUSION or RAG_HYDE else
+           'Reply with JSON only: {"action": "followup" | "search" | "chat", "query": "...", "places": [1]}')
     )
 
 

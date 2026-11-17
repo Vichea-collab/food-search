@@ -4,3 +4,10 @@ Embeddings,0.481,0.081,0.576,0.491
 Hybrid (no filters),0.74,0.18,0.819,0.762
 Hybrid,0.86,0.212,0.93,0.886
 Hybrid + reranker,0.89,0.219,0.959,0.922
+Hybrid + multi-query,0.857,0.207,0.922,0.882
+Hybrid + HyDE,0.86,0.21,0.941,0.888
+Hybrid + multi-query + HyDE,0.866,0.208,0.93,0.892
+Hybrid + reranker + multi-query,0.891,0.22,0.956,0.922
+Hybrid + reranker + HyDE,0.888,0.219,0.959,0.92
+Hybrid + reranker + multi-query + HyDE,0.889,0.22,0.956,0.92
+Reranker + multi-query + HyDE + retry,0.889,0.22,0.956,0.92

@@ -8,10 +8,13 @@ export function Pipeline({ result, total, topK }: { result: DemoAskResponse | nu
   let bodies: ReactNode[];
   if (!result) {
     bodies = [
-      <p className="demo-muted">Finds the search words and conditions such as open now, an area or near CADT.</p>,
       <p className="demo-muted">
-        BM25 keywords and multilingual embeddings rank {total ? `all ${total.toLocaleString()}` : "all the"} places; the
-        best {topK} go to the model.
+        Finds the search words and conditions such as open now, an area or near CADT.
+      </p>,
+      <p className="demo-muted">
+        BM25 keywords and multilingual embeddings rank {total ? `all ${total.toLocaleString()}` : "all the"} places and a
+        reranker orders the best; the top {topK} go to the model. Nothing found: the search tries again with fewer
+        conditions.
       </p>,
       <p className="demo-muted">The AI model writes one or two sentences using only those {topK} rows.</p>,
     ];
@@ -25,9 +28,26 @@ export function Pipeline({ result, total, topK }: { result: DemoAskResponse | nu
           {s.filters.length ? s.filters.map((f) => <span key={f} className="demo-chip">{f}</span>) : <span className="demo-muted">none</span>}
         </p>
         <p className="demo-muted">Language: {s.lang === "kh" ? "Khmer" : "English"}</p>
+        {s.variants && s.variants.length > 0 && (
+          <p>
+            Other wordings (AI){" "}
+            {s.variants.map((v) => <span key={v} className="demo-chip">{v}</span>)}
+          </p>
+        )}
+        {s.hyde && <p>Ideal place (HyDE) <i>“{s.hyde}”</i></p>}
+        {(s.variants?.length || s.hyde) && s.expand_ms ? (
+          <p className="demo-muted">Written in {s.expand_ms.toLocaleString()} ms</p>
+        ) : null}
       </>,
       <>
         <p><b>{s.matched.toLocaleString()}</b> of {s.total.toLocaleString()} places match; the top {s.top_k} go to the model.</p>
+        {s.fused && (
+          <p>
+            {1 + (s.variants?.length ?? 0) + (s.hyde ? 1 : 0)} ranked lists (the question, the other wordings and the
+            ideal place) merged with reciprocal rank fusion.
+          </p>
+        )}
+        {s.retry && <p><b>Searched again:</b> {s.retry}</p>}
         <p className="demo-muted">
           Keyword method: {s.method} · {s.retrieve_ms.toLocaleString()} ms
           {s.geocoded && " (includes looking the place up on the map)"}

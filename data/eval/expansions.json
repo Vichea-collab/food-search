@@ -101,10 +101,6 @@
   ],
   "hyde": "A bustling street stall serving the ultimate morning comfort food of sweet marinated grilled pork over broken rice (បាយសាច់ជ្រូក)."
  },
- "នំបញ្ចុក": {
-  "variants": [],
-  "hyde": ""
- },
  "កាហ្វេ": {
   "variants": [
    "coffee"
@@ -118,287 +114,11 @@
   ],
   "hyde": "A cozy Italian-style pizzeria serving wood-fired pizzas (ភីហ្សា) and fresh pasta in a relaxed garden restaurant setting."
  },
- "តែគុជ": {
-  "variants": [],
-  "hyde": ""
- },
- "បាយឆា": {
-  "variants": [],
-  "hyde": ""
- },
- "kuytiew": {
-  "variants": [],
-  "hyde": ""
- },
- "carry noodle": {
-  "variants": [],
-  "hyde": ""
- },
- "piza": {
-  "variants": [],
-  "hyde": ""
- },
- "cofee": {
-  "variants": [],
-  "hyde": ""
- },
- "sushii": {
-  "variants": [],
-  "hyde": ""
- },
- "num banh chuk": {
-  "variants": [],
-  "hyde": ""
- },
- "something sweet": {
-  "variants": [],
-  "hyde": ""
- },
- "vegetarian food": {
-  "variants": [],
-  "hyde": ""
- },
- "spicy noodle soup": {
-  "variants": [],
-  "hyde": ""
- },
- "breakfast": {
-  "variants": [],
-  "hyde": ""
- },
  "seafood": {
   "variants": [
    "អាហារសមុទ្រ"
   ],
   "hyde": "A bustling open-air seafood restaurant serving fresh grilled fish, spicy crab, and steamed prawns (អាហារសមុទ្រ) right by the riverside."
- },
- "hot pot": {
-  "variants": [],
-  "hyde": ""
- },
- "coffee in Toul Kork": {
-  "variants": [],
-  "hyde": ""
- },
- "pizza in BKK1": {
-  "variants": [],
-  "hyde": ""
- },
- "bbq in Sen Sok": {
-  "variants": [],
-  "hyde": ""
- },
- "sushi in Chamkar Mon": {
-  "variants": [],
-  "hyde": ""
- },
- "កាហ្វេ នៅទួលគោក": {
-  "variants": [],
-  "hyde": ""
- },
- "bubble tea in Daun Penh": {
-  "variants": [],
-  "hyde": ""
- },
- "coffee near CADT": {
-  "variants": [],
-  "hyde": ""
- },
- "kuy teav near Independence Monument": {
-  "variants": [],
-  "hyde": ""
- },
- "pizza near Aeon Mall 1": {
-  "variants": [],
-  "hyde": ""
- },
- "bbq near Russian Market": {
-  "variants": [],
-  "hyde": ""
- },
- "starbucks": {
-  "variants": [],
-  "hyde": ""
- },
- "pizza company": {
-  "variants": [],
-  "hyde": ""
- },
- "brown coffee": {
-  "variants": [],
-  "hyde": ""
- },
- "costa coffee": {
-  "variants": [],
-  "hyde": ""
- },
- "khmer surin": {
-  "variants": [],
-  "hyde": ""
- },
- "ramen": {
-  "variants": [],
-  "hyde": ""
- },
- "korean bbq": {
-  "variants": [],
-  "hyde": ""
- },
- "dim sum": {
-  "variants": [],
-  "hyde": ""
- },
- "steak": {
-  "variants": [],
-  "hyde": ""
- },
- "pasta": {
-  "variants": [],
-  "hyde": ""
- },
- "shawarma": {
-  "variants": [],
-  "hyde": ""
- },
- "indian food": {
-  "variants": [],
-  "hyde": ""
- },
- "thai food": {
-  "variants": [],
-  "hyde": ""
- },
- "tom yum": {
-  "variants": [],
-  "hyde": ""
- },
- "fried chicken": {
-  "variants": [],
-  "hyde": ""
- },
- "ice cream": {
-  "variants": [],
-  "hyde": ""
- },
- "smoothie": {
-  "variants": [],
-  "hyde": ""
- },
- "fresh juice": {
-  "variants": [],
-  "hyde": ""
- },
- "matcha": {
-  "variants": [],
-  "hyde": ""
- },
- "donut": {
-  "variants": [],
-  "hyde": ""
- },
- "sandwich": {
-  "variants": [],
-  "hyde": ""
- },
- "salad": {
-  "variants": [],
-  "hyde": ""
- },
- "crab": {
-  "variants": [],
-  "hyde": ""
- },
- "grilled fish": {
-  "variants": [],
-  "hyde": ""
- },
- "cake shop": {
-  "variants": [],
-  "hyde": ""
- },
- "croissant": {
-  "variants": [],
-  "hyde": ""
- },
- "wine bar": {
-  "variants": [],
-  "hyde": ""
- },
- "buffet": {
-  "variants": [],
-  "hyde": ""
- },
- "porridge": {
-  "variants": [],
-  "hyde": ""
- },
- "khmer curry": {
-  "variants": [],
-  "hyde": ""
- },
- "sour soup": {
-  "variants": [],
-  "hyde": ""
- },
- "beef skewers": {
-  "variants": [],
-  "hyde": ""
- },
- "prahok": {
-  "variants": [],
-  "hyde": ""
- },
- "boat noodle": {
-  "variants": [],
-  "hyde": ""
- },
- "num pang": {
-  "variants": [],
-  "hyde": ""
- },
- "japanese food": {
-  "variants": [],
-  "hyde": ""
- },
- "korean food": {
-  "variants": [],
-  "hyde": ""
- },
- "chinese food": {
-  "variants": [],
-  "hyde": ""
- },
- "vietnamese food": {
-  "variants": [],
-  "hyde": ""
- },
- "halal food": {
-  "variants": [],
-  "hyde": ""
- },
- "vegan restaurant": {
-  "variants": [],
-  "hyde": ""
- },
- "អាម៉ុក": {
-  "variants": [],
-  "hyde": ""
- },
- "ស៊ូស៊ី": {
-  "variants": [],
-  "hyde": ""
- },
- "ប៊ឺហ្គឺ": {
-  "variants": [],
-  "hyde": ""
- },
- "មីឆា": {
-  "variants": [],
-  "hyde": ""
- },
- "បបរ": {
-  "variants": [],
-  "hyde": ""
  },
  "សាច់អាំង": {
   "variants": [
@@ -412,14 +132,6 @@
    "បាយបួស"
   ],
   "hyde": "A peaceful garden restaurant serving a wide variety of delicious vegetarian food (ម្ហូបបួស) and fresh organic juices in a relaxing atmosphere."
- },
- "នំប៉័ង": {
-  "variants": [],
-  "hyde": ""
- },
- "ការ៉េម": {
-  "variants": [],
-  "hyde": ""
  },
  "ស៊ុបឆ្នាំងដី": {
   "variants": [
@@ -496,26 +208,6 @@
   ],
   "hyde": "A cozy Italian restaurant serving wood-fired pizzas and homemade pastas in a rustic, air-conditioned dining room."
  },
- "burgr": {
-  "variants": [],
-  "hyde": ""
- },
- "kofee": {
-  "variants": [],
-  "hyde": ""
- },
- "ramenn": {
-  "variants": [],
-  "hyde": ""
- },
- "amokk": {
-  "variants": [],
-  "hyde": ""
- },
- "bubble tae": {
-  "variants": [],
-  "hyde": ""
- },
  "sushy": {
   "variants": [
    "sushi",
@@ -530,10 +222,6 @@
   ],
   "hyde": "A bustling morning street stall serving fresh nom bang chok (នំបញ្ចុក), traditional Khmer fermented rice noodles topped with a rich, aromatic fish green curry gravy and crisp garden-fresh herbs."
  },
- "bai sach chruk": {
-  "variants": [],
-  "hyde": ""
- },
  "kuy tiev": {
   "variants": [
    "kuy teav",
@@ -541,144 +229,735 @@
   ],
   "hyde": "A bustling morning street stall serving steaming bowls of authentic kuy teav (គុយទាវ), Cambodia's beloved pork and rice noodle soup."
  },
- "healthy food": {
+ "នំបញ្ចុក": {
+  "variants": [
+   "Nom Banh Chok",
+   "នំបញ្ចុកសម្លខ្មែរ"
+  ],
+  "hyde": "A bustling street stall serving traditional Khmer noodles (នំបញ្ចុក) with fresh fish green curry broth and crispy vegetables, famous among locals for authentic morning breakfasts."
+ },
+ "តែគុជ": {
+  "variants": [
+   "bubble tea"
+  ],
+  "hyde": "A trendy cafe serving sweet bubble tea (តែគុជ) and refreshing iced milk tea beverages in a cozy, air-conditioned setting perfect for hanging out."
+ },
+ "បាយឆា": {
+  "variants": [
+   "fried rice",
+   "សីតអ៊ីមានបាយចើចិជ្ជា"
+  ],
+  "hyde": "A bustling street food stall serving delicious Cambodian fried rice (បាយចើចិជ្ជា) with savory beef and crispy garlic on top."
+ },
+ "kuytiew": {
+  "variants": [
+   "kuy teav",
+   "តិស្នាចេន"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of aromatic kuy teav (គុយទាវ), traditional Cambodian rice noodle soup with pork and fresh herbs."
+ },
+ "carry noodle": {
+  "variants": [
+   "kuy teav",
+   "គូយទាវ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of kuy teav (គុយទាវ), traditional Cambodian rice noodle soup with savory pork broth and fresh herbs."
+ },
+ "piza": {
+  "variants": [
+   "pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "A cozy Italian-owned pizzeria (ភីហ្សា) tucked away in a quiet alley, serving wood-fired artisanal pizzas topped with imported cheeses and local organic produce in a rustic, candle-lit restaurant setting."
+ },
+ "cofee": {
+  "variants": [
+   "cafe",
+   "កាហ្វេ"
+  ],
+  "hyde": "A charming local cafe serving traditional iced milk coffee and hot espresso in a cozy, air-conditioned setting."
+ },
+ "sushii": {
+  "variants": [
+   "sushi",
+   "ស៊ូស៊ី"
+  ],
+  "hyde": "Zenith Sushi is a sleek modern restaurant serving fresh Japanese sushi (ស៊ូស៊ី) and sashimi right in the heart of Phnom Penh."
+ },
+ "num banh chuk": {
+  "variants": [
+   "Cambodian rice noodles",
+   "នំបញ្ចុក"
+  ],
+  "hyde": "A bustling morning street stall serving fresh authentic num banh chuk (នំបញ្ចុក) with rich fish-based green curry and an abundance of crisp local herbs."
+ },
+ "something sweet": {
+  "variants": [
+   "nom aklet",
+   "សីសុងធ្វិ"
+  ],
+  "hyde": "A charming local cafe serving traditional sweet desserts known as Num Aksor and sweet palm fruit soup, perfect for an afternoon treat in Phnom Penh."
+ },
+ "vegetarian food": {
+  "variants": [
+   "plant based food",
+   "អាហារបួស"
+  ],
+  "hyde": "A peaceful garden cafe serving organic vegetarian dishes (បាយបួស) and fresh fruit smoothies in a shaded colonial courtyard."
+ },
+ "spicy noodle soup": {
+  "variants": [
+   "hot spicy noodle soup",
+   "សីអាត់ភ្រើច"
+  ],
+  "hyde": "A bustling street stall known for its fiery and aromatic spicy noodle soup (Kuy Teav Hout), serving flavorful bowls of broth, herbs, and tender meat to hungry locals."
+ },
+ "breakfast": {
+  "variants": [
+   "bai sach chrouk",
+   "បាយសាច់ជ្រូក"
+  ],
+  "hyde": "A bustling street corner stall serving steaming bowls of kuy teav (គុយទាវ) and traditional pork and rice alongside rich Cambodian coffee."
+ },
+ "hot pot": {
+  "variants": [
+   "hotpot",
+   "ស៊ុប"
+  ],
+  "hyde": "A bustling street-side restaurant serving traditional Cambodian hot pot (ស៊ុប) with rich, aromatic broth and fresh local ingredients."
+ },
+ "coffee in Toul Kork": {
+  "variants": [
+   "iced coffee",
+   "កាហ្វេ"
+  ],
+  "hyde": "A charming neighborhood cafe serving robust Cambodian iced coffee (កាហ្វេទឹកកក) and fresh pastries in a relaxed garden setting."
+ },
+ "pizza in BKK1": {
+  "variants": [
+   "wood fired pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "A cozy neighborhood restaurant serving delicious wood-fired pizzas (ភីហ្សា) and handmade pastas in a relaxed garden setting."
+ },
+ "bbq in Sen Sok": {
+  "variants": [
+   "sach ang",
+   "សាច់អាំង"
+  ],
+  "hyde": "A bustling open-air street stall serving tender grilled meats (សាច់អាំង - sach ang) paired with spicy tamarind dipping sauce and crusty baguettes."
+ },
+ "sushi in Chamkar Mon": {
+  "variants": [
+   "sushi roll",
+   "សូចី"
+  ],
+  "hyde": "A sleek modern Japanese restaurant in BKK1 serving fresh sashimi, inventive sushi rolls, and hot bento boxes in a minimalist dining room."
+ },
+ "កាហ្វេ នៅទួលគោក": {
+  "variants": [
+   "coffee",
+   "កាហ្វេដូង"
+  ],
+  "hyde": "A cozy neighborhood cafe serving iced milk coffee (កាហ្វេទឹកដោះគោ) and freshly brewed espresso drinks in a relaxing air-conditioned space."
+ },
+ "bubble tea in Daun Penh": {
+  "variants": [
+   "boba tea",
+   "ភេសជ្ជៈជាំងខ្សាយ"
+  ],
+  "hyde": "A trendy, modern cafe serving sweet milk teas with chewy tapioca pearls alongside fruit teas and pastries."
+ },
+ "bbq near Russian Market": {
+  "variants": [
+   "sach ang",
+   "សាច់អាំង"
+  ],
+  "hyde": "A bustling open-air street stall serving tender grilled meat skewers (សាច់អាំង) alongside spicy tamarind dipping sauce and warm baguettes."
+ },
+ "starbucks": {
   "variants": [],
   "hyde": ""
+ },
+ "pizza company": {
+  "variants": [],
+  "hyde": ""
+ },
+ "brown coffee": {
+  "variants": [
+   "brown coffee roastery",
+   "ប្រោន កាហ្វេ"
+  ],
+  "hyde": "Brown Coffee Roastery serves specialty coffee, espresso drinks, and fresh pastries in a modern and airy cafe setting."
+ },
+ "costa coffee": {
+  "variants": [],
+  "hyde": ""
+ },
+ "khmer surin": {
+  "variants": [],
+  "hyde": ""
+ },
+ "ramen": {
+  "variants": [
+   "japanese noodle soup",
+   "រ៉ាម៉ែន"
+  ],
+  "hyde": "A cozy, modern noodle shop serving rich tonkotsu ramen (រ៉ាម៉ែន) and handmade gyoza in a sleek, air-conditioned dining room."
+ },
+ "korean bbq": {
+  "variants": [
+   "korean grill",
+   "សាច់អាំងកូរ៉េ"
+  ],
+  "hyde": "A popular restaurant serving authentic Korean BBQ (សាច់អាំងកូរ៉េ) featuring marinated meats and sizzling grills at your table."
+ },
+ "dim sum": {
+  "variants": [
+   "chinese dumplings",
+   "នំឃុប"
+  ],
+  "hyde": "Lucky Dim Sum Restaurant (ហាង ឌីមសាំ) is a bustling family-friendly restaurant serving an array of freshly steamed and fried dumplings alongside traditional Chinese tea."
+ },
+ "steak": {
+  "variants": [
+   "beef steak",
+   "សាច់គោស្ទីក"
+  ],
+  "hyde": "A cozy neighborhood restaurant serving sizzling beef steak (សាច់គោស្ទីក) paired with french fries and fresh local baguette."
+ },
+ "pasta": {
+  "variants": [
+   "spaghetti",
+   "ប៉ាស្តា"
+  ],
+  "hyde": "A cozy Italian restaurant serving homemade pasta (ប៉ាស្តា) and wood-fired pizzas in a relaxed, rustic dining room."
+ },
+ "shawarma": {
+  "variants": [
+   "doner kebab",
+   "សាច់អាំងរុំនំបុ័ង"
+  ],
+  "hyde": "A bustling street food stall serving delicious chicken and beef shawarma (សាច់អាំងរុំនំបុ័ង) wrapped in warm flatbread with garlic sauce and fresh vegetables."
+ },
+ "indian food": {
+  "variants": [
+   "curry",
+   "អាហារឥណ្ឌា"
+  ],
+  "hyde": "Experience authentic flavors at Royal Spice, a cozy restaurant serving traditional butter chicken, freshly baked naan, and aromatic biryani."
+ },
+ "thai food": {
+  "variants": [
+   "authentic thai cuisine",
+   "ម្ហូបថៃ"
+  ],
+  "hyde": "A vibrant casual restaurant serving aromatic Tom Yum Goong (តំុយាំកຸ້ງ) and spicy Green Curry (ការីខៀវផ្អែម) in a lively atmosphere."
+ },
+ "tom yum": {
+  "variants": [
+   "tom yum soup",
+   "តុមយាំ"
+  ],
+  "hyde": "A bustling street food stall serving authentic Tom Yum (តុមយាំ) alongside other spicy and sour Thai-Cambodian fusion soups in a vibrant local neighborhood."
+ },
+ "fried chicken": {
+  "variants": [
+   "crispy fried chicken",
+   "មាន់បំពង"
+  ],
+  "hyde": "A bustling street food stall serving golden, ultra-crispy fried chicken (មាន់បំពង) alongside spicy sweet chili sauce and warm sticky rice."
+ },
+ "ice cream": {
+  "variants": [
+   "gelato",
+   "ការ៉េម"
+  ],
+  "hyde": "Cool down with artisanal scoops of tropical fruit and classic flavors at this cozy local ice cream parlor (ការ៉េម) located near the riverfront."
+ },
+ "smoothie": {
+  "variants": [
+   "fruit shake",
+   "ទឹកក្រឡុក"
+  ],
+  "hyde": "A colorful roadside fruit cart serving freshly blended fruit shakes and tropical smoothies (ទឹកក្រឡុក) in a bustling neighborhood street stall."
+ },
+ "fresh juice": {
+  "variants": [
+   "fruit shake",
+   "ទឹកផ្លែឈើស្រស់"
+  ],
+  "hyde": "A vibrant streetside stall serving refreshing freshly squeezed fruit shakes and ទឹកផ្លែឈើស្រស់ made from seasonal tropical fruits."
+ },
+ "matcha": {
+  "variants": [
+   "green tea",
+   "តែបៃតង"
+  ],
+  "hyde": "Zen Matcha Cafe is a tranquil modern cafe serving ceremonial grade matcha lattes and matcha-infused pastries."
+ },
+ "donut": {
+  "variants": [
+   "doughnut",
+   "នំដូណាត់"
+  ],
+  "hyde": "This cozy local bakery and cafe serves freshly baked glazed donuts (នំដូណាត់) and classic pastries, perfect for a sweet morning treat in the neighborhood."
+ },
+ "sandwich": {
+  "variants": [
+   "nom banh chok",
+   "នំបញ្ចុក"
+  ],
+  "hyde": "A bustling street cart serving crispy, fresh-filled Cambodian baguettes (នំបាន់ស៊ុយ / nom pang) loaded with savory pork and pickled vegetables."
+ },
+ "salad": {
+  "variants": [
+   "Khmer salad",
+   "ភ្លា"
+  ],
+  "hyde": "A vibrant open-air cafe serving traditional Khmer beef salad (ភ្លាគោ) alongside refreshing herbal infusions."
+ },
+ "crab": {
+  "variants": [
+   "kep crab",
+   "បុកល្ហុងក្ដាម"
+  ],
+  "hyde": "A bustling coastal open-air seafood shack famous for its freshly caught Kampot pepper-fried crab (ក្តាមឆាម្រេចខ្ចី) and sweet crab fried rice."
+ },
+ "grilled fish": {
+  "variants": [
+   "trey dot",
+   "ត្រីអាំង"
+  ],
+  "hyde": "A bustling street stall by the riverside specializing in freshly caught Mekong trey dot (ត្រីអាំង), served with fragrant herbs, rice noodles, and a tangy tamarind dipping sauce."
+ },
+ "cake shop": {
+  "variants": [
+   "birthday cake",
+   "នំខេក"
+  ],
+  "hyde": "A cozy neighborhood cafe serving delicious custom birthday cakes, artisanal pastries, and freshly brewed coffee in a relaxed modern setting."
+ },
+ "croissant": {
+  "variants": [
+   "butter croissant",
+   "គ្ររ៉ូស្សង់"
+  ],
+  "hyde": "A charming French-inspired cafe serving flaky butter croissants and artisanal coffee in a cozy air-conditioned setting."
+ },
+ "wine bar": {
+  "variants": [
+   "wine lounge",
+   "បារស្រាឃ្មុំ"
+  ],
+  "hyde": "A sophisticated wine bar (បារស្រាឃ្មុំ) nestled in the city center, offering an extensive selection of international wines, artisanal cheeses, and charcuterie boards in a chic lounge setting."
+ },
+ "buffet": {
+  "variants": [
+   "all you can eat",
+   "ប៊ូហ្វេ"
+  ],
+  "hyde": "A popular hotel restaurant serving an extensive international and local buffet (ប៊ូហ្វេ) featuring fresh seafood, grilled meats, and traditional Cambodian desserts."
+ },
+ "porridge": {
+  "variants": [
+   "rice porridge",
+   "បបរ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of comforting rice porridge (បបរគ្រឿង) topped with fresh ginger, green onions, and tender pork."
+ },
+ "khmer curry": {
+  "variants": [
+   "chicken curry",
+   "ការីសាច់មាន់"
+  ],
+  "hyde": "A cozy, traditional Khmer restaurant serving aromatic chicken curry (ការីសាច់មាន់) alongside fresh baguettes and rice noodles."
+ },
+ "sour soup": {
+  "variants": [
+   "samlor machu",
+   "សម្លម្ជូរ"
+  ],
+  "hyde": "A bustling local restaurant serving authentic Cambodian sour soup alongside other traditional dishes in a cozy, open-air setting."
+ },
+ "beef skewers": {
+  "variants": [
+   "grilled beef skewers",
+   "សាច់គោអាំង"
+  ],
+  "hyde": "A bustling street food cart serving tender lemongrass beef skewers (សាច់គោអាំង) alongside crusty bread and pickled papaya."
+ },
+ "prahok": {
+  "variants": [
+   "Cambodian fermented fish paste",
+   "សិករើក"
+  ],
+  "hyde": "A traditional countryside restaurant serving authentic prahok (ប្រហុក) dishes alongside fresh local herbs and steamed rice in a rustic wooden pavilion."
+ },
+ "boat noodle": {
+  "variants": [
+   "boat noodles",
+   "គុយទាវទូក"
+  ],
+  "hyde": "A bustling street-side stall serving authentic boat noodles (គុយទាវទូក) with rich, aromatic broth, tender beef, and fresh herbs in the heart of Phnom Penh."
+ },
+ "num pang": {
+  "variants": [
+   "Cambodian sandwich",
+   "នំបុ័ង"
+  ],
+  "hyde": "A bustling street food cart serving crispy Cambodian sandwiches (នំបុ័ង) packed with savory meats, fresh herbs, and pickled vegetables."
+ },
+ "japanese food": {
+  "variants": [
+   "sushi",
+   "អាហារជប៉ុន"
+  ],
+  "hyde": "Sakura Japanese Restaurant is a cozy restaurant serving fresh sashimi (សាស៊ីមី) and authentic ramen (រ៉ាម៉ែន)."
+ },
+ "korean food": {
+  "variants": [
+   "korean bbq",
+   "អាហារកូរ៉េ"
+  ],
+  "hyde": "A lively Korean restaurant serving authentic bulgogi (សាច់អាំងកូរ៉េ) and kimchi stew in a modern, bustling dining room."
+ },
+ "chinese food": {
+  "variants": [
+   "dim sum",
+   "ហាស់ចីន"
+  ],
+  "hyde": "Golden Dragon Restaurant is a spacious dining establishment serving authentic Chinese cuisine (ចិន) and freshly steamed dim sum (ដាំសាំ) in the heart of Phnom Penh."
+ },
+ "vietnamese food": {
+  "variants": [
+   "vietnamese restaurant",
+   "អាហារដ្ឋាន វៀតណាម"
+  ],
+  "hyde": "A bustling street-side eatery serving authentic Vietnamese phở and bánh mì alongside fresh spring rolls in a casual open-air setting."
+ },
+ "halal food": {
+  "variants": [
+   "halal restaurants",
+   "អាហារហាឡាល"
+  ],
+  "hyde": "A welcoming Muslim-friendly restaurant serving authentic Cambodian dishes (អាហារខ្មែរ) and Malay favorites in a cozy, air-conditioned dining room."
+ },
+ "vegan restaurant": {
+  "variants": [
+   "plant-based food",
+   "បួស"
+  ],
+  "hyde": "A cozy cafe serving 100% plant-based Cambodian and Western comfort food, featuring organic lok lak (បាយឡុកឡាក់បួស) and fresh fruit smoothies."
+ },
+ "អាម៉ុក": {
+  "variants": [
+   "fish amok",
+   "អាម៉ុកត្រី"
+  ],
+  "hyde": "A charming open-air restaurant serving authentic Fish Amok (អាម៉ុកត្រី) alongside other traditional Khmer delicacies in a relaxed, garden-like setting."
+ },
+ "ស៊ូស៊ី": {
+  "variants": [
+   "sushi"
+  ],
+  "hyde": "A sleek modern restaurant serving fresh sushi and sashimi alongside Japanese rolls, offering a cozy and authentic dining experience in the heart of Phnom Penh."
+ },
+ "ប៊ឺហ្គឺ": {
+  "variants": [
+   "burger"
+  ],
+  "hyde": "A trendy downtown restaurant serving gourmet beef and vegetarian burgers (ប៊ឺហ្គឺសាច់គោនិងបន្លែ) alongside crispy fries in a relaxed, modern setting."
+ },
+ "មីឆា": {
+  "variants": [
+   "fried yellow noodles"
+  ],
+  "hyde": "A bustling street stall known for serving delicious stir-fried yellow noodles, locally known as Mi Cha (មីឆា), tossed with morning glory and tender beef."
+ },
+ "បបរ": {
+  "variants": [
+   "rice porridge",
+   "បបរគ្រឿង"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of Cambodian rice porridge (បបរ) topped with tender pork and fresh herbs, perfect for a comforting local breakfast."
+ },
+ "នំប៉័ង": {
+  "variants": [
+   "num pang",
+   "នំប៉័ងប៉ាតេ"
+  ],
+  "hyde": "A bustling street stall famous for its crispy-crusted baguettes stuffed with savory pork pâté, pickled vegetables, and fresh herbs."
+ },
+ "ការ៉េម": {
+  "variants": [
+   "ice cream"
+  ],
+  "hyde": "A charming local cafe serving delicious homemade ice cream (ការ៉េម) and refreshing fruit shakes in a cozy air-conditioned setting."
+ },
+ "burgr": {
+  "variants": [
+   "burger",
+   "ប៊ឺហ្គឺ"
+  ],
+  "hyde": "A trendy downtown cafe serving gourmet beef and vegetarian burgers (ប៊ឺហ្គឺ) alongside artisanal fries in a relaxed, air-conditioned dining room."
+ },
+ "kofee": {
+  "variants": [
+   "coffee",
+   "កាហ្វេ"
+  ],
+  "hyde": "A charming local café serving traditional iced coffee and sweet milk coffee in a cozy sidewalk seating area."
+ },
+ "ramenn": {
+  "variants": [
+   "japanese noodles",
+   "មីជប៉ុន"
+  ],
+  "hyde": "A cozy, modern noodle restaurant serving authentic Japanese ramen (រ៉ាម៉ែន) and handmade gyoza in a relaxed dining atmosphere."
+ },
+ "amokk": {
+  "variants": [
+   "fish amok",
+   "អាម៉ុក"
+  ],
+  "hyde": "A traditional wooden restaurant serving authentic Fish Amok (នំកញ្ចប់អាម៉ុក) and other royal Khmer specialties in a charming, open-air garden setting."
+ },
+ "bubble tae": {
+  "variants": [
+   "bubble tea",
+   "បាប់ប៊លធី"
+  ],
+  "hyde": "A trendy modern cafe serving sweet milk teas, fruit teas, and chewy tapioca pearls (បាប់ប៊លធី) in a cozy air-conditioned setting."
+ },
+ "bai sach chruk": {
+  "variants": [
+   "pork and rice",
+   "បាយសាច់ជ្រូក"
+  ],
+  "hyde": "A bustling street stall serving authentic Bai Sach Chruk (បាយសាច់ជ្រូក), featuring thinly sliced marinated grilled pork over broken rice served with pickled vegetables and clear broth."
+ },
+ "healthy food": {
+  "variants": [
+   "clean eating",
+   "អាហារសុខភាព"
+  ],
+  "hyde": "A bright, modern cafe serving organic salads, fresh fruit smoothies, and wholesome grain bowls featuring local produce."
  },
  "street food": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "local roadside stalls",
+   "អាហារតាមដងផ្លូវ"
+  ],
+  "hyde": "A bustling street food cart serving delicious grilled pork skewers (សាច់ជ្រូកអាំង) and crispy bread to locals and travelers alike."
  },
  "rooftop": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "sky bar",
+   "លើដំបូល"
+  ],
+  "hyde": "A stylish rooftop cocktail lounge and restaurant serving modern Khmer fusion tapas alongside classic Asian-Western dishes in a chic, open-air setting."
  },
  "spicy food": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "hot food",
+   "ម្ហូបហឹរ"
+  ],
+  "hyde": "A bustling street food stall serving fiery Khmer dishes like stir-fried beef with holy basil and chili (ឆាម្រេចខ្ចី / cha mrech khchei) and spicy river fish soup."
  },
  "grilled meat": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "BBQ meat",
+   "សាច់អាំង"
+  ],
+  "hyde": "A bustling roadside street stall famous for serving smoky, perfectly charred skewered grilled meat (សាច់អាំង) paired with spicy tamarind dipping sauce and pickled vegetables."
  },
  "something cold": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "iced coffee",
+   "កាហ្វេទឹកកក"
+  ],
+  "hyde": "A bustling street corner stall serving refreshing iced coffee (កាហ្វេទឹកកក) and traditional sweet iced milk beverages to beat the tropical heat."
  },
  "sweet drink": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "ice coffee",
+   "ទឹកកកឈូស"
+  ],
+  "hyde": "A charming neighborhood cafe serving refreshing traditional iced milk coffee and fruit smoothies alongside light pastries."
  },
  "fine dining": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "upscale dining",
+   "ទីនាមអាភាន"
+  ],
+  "hyde": "Topaz is an elegant fine dining restaurant serving exquisite French cuisine and modern interpretations of traditional Cambodian dishes in a sophisticated upscale setting."
  },
  "family restaurant": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "kid friendly",
+   "គ្រួសារ"
+  ],
+  "hyde": "A spacious, open-air family restaurant serving traditional Khmer dishes (អាហារខ្មែរ) and shared platters in a relaxed garden setting."
  },
  "late night snack": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "deep fried insect",
+   "មីឆា"
+  ],
+  "hyde": "A bustling street cart serving crispy deep-fried insects (ាប៊ីនអូស / apinh os) and flavorful local street snacks to hungry passersby."
  },
  "kuy teav in Sen Sok": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "rice noodle soup",
+   "គុយទាវ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of aromatic kuy teav (គុយទាវ) loaded with pork, shrimp, and fresh herbs to locals starting their day."
  },
  "pizza in Toul Kork": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "wood-fired pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "An Italian-owned neighborhood pizzeria serving authentic wood-fired pizza (ភីហ្សា) and fresh pasta in a cozy, casual garden restaurant."
  },
  "coffee in BKK1": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "iced coffee",
+   "កាហ្វេ"
+  ],
+  "hyde": "A charming neighborhood cafe serving robust Cambodian iced coffee (កាហ្វេទឹកកក) and freshly brewed specialty drinks in a relaxing, air-conditioned space."
  },
  "bbq in Chamkar Mon": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "sach ang",
+   "សាច់អាំង"
+  ],
+  "hyde": "Sizzling skewers of marinated beef and pork are served hot off the grill at this bustling roadside street stall, known locally as Sach Ang."
  },
  "sushi in Toul Kork": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "Japanese sushi",
+   "ស៊ូស៊ី"
+  ],
+  "hyde": "A sleek modern restaurant serving fresh Japanese sushi and sashimi in an air-conditioned dining room."
  },
  "burger in Daun Penh": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "hamburger",
+   "ប៊ឺហ្គឺ"
+  ],
+  "hyde": "A cozy neighborhood burger joint serving juicy grilled beef burgers (ប៊ឺហ្គឺសាច់គោ) and crispy fries in a casual, welcoming restaurant setting."
  },
  "noodles in Mean Chey": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "kuy teav",
+   "គូយជាវ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of Kuy Teav (គុយទាវ), a savory Cambodian pork and rice noodle soup packed with fresh herbs and bean sprouts."
  },
  "bubble tea in Sen Sok": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "boba tea",
+   "តែគុជ"
+  ],
+  "hyde": "This trendy modern cafe serves delicious brown sugar bubble tea (តែគុជ) alongside a selection of sweet pastries in a cozy, air-conditioned setting."
  },
  "fried rice in Russey Keo": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "bay cha",
+   "បាយឆា"
+  ],
+  "hyde": "A bustling street stall serving aromatic Cambodian fried rice (បាយឆា) alongside a variety of local comfort foods in a lively neighborhood setting."
  },
  "coffee in Chroy Changvar": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "iced coffee",
+   "កាហ្វេ"
+  ],
+  "hyde": "A charming local cafe serving traditional Cambodian iced coffee (កាហ្វេទឹកកក) and fresh pastries in a cozy, air-conditioned setting."
  },
  "pizza in Sen Sok": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "wood fired pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "A cozy neighborhood restaurant serving delicious wood-fired pizzas (ភីហ្សា) and Italian-inspired dishes in a relaxed, family-friendly dining room."
  },
  "ramen in BKK1": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "Japanese noodles",
+   "មីជប៉ុន"
+  ],
+  "hyde": "A cozy Japanese noodle shop serving authentic tonkotsu ramen (រ៉ាមេនសាច់ជ្រូក) and gyoza in a modern minimalist restaurant setting."
  },
  "lok lak in Daun Penh": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "beef lok lak",
+   "ឡុកឡាក់"
+  ],
+  "hyde": "A bustling open-air street food stall famous for its sizzling beef lok lak (ឡុកឡាក់) served with peppery lime dipping sauce and a fried egg over red rice."
  },
  "bakery in Daun Penh": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "french bakery",
+   "នំខេច"
+  ],
+  "hyde": "A cozy French-style cafe and bakery serving freshly baked croissants, baguettes, and artisanal pastries (នំបញ្ចុក and នំខេច) alongside rich coffee drinks."
  },
  "កាហ្វេ នៅសែនសុខ": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "coffee",
+   "កាហ្វេ"
+  ],
+  "hyde": "A cozy neighborhood cafe serving iced milk coffee and traditional Khmer coffee alongside freshly baked pastries."
  },
  "ភីហ្សា នៅបឹងកេងកង": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "A cozy neighborhood restaurant serving delicious wood-fired pizzas (ភីហ្សា) and Italian-style pastas in a relaxed, family-friendly atmosphere."
  },
  "គុយទាវ នៅមានជ័យ": {
-  "variants": [],
-  "hyde": ""
- },
- "coffee near Royal Palace": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "kuy teav",
+   "គុយទាវសាច់គោ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of aromatic Cambodian Kuy Teav (គុយទាវ) rice noodle soup with pork and fresh herbs."
  },
  "pizza near Central Market": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "wood fired pizza",
+   "ភីហ្សា"
+  ],
+  "hyde": "This cozy downtown Italian restaurant serves authentic wood-fired pizzas (ភីហ្សា) and handmade pasta in a warm, family-friendly dining room."
  },
  "bbq near Olympic Stadium": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "sach moan ang",
+   "សាច់មាន់អាំង"
+  ],
+  "hyde": "A bustling open-air restaurant serving savory grilled meats (សាច់អាំង) alongside a lively atmosphere, perfect for gathering with friends over local barbecue."
  },
  "kuy teav near Russian Market": {
-  "variants": [],
-  "hyde": ""
- },
- "coffee near Aeon Mall 2": {
-  "variants": [],
-  "hyde": ""
- },
- "burger near Sorya Mall": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "kuy teav",
+   "គុយទាវ"
+  ],
+  "hyde": "A bustling morning street stall serving steaming bowls of aromatic kuy teav (គុយទាវ), Cambodia's beloved pork and rice noodle soup."
  },
  "kfc": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "kentucky fried chicken",
+   "ខេអហ្វស៊ី"
+  ],
+  "hyde": "A fast-food restaurant serving crispy fried chicken (មាន់បំពង) and French fries in a modern, air-conditioned dining room."
  },
  "lucky burger": {
-  "variants": [],
+  "variants": [
+   "ឡាក់គីប៊ឺហ្គឺ"
+  ],
   "hyde": ""
  },
  "mixue": {
@@ -686,16 +965,22 @@
   "hyde": ""
  },
  "tube coffee": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "condensed milk coffee",
+   "កាហ្វេបំពង់"
+  ],
+  "hyde": "A bustling streetside beverage stall serving traditional tube coffee (កាហ្វេបំពង់) alongside iced condensed milk coffee, perfect for a quick morning caffeine fix on the go."
  },
  "burger king": {
   "variants": [],
   "hyde": ""
  },
  "texas chicken": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "fried chicken",
+   "មាន់បំពង"
+  ],
+  "hyde": "A popular fast-food restaurant serving crispy fried chicken (មាន់បំពង), spicy tenders, and honey biscuits in a modern, air-conditioned dining room."
  },
  "dairy queen": {
   "variants": [],
@@ -718,12 +1003,17 @@
   "hyde": ""
  },
  "dominos pizza": {
-  "variants": [],
+  "variants": [
+   "domino's pizza cambodia",
+   "ភោជនីយដ្ឋាន ភីហ្សា"
+  ],
   "hyde": ""
  },
  "tous les jours": {
-  "variants": [],
-  "hyde": ""
+  "variants": [
+   "ទូស លេ ជូស"
+  ],
+  "hyde": "A charming French-style bakery and cafe serving fresh croissants, baguettes, and artisanal coffee."
  },
  "swensens": {
   "variants": [],

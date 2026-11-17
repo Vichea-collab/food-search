@@ -81,13 +81,23 @@ def main():
         methods["Hybrid + reranker"] = reranked
     if args.fusion:
         from food_search import llm as L
+        L.RAG_FUSION = L.RAG_HYDE = True      # off in the app by default: on here, to measure them
         path = Path(args.expansions)
         saved = json.loads(path.read_text()) if path.exists() else {}
+        import time
         for text in q["query"]:
-            if text not in saved:
+            if text in saved or S.parse_query_filters(text)[1].get("near"):    # "near" searches get no wordings
+                continue
+            for wait in (0, 30, 60):              # the free Gemini tier allows ~15 calls a minute: wait, try again
+                time.sleep(wait or 4.5)
                 L.EXPANSIONS.pop(L.expansion_key(text), None)
-                saved[text] = L.expand_search(text) or {"variants": [], "hyde": ""}
-                path.write_text(json.dumps(saved, ensure_ascii=False, indent=1))
+                exp = L.expand_search(text)       # {} = the model failed (a name or non-food search gives empty lists)
+                if exp:
+                    saved[text] = exp
+                    path.write_text(json.dumps(saved, ensure_ascii=False, indent=1))
+                    break
+            else:
+                print(f"no wordings (model busy): {text}")
         print(f"wordings: {sum(bool(v.get('variants')) for v in saved.values())} of {len(q)} questions")
 
         def fused(t, use_variants, use_hyde, rerank=False, retry=False):
@@ -107,7 +117,7 @@ def main():
             methods["Hybrid + reranker + multi-query"] = lambda t: fused(t, True, False, True)
             methods["Hybrid + reranker + HyDE"] = lambda t: fused(t, False, True, True)
             methods["Hybrid + reranker + multi-query + HyDE"] = lambda t: fused(t, True, True, True)
-            methods["Live search (all + retry)"] = lambda t: fused(t, True, True, True, True)
+            methods["Reranker + multi-query + HyDE + retry"] = lambda t: fused(t, True, True, True, True)
     rows = []
     for name, fn in methods.items():
         for text, rel, kind in zip(q["query"], q["relevant"], q["kind"]):

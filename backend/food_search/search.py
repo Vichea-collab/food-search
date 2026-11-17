@@ -1134,7 +1134,7 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
     variants = other wordings of the same search, hyde = a made-up description of an ideal place (both written by the
     AI, see llm.expand_search): each one ranks the matching places too, and the lists are merged with reciprocal rank
     fusion (RAG-Fusion). The conditions (price, area, open now, near) always come from `query` itself, so another
-    wording cannot change them; the places that count as a match too, unless the question alone finds fewer than k."""
+    wording cannot change them; the places that count as a match too, unless the question alone finds 1 to k-1."""
     weight = HYBRID_WEIGHT if weight is None else weight
     text, parsed = parse_query_filters(query) if use_query_filters else (normalize_text(query), {})
     flt = {**parsed, **(filters or {})}
@@ -1173,7 +1173,9 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
             lists.append(minmax(embedding_scores(normalize_text(hyde))) + bonus)
             weights.append(1.0)
             used.append("hyde")
-        if alt_match.any() and match_mask.sum() < k:   # the question alone finds too little: the wordings may add places
+        # the question alone finds a few places: the wordings may add places. Finding none is left to search_with_retry,
+        # which only takes a wording that names a dish we know ("zzqxw stuff" must not bring places that say "stuff")
+        if alt_match.any() and 0 < match_mask.sum() < k:
             match_mask = match_mask | alt_match
     unverified = []
     keep = apply_filters(out, flt, now, match_mask, unverified)
@@ -1189,9 +1191,19 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
             out = out.head(1000)[named]
             flt["named_place"] = True
             fused = False                      # a name is found by its own words, not by other wordings
+    rerank_n = max(RERANK_TOP, k)
     if fused:
-        out = out.sort_values("fused", ascending=False, kind="stable")
         method += " + fusion(" + ", ".join(["query"] + used) + ")"
+        if RERANK_MODEL and FUSION_AS_CANDIDATES and not flt.get("near"):
+            # the wordings only add candidates: the reranker reads the question's own best places and the merged list's
+            # best places together and orders them itself (the merge alone moved good places out, see config)
+            head = list(dict.fromkeys(list(out["id"].head(rerank_n)) +
+                                      list(out.sort_values("fused", ascending=False, kind="stable")["id"].head(rerank_n))))
+            first = out["id"].isin(head).to_numpy()
+            out = pd.concat([out[first], out[~first]])
+            rerank_n = len(head)
+        else:
+            out = out.sort_values("fused", ascending=False, kind="stable")
     if flt.get("near") and user_loc and len(out):      # "near me" / "near X": closest of the clearly relevant places first
         pool = out[out["final"] >= 0.7 * out["final"].iloc[0]].head(NEAR_POOL)
         out = pool.sort_values("distance_km", kind="stable")
@@ -1199,7 +1211,7 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
         # places; not for "near me" / "near X": those promise the closest first (it scored higher on them, but a
         # relevance order breaks that promise: tests/test_chatbot.py::test_near_me_with_location_sorts_by_distance)
         try:
-            out = rerank_head(text, out, max(RERANK_TOP, k))
+            out = rerank_head(text, out, rerank_n)
         except Exception as e:                           # model missing or offline: keep the hybrid order
             log.warning("reranker failed (%s): continuing without it", e)
     out = out.head(k).reset_index(drop=True)

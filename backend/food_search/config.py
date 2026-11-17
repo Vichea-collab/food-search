@@ -64,11 +64,16 @@ MIN_EMBED_SIM = 0.45      # no keyword hit and cosine below this = "not a match"
 RERANK_MODEL = get_secret("RERANK_MODEL")   # cross-encoder that re-orders the best places, e.g. BAAI/bge-reranker-v2-m3 (2.2 GB); empty = off
 RERANK_TOP = 10           # how many of the best places the reranker puts in order (the rest keep their order)
 # Multi-query + HyDE (RAG-Fusion): the AI writes 2 other wordings of a search and a short made-up "ideal place" text;
-# each is searched and the lists are merged with reciprocal rank fusion. Measured in results/eval_results.csv.
-RAG_FUSION = get_secret("RAG_FUSION", "1") == "1"   # the other wordings; 0 = off
-RAG_HYDE = get_secret("RAG_HYDE", "1") == "1"       # the made-up place text; 0 = off
+# each is searched and the lists are merged with reciprocal rank fusion. OFF by default: measured on 17 Nov
+# (docs/embedding-experiments.md) they did not beat hybrid + reranker (nDCG@5 0.920 vs 0.922 on the word-rule labels) and
+# lost on the second-opinion labels (0.873 vs 0.915, paired -0.042 [-0.063, -0.023]); each also costs an AI call.
+RAG_FUSION = get_secret("RAG_FUSION", "0") == "1"   # the other wordings; 1 = on
+RAG_HYDE = get_secret("RAG_HYDE", "0") == "1"       # the made-up place text; 1 = on
 RRF_K = 60                # reciprocal rank fusion: score = sum of 1 / (RRF_K + rank) over the lists (the usual 60)
-FUSION_MAIN_WEIGHT = 2.0  # the user's own wording counts this many times in the merge (the AI's wordings once each)
+FUSION_MAIN_WEIGHT = 5.0  # the user's own wording counts this many times in the merge (the AI's wordings once each);
+                          # 2 -> nDCG@5 0.913, 3 -> 0.918, 5 -> 0.919 (plain hybrid + reranker 0.922), 17 Nov
+FUSION_AS_CANDIDATES = get_secret("FUSION_AS_CANDIDATES", "1") == "1"   # with the reranker the wordings only add candidates
+                          # (second-opinion labels: both -0.051 merged first, -0.042 as candidates)
 EXPAND_TIMEOUT_S = 10     # one quick attempt for the wordings (Gemini's minimum); slow or busy = the plain search
 TYPO_CUTOFF = 75          # rapidfuzz score needed to auto-correct a query word
 FUZZY_MIN = 0.70          # minimum fuzzy score for the typo fallback

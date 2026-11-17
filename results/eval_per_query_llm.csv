@@ -6,7 +6,7 @@ BM25 + fuzzy,beef skewers,dish,9,0.6,0.3333333333333333,0.5,0.5296347172140421
 BM25 + fuzzy,boat noodle,dish,7,0.6,0.42857142857142855,0.3333333333333333,0.4468535299918563
 BM25 + fuzzy,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
 BM25 + fuzzy,bubble tae,typo,9,1.0,0.5555555555555556,1.0,1.0
-BM25 + fuzzy,bubble tea,dish,14,1.0,0.35714285714285715,1.0,1.0
+BM25 + fuzzy,bubble tea,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
 BM25 + fuzzy,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
 BM25 + fuzzy,bubble tea in Sen Sok,area,8,0.4,0.25,1.0,0.4703652827859579
 BM25 + fuzzy,burger,dish,13,0.8,0.3076923076923077,1.0,0.830419897363192
@@ -61,19 +61,19 @@ BM25 + fuzzy,swensens,named,3,0.6,1.0,1.0,1.0
 BM25 + fuzzy,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
 BM25 + fuzzy,tous les jours,named,3,0.6,1.0,1.0,1.0
 BM25 + fuzzy,tube coffee,named,8,0.8,0.5,1.0,0.830419897363192
-BM25 + fuzzy,vegan restaurant,dish,12,0.8,0.3333333333333333,0.5,0.6608397947263839
+BM25 + fuzzy,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
 BM25 + fuzzy,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
 BM25 + fuzzy,vietnamese food,dish,11,0.8,0.36363636363636365,1.0,0.7860137352654724
 BM25 + fuzzy,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 BM25 + fuzzy,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
 BM25 + fuzzy,កាហ្វេ នៅសែនសុខ,area,14,1.0,0.35714285714285715,1.0,1.0
 BM25 + fuzzy,គុយទាវ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8687949224876582
-BM25 + fuzzy,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+BM25 + fuzzy,តែគុជ,dish_kh,11,0.6,0.2727272727272727,1.0,0.7227265726449519
 BM25 + fuzzy,ត្រីអាំង,dish_kh,1,0.2,1.0,1.0,1.0
 BM25 + fuzzy,ទឹកក្រូច,dish_kh,6,0.4,0.3333333333333333,1.0,0.5531464700081437
 BM25 + fuzzy,នំខេក,dish_kh,9,1.0,0.5555555555555556,1.0,1.0
 BM25 + fuzzy,បាយសាច់ជ្រូក,dish_kh,8,1.0,0.625,1.0,1.0
-BM25 + fuzzy,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+BM25 + fuzzy,ប៊ឺហ្គឺ,dish_kh,13,0.8,0.3076923076923077,1.0,0.8687949224876582
 BM25 + fuzzy,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
 BM25 + fuzzy,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 BM25 + fuzzy,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
@@ -204,8 +204,8 @@ Hybrid (no filters),piza,typo,15,0.8,0.26666666666666666,1.0,0.8687949224876582
 Hybrid (no filters),pizza,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
 Hybrid (no filters),pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
 Hybrid (no filters),pizza in BKK1,area,7,0.2,0.14285714285714285,1.0,0.3391602052736161
-Hybrid (no filters),pizza near Aeon Mall 1,near,8,0.2,0.125,0.2,0.13120507751234178
-Hybrid (no filters),pizza near Central Market,near,10,0.4,0.2,0.5,0.36005461457723403
+Hybrid (no filters),pizza near Aeon Mall 1,near,8,0.2,0.125,0.3333333333333333,0.16958010263680806
+Hybrid (no filters),pizza near Central Market,near,10,0.4,0.2,0.5,0.34519134224686937
 Hybrid (no filters),prahok,dish,2,0.4,1.0,1.0,1.0
 Hybrid (no filters),ramen,dish,3,0.2,0.3333333333333333,0.5,0.2960819109658652
 Hybrid (no filters),ramen in BKK1,area,4,0.0,0.0,0.0,0.0
@@ -218,7 +218,7 @@ Hybrid (no filters),spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
 Hybrid (no filters),swensens,named,3,0.6,1.0,1.0,1.0
 Hybrid (no filters),thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
 Hybrid (no filters),tous les jours,named,3,0.6,1.0,1.0,1.0
-Hybrid (no filters),tube coffee,named,8,0.6,0.375,1.0,0.7227265726449519
+Hybrid (no filters),tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
 Hybrid (no filters),vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
 Hybrid (no filters),vegetarian food,meaning,10,1.0,0.5,1.0,1.0
 Hybrid (no filters),vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
@@ -231,7 +231,7 @@ Hybrid (no filters),ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
 Hybrid (no filters),ទឹកក្រូច,dish_kh,6,0.6,0.5,1.0,0.7227265726449519
 Hybrid (no filters),នំខេក,dish_kh,9,0.6,0.3333333333333333,0.5,0.5147714448836774
 Hybrid (no filters),បាយសាច់ជ្រូក,dish_kh,8,0.8,0.5,1.0,0.7860137352654724
-Hybrid (no filters),ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid (no filters),ប៊ឺហ្គឺ,dish_kh,13,0.8,0.3076923076923077,1.0,0.8687949224876582
 Hybrid (no filters),ភីហ្សា,dish_kh,12,0.8,0.3333333333333333,1.0,0.8687949224876582
 Hybrid (no filters),ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 Hybrid (no filters),ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
@@ -297,7 +297,7 @@ Hybrid,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
 Hybrid,swensens,named,3,0.6,1.0,1.0,1.0
 Hybrid,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
 Hybrid,tous les jours,named,3,0.6,1.0,1.0,1.0
-Hybrid,tube coffee,named,8,0.6,0.375,1.0,0.7227265726449519
+Hybrid,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
 Hybrid,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
 Hybrid,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
 Hybrid,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
@@ -310,7 +310,7 @@ Hybrid,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
 Hybrid,ទឹកក្រូច,dish_kh,6,0.6,0.5,1.0,0.7227265726449519
 Hybrid,នំខេក,dish_kh,9,0.6,0.3333333333333333,0.5,0.5147714448836774
 Hybrid,បាយសាច់ជ្រូក,dish_kh,8,0.8,0.5,1.0,0.7860137352654724
-Hybrid,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid,ប៊ឺហ្គឺ,dish_kh,13,0.8,0.3076923076923077,1.0,0.8687949224876582
 Hybrid,ភីហ្សា,dish_kh,12,0.8,0.3333333333333333,1.0,0.8687949224876582
 Hybrid,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 Hybrid,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
@@ -376,7 +376,7 @@ Hybrid + reranker,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
 Hybrid + reranker,swensens,named,3,0.6,1.0,1.0,1.0
 Hybrid + reranker,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
 Hybrid + reranker,tous les jours,named,3,0.6,1.0,1.0,1.0
-Hybrid + reranker,tube coffee,named,8,0.6,0.375,1.0,0.7227265726449519
+Hybrid + reranker,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
 Hybrid + reranker,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
 Hybrid + reranker,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
 Hybrid + reranker,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
@@ -394,3 +394,556 @@ Hybrid + reranker,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
 Hybrid + reranker,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 Hybrid + reranker,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
 Hybrid + reranker,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + multi-query,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query,beef skewers,dish,9,0.6,0.3333333333333333,0.5,0.5147714448836774
+Hybrid + multi-query,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query,breakfast,meaning,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + multi-query,bubble tae,typo,9,0.6,0.3333333333333333,1.0,0.7227265726449519
+Hybrid + multi-query,bubble tea,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,bubble tea in Sen Sok,area,8,1.0,0.625,1.0,1.0
+Hybrid + multi-query,burger,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + multi-query,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + multi-query,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query,cake shop,dish,7,0.0,0.0,0.0,0.0
+Hybrid + multi-query,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + multi-query,carry noodle,typo,8,1.0,0.625,1.0,1.0
+Hybrid + multi-query,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + multi-query,coffee in BKK1,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + multi-query,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + multi-query,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + multi-query,crab,dish,8,0.2,0.125,0.5,0.21398626473452756
+Hybrid + multi-query,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query,fine dining,meaning,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Hybrid + multi-query,grilled meat,meaning,13,0.6,0.23076923076923078,1.0,0.7227265726449519
+Hybrid + multi-query,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query,hot pot,meaning,9,0.6,0.3333333333333333,1.0,0.6843515475204855
+Hybrid + multi-query,ice cream,dish,11,0.6,0.2727272727272727,1.0,0.7227265726449519
+Hybrid + multi-query,indian food,dish,13,0.8,0.3076923076923077,1.0,0.8539316501572937
+Hybrid + multi-query,khmer bbq,dish,7,0.8,0.5714285714285714,1.0,0.8539316501572937
+Hybrid + multi-query,kofee,typo,8,0.6,0.375,0.3333333333333333,0.4468535299918563
+Hybrid + multi-query,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query,kuy teav,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + multi-query,lok lak,dish,6,0.8,0.6666666666666666,1.0,0.8539316501572937
+Hybrid + multi-query,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Hybrid + multi-query,num banh chok,dish,10,0.8,0.4,0.5,0.6608397947263839
+Hybrid + multi-query,num banh chuk,typo,7,0.8,0.5714285714285714,1.0,0.7860137352654724
+Hybrid + multi-query,pasta,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + multi-query,piza,typo,15,0.8,0.26666666666666666,1.0,0.8687949224876582
+Hybrid + multi-query,pizza,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + multi-query,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + multi-query,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + multi-query,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + multi-query,ramen,dish,3,0.2,0.3333333333333333,0.5,0.2960819109658652
+Hybrid + multi-query,ramen in BKK1,area,4,0.2,0.25,1.0,0.3903800499921017
+Hybrid + multi-query,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,salad,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query,smoothie,dish,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + multi-query,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + multi-query,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + multi-query,spicy food,meaning,17,0.8,0.23529411764705882,0.5,0.6608397947263839
+Hybrid + multi-query,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + multi-query,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + multi-query,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + multi-query,vegan restaurant,dish,12,0.8,0.3333333333333333,1.0,0.8539316501572937
+Hybrid + multi-query,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,ការ៉េម,dish_kh,11,0.8,0.36363636363636365,1.0,0.8539316501572937
+Hybrid + multi-query,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + multi-query,កាហ្វេ នៅសែនសុខ,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query,គុយទាវ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,តែគុជ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + multi-query,ទឹកក្រូច,dish_kh,6,0.6,0.5,1.0,0.7227265726449519
+Hybrid + multi-query,នំខេក,dish_kh,9,0.6,0.3333333333333333,0.3333333333333333,0.4468535299918563
+Hybrid + multi-query,បាយសាច់ជ្រូក,dish_kh,8,0.8,0.5,1.0,0.8539316501572937
+Hybrid + multi-query,ប៊ឺហ្គឺ,dish_kh,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query,ភីហ្សា,dish_kh,12,0.8,0.3333333333333333,1.0,0.8687949224876582
+Hybrid + multi-query,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + HyDE,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,beef skewers,dish,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + HyDE,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,bubble tae,typo,9,0.8,0.4444444444444444,1.0,0.8539316501572937
+Hybrid + HyDE,bubble tea,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + HyDE,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,bubble tea in Sen Sok,area,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + HyDE,burger,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + HyDE,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + HyDE,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + HyDE,burgr,typo,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + HyDE,cake shop,dish,7,0.2,0.14285714285714285,0.2,0.13120507751234178
+Hybrid + HyDE,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + HyDE,carry noodle,typo,8,1.0,0.625,1.0,1.0
+Hybrid + HyDE,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + HyDE,coffee in BKK1,area,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + HyDE,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + HyDE,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + HyDE,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + HyDE,crab,dish,8,0.2,0.125,1.0,0.3391602052736161
+Hybrid + HyDE,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,fine dining,meaning,3,0.4,0.6666666666666666,1.0,0.7039180890341347
+Hybrid + HyDE,grilled meat,meaning,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + HyDE,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,hot pot,meaning,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + HyDE,ice cream,dish,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + HyDE,indian food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,khmer bbq,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,kofee,typo,8,0.6,0.375,1.0,0.6843515475204855
+Hybrid + HyDE,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,kuy teav,dish,12,0.8,0.3333333333333333,1.0,0.7860137352654724
+Hybrid + HyDE,lok lak,dish,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + HyDE,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Hybrid + HyDE,num banh chok,dish,10,0.8,0.4,1.0,0.7860137352654724
+Hybrid + HyDE,num banh chuk,typo,7,0.6,0.42857142857142855,0.5,0.4912596920895758
+Hybrid + HyDE,pasta,dish,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + HyDE,piza,typo,15,0.8,0.26666666666666666,1.0,0.8539316501572937
+Hybrid + HyDE,pizza,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + HyDE,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + HyDE,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + HyDE,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + HyDE,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + HyDE,ramen,dish,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Hybrid + HyDE,ramen in BKK1,area,4,0.6,0.75,1.0,0.8048099750039491
+Hybrid + HyDE,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,salad,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,smoothie,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + HyDE,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + HyDE,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + HyDE,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + HyDE,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + HyDE,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + HyDE,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + HyDE,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + HyDE,vietnamese food,dish,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + HyDE,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,កាហ្វេ,dish_kh,15,0.6,0.2,1.0,0.6164336326286644
+Hybrid + HyDE,កាហ្វេ នៅសែនសុខ,area,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + HyDE,គុយទាវ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + HyDE,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + HyDE,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + HyDE,ទឹកក្រូច,dish_kh,6,0.6,0.5,1.0,0.6548086577531307
+Hybrid + HyDE,នំខេក,dish_kh,9,0.8,0.4444444444444444,1.0,0.7860137352654724
+Hybrid + HyDE,បាយសាច់ជ្រូក,dish_kh,8,0.8,0.5,1.0,0.7860137352654724
+Hybrid + HyDE,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + HyDE,ភីហ្សា,dish_kh,12,0.8,0.3333333333333333,1.0,0.8687949224876582
+Hybrid + HyDE,ម្ហូបចិន,dish_kh,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + HyDE,ម្ហូបថៃ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8539316501572937
+Hybrid + HyDE,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query + HyDE,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + multi-query + HyDE,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query + HyDE,beef skewers,dish,9,0.6,0.3333333333333333,1.0,0.639945385422766
+Hybrid + multi-query + HyDE,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query + HyDE,breakfast,meaning,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + multi-query + HyDE,bubble tae,typo,9,0.6,0.3333333333333333,1.0,0.6992148198508501
+Hybrid + multi-query + HyDE,bubble tea,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query + HyDE,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,bubble tea in Sen Sok,area,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,burger,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + multi-query + HyDE,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query + HyDE,cake shop,dish,7,0.0,0.0,0.0,0.0
+Hybrid + multi-query + HyDE,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + multi-query + HyDE,carry noodle,typo,8,0.8,0.5,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,coffee in BKK1,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + multi-query + HyDE,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + multi-query + HyDE,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + multi-query + HyDE,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,crab,dish,8,0.2,0.125,1.0,0.3391602052736161
+Hybrid + multi-query + HyDE,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query + HyDE,fine dining,meaning,3,0.4,0.6666666666666666,1.0,0.7039180890341347
+Hybrid + multi-query + HyDE,grilled meat,meaning,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query + HyDE,hot pot,meaning,9,0.8,0.4444444444444444,1.0,0.7860137352654724
+Hybrid + multi-query + HyDE,ice cream,dish,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,indian food,dish,13,0.6,0.23076923076923078,1.0,0.7227265726449519
+Hybrid + multi-query + HyDE,khmer bbq,dish,7,0.6,0.42857142857142855,1.0,0.7227265726449519
+Hybrid + multi-query + HyDE,kofee,typo,8,0.4,0.25,0.5,0.36005461457723403
+Hybrid + multi-query + HyDE,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + multi-query + HyDE,kuy teav,dish,12,0.8,0.3333333333333333,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,lok lak,dish,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + multi-query + HyDE,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,noodles in Mean Chey,area,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,num banh chok,dish,10,0.8,0.4,0.5,0.6608397947263839
+Hybrid + multi-query + HyDE,num banh chuk,typo,7,0.6,0.42857142857142855,0.5,0.5296347172140421
+Hybrid + multi-query + HyDE,pasta,dish,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,piza,typo,15,0.8,0.26666666666666666,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,pizza,dish,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + multi-query + HyDE,pizza in BKK1,area,7,0.8,0.5714285714285714,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + multi-query + HyDE,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,ramen,dish,3,0.2,0.3333333333333333,0.5,0.2960819109658652
+Hybrid + multi-query + HyDE,ramen in BKK1,area,4,0.4,0.5,1.0,0.5855700749881525
+Hybrid + multi-query + HyDE,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,salad,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + multi-query + HyDE,smoothie,dish,11,0.8,0.36363636363636365,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + multi-query + HyDE,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + multi-query + HyDE,spicy food,meaning,17,0.8,0.23529411764705882,0.5,0.6608397947263839
+Hybrid + multi-query + HyDE,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,thai food,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + multi-query + HyDE,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,vegan restaurant,dish,12,0.8,0.3333333333333333,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + multi-query + HyDE,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,កាហ្វេ,dish_kh,15,0.6,0.2,1.0,0.6164336326286644
+Hybrid + multi-query + HyDE,កាហ្វេ នៅសែនសុខ,area,14,0.8,0.2857142857142857,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,គុយទាវ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + multi-query + HyDE,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + multi-query + HyDE,ទឹកក្រូច,dish_kh,6,0.6,0.5,1.0,0.6548086577531307
+Hybrid + multi-query + HyDE,នំខេក,dish_kh,9,0.6,0.3333333333333333,0.5,0.4912596920895758
+Hybrid + multi-query + HyDE,បាយសាច់ជ្រូក,dish_kh,8,0.8,0.5,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,ប៊ឺហ្គឺ,dish_kh,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,ភីហ្សា,dish_kh,12,0.8,0.3333333333333333,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,ម្ហូបចិន,dish_kh,11,0.8,0.36363636363636365,1.0,0.8687949224876582
+Hybrid + multi-query + HyDE,ម្ហូបថៃ,dish_kh,11,0.8,0.36363636363636365,1.0,0.8539316501572937
+Hybrid + multi-query + HyDE,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,beef skewers,dish,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,bubble tae,typo,9,0.4,0.2222222222222222,1.0,0.48522855511632257
+Hybrid + reranker + multi-query,bubble tea,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,bubble tea in Sen Sok,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query,burger,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + multi-query,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + multi-query,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,cake shop,dish,7,0.4,0.2857142857142857,1.0,0.5531464700081437
+Hybrid + reranker + multi-query,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + multi-query,carry noodle,typo,8,0.6,0.375,0.5,0.5147714448836774
+Hybrid + reranker + multi-query,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + reranker + multi-query,coffee in BKK1,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + multi-query,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + reranker + multi-query,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + multi-query,crab,dish,8,0.4,0.25,0.5,0.34519134224686937
+Hybrid + reranker + multi-query,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,fine dining,meaning,3,0.4,0.6666666666666666,1.0,0.6508205185601091
+Hybrid + reranker + multi-query,grilled meat,meaning,13,0.6,0.23076923076923078,0.5,0.5147714448836774
+Hybrid + reranker + multi-query,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,hot pot,meaning,9,0.8,0.4444444444444444,1.0,0.8539316501572937
+Hybrid + reranker + multi-query,ice cream,dish,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + reranker + multi-query,indian food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,khmer bbq,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,kofee,typo,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + multi-query,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,kuy teav,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query,lok lak,dish,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Hybrid + reranker + multi-query,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query,num banh chok,dish,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,num banh chuk,typo,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,pasta,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,piza,typo,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + multi-query,pizza,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + reranker + multi-query,ramen,dish,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Hybrid + reranker + multi-query,ramen in BKK1,area,4,0.4,0.5,1.0,0.5855700749881525
+Hybrid + reranker + multi-query,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,salad,dish,13,0.8,0.3076923076923077,1.0,0.8539316501572937
+Hybrid + reranker + multi-query,smoothie,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + multi-query,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + multi-query,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + multi-query,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + multi-query,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + multi-query,កាហ្វេ នៅសែនសុខ,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query,គុយទាវ,dish_kh,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + reranker + multi-query,តែគុជ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query,ទឹកក្រូច,dish_kh,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + multi-query,នំខេក,dish_kh,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query,បាយសាច់ជ្រូក,dish_kh,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + HyDE,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + HyDE,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,beef skewers,dish,9,0.6,0.3333333333333333,1.0,0.6548086577531307
+Hybrid + reranker + HyDE,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,bubble tae,typo,9,0.4,0.2222222222222222,1.0,0.48522855511632257
+Hybrid + reranker + HyDE,bubble tea,dish,14,0.6,0.21428571428571427,1.0,0.6992148198508501
+Hybrid + reranker + HyDE,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,bubble tea in Sen Sok,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + HyDE,burger,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + reranker + HyDE,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + HyDE,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + HyDE,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + HyDE,cake shop,dish,7,0.4,0.2857142857142857,1.0,0.5531464700081437
+Hybrid + reranker + HyDE,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + HyDE,carry noodle,typo,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + HyDE,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + reranker + HyDE,coffee in BKK1,area,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + reranker + HyDE,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + HyDE,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + reranker + HyDE,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + HyDE,crab,dish,8,0.4,0.25,1.0,0.5087403079104241
+Hybrid + reranker + HyDE,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,fine dining,meaning,3,0.6,1.0,1.0,0.8529278650606567
+Hybrid + reranker + HyDE,grilled meat,meaning,13,0.8,0.3076923076923077,0.5,0.6608397947263839
+Hybrid + reranker + HyDE,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + HyDE,hot pot,meaning,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + HyDE,ice cream,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,indian food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + HyDE,khmer bbq,dish,7,0.8,0.5714285714285714,1.0,0.7860137352654724
+Hybrid + reranker + HyDE,kofee,typo,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + HyDE,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,kuy teav,dish,12,0.8,0.3333333333333333,1.0,0.8539316501572937
+Hybrid + reranker + HyDE,lok lak,dish,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Hybrid + reranker + HyDE,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + HyDE,num banh chok,dish,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,num banh chuk,typo,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,pasta,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + HyDE,piza,typo,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + HyDE,pizza,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + HyDE,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + HyDE,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + HyDE,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + HyDE,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + reranker + HyDE,ramen,dish,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Hybrid + reranker + HyDE,ramen in BKK1,area,4,0.4,0.5,1.0,0.5855700749881525
+Hybrid + reranker + HyDE,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,salad,dish,13,0.8,0.3076923076923077,1.0,0.8539316501572937
+Hybrid + reranker + HyDE,smoothie,dish,11,0.8,0.36363636363636365,1.0,0.7860137352654724
+Hybrid + reranker + HyDE,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + reranker + HyDE,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + HyDE,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + HyDE,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + HyDE,thai food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + HyDE,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + HyDE,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + HyDE,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + HyDE,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + HyDE,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + HyDE,កាហ្វេ នៅសែនសុខ,area,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + reranker + HyDE,គុយទាវ,dish_kh,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + reranker + HyDE,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.830419897363192
+Hybrid + reranker + HyDE,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + HyDE,ទឹកក្រូច,dish_kh,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Hybrid + reranker + HyDE,នំខេក,dish_kh,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + HyDE,បាយសាច់ជ្រូក,dish_kh,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + HyDE,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + HyDE,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + HyDE,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + HyDE,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,beef skewers,dish,9,0.6,0.3333333333333333,1.0,0.6548086577531307
+Hybrid + reranker + multi-query + HyDE,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,bubble tae,typo,9,0.4,0.2222222222222222,1.0,0.48522855511632257
+Hybrid + reranker + multi-query + HyDE,bubble tea,dish,14,0.8,0.2857142857142857,1.0,0.830419897363192
+Hybrid + reranker + multi-query + HyDE,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,bubble tea in Sen Sok,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,burger,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Hybrid + reranker + multi-query + HyDE,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,burger king,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,cake shop,dish,7,0.4,0.2857142857142857,1.0,0.5531464700081437
+Hybrid + reranker + multi-query + HyDE,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,carry noodle,typo,8,0.8,0.5,0.5,0.6608397947263839
+Hybrid + reranker + multi-query + HyDE,chatime,named,5,1.0,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,coffee in BKK1,area,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Hybrid + reranker + multi-query + HyDE,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,costa coffee,named,4,0.8,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,crab,dish,8,0.4,0.25,1.0,0.5087403079104241
+Hybrid + reranker + multi-query + HyDE,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,fine dining,meaning,3,0.4,0.6666666666666666,1.0,0.6508205185601091
+Hybrid + reranker + multi-query + HyDE,grilled meat,meaning,13,0.8,0.3076923076923077,0.5,0.6608397947263839
+Hybrid + reranker + multi-query + HyDE,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,hot pot,meaning,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ice cream,dish,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + reranker + multi-query + HyDE,indian food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,khmer bbq,dish,7,0.8,0.5714285714285714,1.0,0.7860137352654724
+Hybrid + reranker + multi-query + HyDE,kofee,typo,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + multi-query + HyDE,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,kuy teav,dish,12,0.8,0.3333333333333333,1.0,0.8539316501572937
+Hybrid + reranker + multi-query + HyDE,lok lak,dish,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Hybrid + reranker + multi-query + HyDE,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,num banh chok,dish,10,0.8,0.4,1.0,0.8539316501572937
+Hybrid + reranker + multi-query + HyDE,num banh chuk,typo,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,pasta,dish,14,1.0,0.35714285714285715,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,piza,typo,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,pizza,dish,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + reranker + multi-query + HyDE,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,prahok,dish,2,0.4,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ramen,dish,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Hybrid + reranker + multi-query + HyDE,ramen in BKK1,area,4,0.4,0.5,1.0,0.5855700749881525
+Hybrid + reranker + multi-query + HyDE,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,salad,dish,13,0.8,0.3076923076923077,1.0,0.8539316501572937
+Hybrid + reranker + multi-query + HyDE,smoothie,dish,11,0.8,0.36363636363636365,1.0,0.7860137352654724
+Hybrid + reranker + multi-query + HyDE,something cold,meaning,5,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query + HyDE,sour soup,dish,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query + HyDE,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,swensens,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,thai food,dish,13,0.8,0.3076923076923077,1.0,0.7860137352654724
+Hybrid + reranker + multi-query + HyDE,tous les jours,named,3,0.6,1.0,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Hybrid + reranker + multi-query + HyDE,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,កាហ្វេ នៅសែនសុខ,area,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Hybrid + reranker + multi-query + HyDE,គុយទាវ,dish_kh,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Hybrid + reranker + multi-query + HyDE,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.830419897363192
+Hybrid + reranker + multi-query + HyDE,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Hybrid + reranker + multi-query + HyDE,ទឹកក្រូច,dish_kh,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Hybrid + reranker + multi-query + HyDE,នំខេក,dish_kh,9,1.0,0.5555555555555556,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,បាយសាច់ជ្រូក,dish_kh,8,1.0,0.625,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Hybrid + reranker + multi-query + HyDE,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,bbq in Chamkar Mon,area,13,1.0,0.38461538461538464,1.0,1.0
+Reranker + multi-query + HyDE + retry,bbq in Sen Sok,area,12,1.0,0.4166666666666667,1.0,1.0
+Reranker + multi-query + HyDE + retry,bbq near Russian Market,near,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,beef skewers,dish,9,0.6,0.3333333333333333,1.0,0.6548086577531307
+Reranker + multi-query + HyDE + retry,boat noodle,dish,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,breakfast,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,bubble tae,typo,9,0.4,0.2222222222222222,1.0,0.48522855511632257
+Reranker + multi-query + HyDE + retry,bubble tea,dish,14,0.8,0.2857142857142857,1.0,0.830419897363192
+Reranker + multi-query + HyDE + retry,bubble tea in Daun Penh,area,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,bubble tea in Sen Sok,area,8,1.0,0.625,1.0,1.0
+Reranker + multi-query + HyDE + retry,burger,dish,13,0.8,0.3076923076923077,1.0,0.8687949224876582
+Reranker + multi-query + HyDE + retry,burger in Daun Penh,area,6,1.0,0.8333333333333334,1.0,1.0
+Reranker + multi-query + HyDE + retry,burger king,named,4,0.8,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,burgr,typo,14,1.0,0.35714285714285715,1.0,1.0
+Reranker + multi-query + HyDE + retry,cake shop,dish,7,0.4,0.2857142857142857,1.0,0.5531464700081437
+Reranker + multi-query + HyDE + retry,carls jr,named,6,1.0,0.8333333333333334,1.0,1.0
+Reranker + multi-query + HyDE + retry,carry noodle,typo,8,0.8,0.5,0.5,0.6608397947263839
+Reranker + multi-query + HyDE + retry,chatime,named,5,1.0,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,coffee in BKK1,area,14,1.0,0.35714285714285715,1.0,1.0
+Reranker + multi-query + HyDE + retry,coffee in Chroy Changvar,area,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,coffee in Toul Kork,area,17,1.0,0.29411764705882354,1.0,1.0
+Reranker + multi-query + HyDE + retry,coffee near CADT,near,4,0.8,1.0,1.0,0.9828920819566879
+Reranker + multi-query + HyDE + retry,coffee near Royal Palace,near,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,costa coffee,named,4,0.8,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,crab,dish,8,0.4,0.25,1.0,0.5087403079104241
+Reranker + multi-query + HyDE + retry,croissant,dish,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,fine dining,meaning,3,0.4,0.6666666666666666,1.0,0.6508205185601091
+Reranker + multi-query + HyDE + retry,grilled meat,meaning,13,0.8,0.3076923076923077,0.5,0.6608397947263839
+Reranker + multi-query + HyDE + retry,halal food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Reranker + multi-query + HyDE + retry,hot pot,meaning,9,1.0,0.5555555555555556,1.0,1.0
+Reranker + multi-query + HyDE + retry,ice cream,dish,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Reranker + multi-query + HyDE + retry,indian food,dish,13,1.0,0.38461538461538464,1.0,1.0
+Reranker + multi-query + HyDE + retry,khmer bbq,dish,7,0.8,0.5714285714285714,1.0,0.7860137352654724
+Reranker + multi-query + HyDE + retry,kofee,typo,8,0.8,0.5,1.0,0.8687949224876582
+Reranker + multi-query + HyDE + retry,koi the,named,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,kuy teav,dish,12,0.8,0.3333333333333333,1.0,0.8539316501572937
+Reranker + multi-query + HyDE + retry,lok lak,dish,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Reranker + multi-query + HyDE + retry,lucky burger,named,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,nom bang chok,typo,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,noodles in Mean Chey,area,8,1.0,0.625,1.0,1.0
+Reranker + multi-query + HyDE + retry,num banh chok,dish,10,0.8,0.4,1.0,0.8539316501572937
+Reranker + multi-query + HyDE + retry,num banh chuk,typo,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,pasta,dish,14,1.0,0.35714285714285715,1.0,1.0
+Reranker + multi-query + HyDE + retry,piza,typo,15,1.0,0.3333333333333333,1.0,1.0
+Reranker + multi-query + HyDE + retry,pizza,dish,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Reranker + multi-query + HyDE + retry,pizza company,named,9,1.0,0.5555555555555556,1.0,1.0
+Reranker + multi-query + HyDE + retry,pizza in BKK1,area,7,1.0,0.7142857142857143,1.0,1.0
+Reranker + multi-query + HyDE + retry,pizza near Aeon Mall 1,near,8,1.0,0.625,1.0,1.0
+Reranker + multi-query + HyDE + retry,pizza near Central Market,near,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,prahok,dish,2,0.4,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,ramen,dish,3,0.2,0.3333333333333333,1.0,0.46927872602275644
+Reranker + multi-query + HyDE + retry,ramen in BKK1,area,4,0.4,0.5,1.0,0.5855700749881525
+Reranker + multi-query + HyDE + retry,rooftop,meaning,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,salad,dish,13,0.8,0.3076923076923077,1.0,0.8539316501572937
+Reranker + multi-query + HyDE + retry,smoothie,dish,11,0.8,0.36363636363636365,1.0,0.7860137352654724
+Reranker + multi-query + HyDE + retry,something cold,meaning,5,0.0,0.0,0.0,0.0
+Reranker + multi-query + HyDE + retry,sour soup,dish,1,0.0,0.0,0.0,0.0
+Reranker + multi-query + HyDE + retry,spicy food,meaning,17,1.0,0.29411764705882354,1.0,1.0
+Reranker + multi-query + HyDE + retry,swensens,named,3,0.6,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,thai food,dish,13,0.8,0.3076923076923077,1.0,0.7860137352654724
+Reranker + multi-query + HyDE + retry,tous les jours,named,3,0.6,1.0,1.0,1.0
+Reranker + multi-query + HyDE + retry,tube coffee,named,8,0.8,0.5,1.0,0.8687949224876582
+Reranker + multi-query + HyDE + retry,vegan restaurant,dish,12,1.0,0.4166666666666667,1.0,1.0
+Reranker + multi-query + HyDE + retry,vegetarian food,meaning,10,1.0,0.5,1.0,1.0
+Reranker + multi-query + HyDE + retry,vietnamese food,dish,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,ការ៉េម,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,កាហ្វេ,dish_kh,15,1.0,0.3333333333333333,1.0,1.0
+Reranker + multi-query + HyDE + retry,កាហ្វេ នៅសែនសុខ,area,14,0.8,0.2857142857142857,1.0,0.8539316501572937
+Reranker + multi-query + HyDE + retry,គុយទាវ,dish_kh,11,0.8,0.36363636363636365,0.5,0.6608397947263839
+Reranker + multi-query + HyDE + retry,តែគុជ,dish_kh,11,0.8,0.36363636363636365,1.0,0.830419897363192
+Reranker + multi-query + HyDE + retry,ត្រីអាំង,dish_kh,1,0.0,0.0,0.0,0.0
+Reranker + multi-query + HyDE + retry,ទឹកក្រូច,dish_kh,6,0.8,0.6666666666666666,1.0,0.7860137352654724
+Reranker + multi-query + HyDE + retry,នំខេក,dish_kh,9,1.0,0.5555555555555556,1.0,1.0
+Reranker + multi-query + HyDE + retry,បាយសាច់ជ្រូក,dish_kh,8,1.0,0.625,1.0,1.0
+Reranker + multi-query + HyDE + retry,ប៊ឺហ្គឺ,dish_kh,13,1.0,0.38461538461538464,1.0,1.0
+Reranker + multi-query + HyDE + retry,ភីហ្សា,dish_kh,12,1.0,0.4166666666666667,1.0,1.0
+Reranker + multi-query + HyDE + retry,ម្ហូបចិន,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,ម្ហូបថៃ,dish_kh,11,1.0,0.45454545454545453,1.0,1.0
+Reranker + multi-query + HyDE + retry,ស៊ុបឆ្នាំងដី,dish_kh,10,1.0,0.5,1.0,1.0

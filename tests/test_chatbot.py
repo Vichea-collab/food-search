@@ -946,3 +946,103 @@ class TestNoRepeats:
         a = conversation(["do you know Brown Coffee?", "can it deliver?"], model="none")
         text = a[1]["answer"]
         assert text.count("foodpanda.com.kh") <= len(set(re.findall(r"\((https?://[^)]+)\)", text))), text
+
+
+class TestFusion:
+    """14. Multi-query + HyDE (RAG-Fusion), search again when nothing is found, shorter answer prompts (17 Nov)"""
+
+    @pytest.fixture(autouse=True)
+    def _modules(self, client, monkeypatch):
+        from food_search import llm, search
+        self.S, self.L = search, llm
+        monkeypatch.setattr(llm, "RAG_FUSION", True)       # off by default (measured, see config.py): on for these tests
+        monkeypatch.setattr(llm, "RAG_HYDE", True)
+
+    def test_off_by_default_the_plan_asks_for_no_wordings(self, monkeypatch):
+        monkeypatch.setattr(self.L, "RAG_FUSION", False)
+        monkeypatch.setattr(self.L, "RAG_HYDE", False)
+        assert '"hyde"' not in self.L.build_plan_prompt("pizza", [], None)
+        assert self.L.expand_search("lok lak in BKK1") == {}
+
+    def test_rrf_merges_ranks(self):
+        import numpy as np
+        rows = np.array([True, True, True, False])
+        a = np.array([3.0, 2.0, 1.0, 9.0])               # ranks 1 2 3 (row 3 is not a candidate)
+        b = np.array([1.0, 3.0, 2.0, 9.0])               # ranks 3 1 2
+        fused = self.S.rrf_order([a, b], [1.0, 1.0], rows)
+        assert fused[3] == 0 and fused[1] > fused[0] > fused[2]     # row 1: ranks 2+1 beats row 0: 1+3
+
+    def test_no_wordings_is_the_plain_search(self):
+        plain = self.S.hybrid_search("lok lak", 10)
+        assert plain["id"].tolist() == self.S.hybrid_search("lok lak", 10, variants=[], hyde="")["id"].tolist()
+        assert plain.attrs["fused"] == []
+
+    def test_wordings_keep_the_questions_conditions_and_dish(self):
+        r = self.S.hybrid_search("kuy teav in Toul Kork", 10, variants=["pizza in Sen Sok", "noodle soup"],
+                                 hyde="A street stall serving kuy teav (គុយទាវ)")
+        assert r.attrs["fused"] == ["pizza", "noodle soup", "hyde"]
+        assert set(r["area"]) == {"Toul Kork"}                     # the AI's "in Sen Sok" changes nothing
+        rows = self.S.df.set_index("id").loc[r["id"]]
+        assert all("kuyteav" in d or "គុយទាវ" in d or "kuyteav" in str(m) for d, m in zip(rows["doc_key"], rows["menu_key"]))
+
+    def test_a_named_place_and_near_skip_the_wordings(self):
+        assert self.S.hybrid_search("Brown coffee", 5, variants=["coffee shop"]).attrs["fused"] == []
+        near = self.S.hybrid_search("coffee near me", 5, user_loc=(11.5564, 104.9282), variants=["cafe"], hyde="A cafe")
+        assert near.attrs["fused"] == [] and near["distance_km"].is_monotonic_increasing
+
+    def test_nothing_open_drops_open_now_and_says_so(self):
+        from datetime import datetime
+        night = datetime(2026, 11, 17, 3, 30, tzinfo=self.S.TZ)
+        assert len(self.S.hybrid_search("amok open now", 5, now=night)) == 0
+        r = self.S.search_with_retry("amok open now", 5, now=night)
+        assert len(r) and r.attrs["relaxed"] == {"open_now": True}
+        assert self.L.search_lead(r, "en").startswith("Nothing matched open now, so I left that out.")
+        assert self.L.search_lead(r, "kh").startswith("គ្មានហាងកំពុងបើកទេ")
+        assert "open now" not in self.L.search_lead(r, "en").split("left that out.")[1]   # no longer claimed
+
+    def test_nothing_under_the_price_drops_the_price(self):
+        r = self.S.search_with_retry("sushi under $1", 5)
+        assert len(r) and r.attrs["relaxed"] == {"max_price": 1.0}
+        assert "under $1" in self.L.retry_note(r, "en")
+
+    def test_unknown_words_try_another_wording_that_names_a_dish(self):
+        assert len(self.S.hybrid_search("zzqxw", 5)) == 0
+        assert len(self.S.search_with_retry("zzqxw", 5, variants=["zzqxw stuff"])) == 0   # no known dish: no guess
+        r = self.S.search_with_retry("zzqxw", 5, variants=["zzqxw stuff", "kuy teav"])
+        assert len(r) and r.attrs["retried_with"] == "kuy teav"
+        assert self.L.search_lead(r, "en").startswith("Nothing matched “zzqxw”, so I searched for “kuy teav” instead.")
+
+    def test_the_district_is_never_dropped(self):
+        r = self.S.search_with_retry("lok lak in Toul Kork", 5)
+        assert not r.attrs.get("relaxed") and set(r["area"]) <= {"Toul Kork"}
+
+    def test_expansions_are_checked_and_kept(self):
+        L = self.L
+        out = L.keep_expansion("kuy teav in BKK1", {"variants": ["kuy teav", "noodle soup", "គុយទាវ", "x"],
+                                                     "hyde": "A  stall\n serving kuy teav"})
+        assert out == {"variants": ["noodle soup", "គុយទាវ"], "hyde": "A stall serving kuy teav"}   # own words out, 2 max
+        assert L.expand_search("kuy teav", "none") == L.EXPANSIONS["kuy teav"]         # same food words: cached
+        assert L.expand_search("pizza near me") == {}                                  # sorted by distance: none
+        assert L.expand_search("never searched before xyz", "none") == {}              # no model: no call
+
+    def test_the_plan_writes_the_wordings(self, monkeypatch):
+        L = self.L
+        plan_json = ('{"action": "search", "query": "romantic dinner", "places": [], '
+                     '"variants": ["date night restaurant", "romantic restaurant"], "hyde": "A candle-lit restaurant"}')
+        monkeypatch.setattr(L, "complete", lambda *a, **k: (plan_json, L.MODELS[0]))
+        L.EXPANSIONS.pop("romantic dinner", None)
+        plan = L.plan_turn("somewhere romantic for a date tonight", [], None)
+        assert plan["action"] == "search" and "expansion" not in plan
+        assert L.EXPANSIONS[L.expansion_key(plan["query"])]["hyde"] == "A candle-lit restaurant"
+
+    def test_the_answer_prompt_has_only_the_menu_items_that_matter(self):
+        rows = self.S.df[self.S.df["menu"].fillna("").str.len() > 20000].head(5)
+        assert len(rows)
+        prompt = self.L.build_prompt("cheap coffee", rows)
+        assert len(prompt) < 12000                                  # was ~55,000 with whole menus
+        menu = self.L.prompt_menu(rows.iloc[0], "coffee")
+        assert menu.count(";") <= self.L.PROMPT_MENU_ITEMS - 1 and "more items" in menu
+
+    def test_demo_shows_the_fusion_step(self, client):
+        d = client.post("/api/demo/ask", json={"query": "lok lak", "model": "none"}).json()
+        assert {"variants", "hyde", "fused", "expand_ms", "retry"} <= set(d["steps"])
