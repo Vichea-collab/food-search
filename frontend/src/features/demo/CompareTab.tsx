@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { api, ApiError } from "../../lib/api";
-import type { CompareResponse, RankedRow } from "../../lib/types";
+import type { BooleanResponse, CompareResponse, RankedRow } from "../../lib/types";
 import { Meter } from "./Meter";
 
 const EXAMPLES = ["curry noodle", "carry nodle", "something sweet and cold", "ភីហ្សា", "coffee open late"];
+const BOOL_EXAMPLES = ["pizza AND NOT coffee", "(amok OR curry) AND noodle", '"kuy teav" AND NOT cafe', "coffee OR tea"];
 
 /** One ranked list. scaleMax: a fixed scale for scores that have one (cosine 0–1); none = relative to the best row. */
 function RankedList({ title, sub, rows, inHybrid, digits, scaleMax }: {
@@ -37,13 +38,18 @@ function RankedList({ title, sub, rows, inHybrid, digits, scaleMax }: {
   );
 }
 
-/** BM25 vs embeddings vs hybrid for the same query: shows why the app combines keywords and meaning. */
+/** Classical (TF-IDF, Cosine, BM25) vs embeddings vs hybrid + Boolean inverted-index search. */
 export function CompareTab() {
   const [query, setQuery] = useState("");
   const [weight, setWeight] = useState(0.5);
   const [result, setResult] = useState<CompareResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const [boolQuery, setBoolQuery] = useState("");
+  const [boolResult, setBoolResult] = useState<BooleanResponse | null>(null);
+  const [boolBusy, setBoolBusy] = useState(false);
+  const [boolError, setBoolError] = useState<string | null>(null);
 
   const run = async (q = query, w = weight) => {
     if (!q.trim() || busy) return;
@@ -59,9 +65,28 @@ export function CompareTab() {
     }
   };
 
+  const runBool = async (q = boolQuery) => {
+    if (!q.trim() || boolBusy) return;
+    setBoolBusy(true);
+    setBoolError(null);
+    try {
+      setBoolResult(await api.demoBoolean(q));
+    } catch (e) {
+      setBoolError(e instanceof ApiError && e.kind === "client" && e.message !== "client" ? e.message
+        : "Couldn't run Boolean search right now.");
+    } finally {
+      setBoolBusy(false);
+    }
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     void run();
+  };
+
+  const submitBool = (e: FormEvent) => {
+    e.preventDefault();
+    void runBool();
   };
 
   const inHybrid = new Set(result?.in_hybrid ?? []);
@@ -114,13 +139,52 @@ export function CompareTab() {
             )}
           </div>
           <div className="demo-compare-grid">
-            <RankedList title="BM25" sub="Keyword match, with typo fixing (bars relative to the best match)"
+            <RankedList title="TF-IDF" sub="Inverted index, unnormalized log-TF × IDF (favors longer docs)"
+                        rows={result.tfidf} inHybrid={inHybrid} digits={1} />
+            <RankedList title="TF-IDF Cosine" sub="Vector space model: L2-normalized TF-IDF cosine similarity 0–1"
+                        rows={result.tfidf_cosine} inHybrid={inHybrid} digits={3} scaleMax={1} />
+            <RankedList title="BM25" sub="TF saturation + length norm + typo fixing (bars relative to best)"
                         rows={result.bm25} inHybrid={inHybrid} digits={1} />
             <RankedList title="Embeddings" sub="Meaning (multilingual MiniLM), cosine similarity 0–1"
                         rows={result.embeddings} inHybrid={inHybrid} digits={2} scaleMax={1} />
             <RankedList title="Hybrid (what the app uses)"
                         sub={`${result.weight.toFixed(2)} × embedding + ${(1 - result.weight).toFixed(2)} × BM25, after filters`}
                         rows={result.hybrid} inHybrid={inHybrid} digits={2} scaleMax={1} />
+          </div>
+        </>
+      )}
+
+      <hr className="demo-sep" />
+      <form className="demo-compare-form" onSubmit={submitBool}>
+        <div className="demo-field grow">
+          <label htmlFor="boolQuery">Boolean query (inverted index: AND, OR, NOT, quotes, parentheses)</label>
+          <input id="boolQuery" type="text" maxLength={500} autoComplete="off" value={boolQuery}
+                 placeholder="e.g. pizza AND NOT coffee, or (amok OR curry) AND noodle"
+                 onChange={(e) => setBoolQuery(e.target.value)} />
+        </div>
+        <button type="submit" className="demo-btn primary" disabled={boolBusy || !boolQuery.trim()}>
+          {boolBusy ? "Searching…" : "Boolean search"}
+        </button>
+      </form>
+      <p className="demo-try-label">Try Boolean</p>
+      <div className="demo-pills">
+        {BOOL_EXAMPLES.map((q) => (
+          <button key={q} type="button" disabled={boolBusy} onClick={() => { setBoolQuery(q); void runBool(q); }}>{q}</button>
+        ))}
+      </div>
+      {boolError && <p className="demo-error" role="alert">{boolError}</p>}
+      {boolResult && (
+        <>
+          <div className="demo-summary">
+            <p>
+              Parsed: <code>{boolResult.parsed || "(empty)"}</code> · matched{" "}
+              <b>{boolResult.total_matches.toLocaleString()}</b> places across{" "}
+              <b>{boolResult.vocab_size.toLocaleString()}</b> indexed terms (showing top {boolResult.top_k} by TF-IDF cosine)
+            </p>
+          </div>
+          <div className="demo-compare-grid">
+            <RankedList title="Boolean matches" sub="Exact set match from inverted index, tie-broken by TF-IDF cosine"
+                        rows={boolResult.results} inHybrid={new Set()} digits={3} scaleMax={1} />
           </div>
         </>
       )}

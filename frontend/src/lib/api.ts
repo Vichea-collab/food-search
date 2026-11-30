@@ -1,6 +1,6 @@
 /** Typed client for the backend API (backend/food_search/api). In development Vite forwards /api to the
  *  Python server; in production the Python server serves this app itself, so paths are always relative. */
-import type { AppConfig, ChatResponse, CompareResponse, Coords, DataStats, DemoAskResponse, DemoPhotoResponse } from "./types";
+import type { AppConfig, BooleanResponse, ChatResponse, CompareResponse, Coords, DataStats, DemoAskResponse, DemoPhotoResponse } from "./types";
 import { inTelegram, tg } from "./telegram";
 
 export class ApiError extends Error {
@@ -127,6 +127,7 @@ export const api = {
     postJson<ChatResponse>("/api/dish", { dish_id: dishId, lang, location: location ?? null, photo_id: photoId ?? null }),
   demoAsk: (query: string, model: string | null) => postJson<DemoAskResponse>("/api/demo/ask", { query, model }),
   demoCompare: (query: string, weight: number) => postJson<CompareResponse>("/api/demo/compare", { query, weight }),
+  demoBoolean: (query: string) => postJson<BooleanResponse>("/api/demo/boolean", { query }),
   demoData: () => request<DataStats>("/api/demo/data"),
   /** A photo, with every step of the image classifier (what it sees, top 5, then the dish's recipe and places). */
   demoPhoto: (file: File) => {

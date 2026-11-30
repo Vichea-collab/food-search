@@ -14,3 +14,132 @@
   fp-uq54: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/uq54/midam-bkk-uq54
   robots.txt unreadable: waiting 10 minutes; retrying this page
 [robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1794 None - 0 items, rating None
+  2/1794 Cheon Tong Korean Restaurant (BKK 1) - 29 items, rating 5.0
+  3/1794 OddLab Coffee (BKK III) - 58 items, rating 5.0
+  fp-e50z: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-nlgm: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-nlgm: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=10)
+  50/1794 R Da Coffee & Milk tea (Olympic) - 38 items, rating None
+  fp-au0j: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-xjbs: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  100/1794 The Clay (BKK) - 163 items, rating 5.0
+  fp-vgmm: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  150/1794 Je Vy Bay Srob (Russey Keo) - 21 items, rating None
+  fp-f6h7: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-wbnk: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-axh6: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-f0ko: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-kcgr: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-kcgr: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/kcgr/sichuan-noodle-soup-sen-sok-kcgr (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-kcgr: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/kcgr/sichuan-noodle-soup-sen-sok-kcgr (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-kcgr: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/kcgr/sichuan-noodle-soup-sen-sok-kcgr (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-kcgr: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/kcgr/sichuan-noodle-soup-sen-sok-kcgr (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+962 done, 1605 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1605 Sichuan Noodle Soup (Sen Sok) - 18 items, rating 3.9
+  2/1605 Mae Vanthna Hygienic Food (Russey Keo) - 39 items, rating None
+  3/1605 Tnoat Khmer 168 (Sen Sok) - 69 items, rating 4.9
+  fp-i1ac: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=10)
+  fp-i1ac: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=10)
+  fp-la3h: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/la3h/blue-bean-coffee-mean-chey-la3h (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11992ce10>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-la3h: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/la3h/blue-bean-coffee-mean-chey-la3h (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-la3h: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/la3h/blue-bean-coffee-mean-chey-la3h (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11992ca50>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-la3h: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/la3h/blue-bean-coffee-mean-chey-la3h (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11992ccd0>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-la3h: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/la3h/blue-bean-coffee-mean-chey-la3h (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11992d450>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+5 network errors in a row. Stopping; run again later to resume.
+971 done, 1596 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1596 Blue Bean Coffee (Mean Chey) - 13 items, rating 4.7
+  2/1596 Fajr' Coffee & Matcha (Russey Keo) - 13 items, rating None
+  3/1596 Chibi Cho (New Steung Meanchey Market) - 28 items, rating 4.9
+  fp-tvgh: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-tvgh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/tvgh/bandc-coffee-kamboul-tvgh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-tvgh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/tvgh/bandc-coffee-kamboul-tvgh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-tvgh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/tvgh/bandc-coffee-kamboul-tvgh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-tvgh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/tvgh/bandc-coffee-kamboul-tvgh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1015 done, 1552 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1552 B&C Coffee (Kamboul) - 35 items, rating None
+  2/1552 FiFi Home (Mean Chey) - 12 items, rating None
+  3/1552 Khmer 22 Fast food Halal (Russey Keo) - 36 items, rating 4.5
+  fp-o6wf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-o6wf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/o6wf/dombon-mihil-russey-keo-o6wf (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-o6wf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/o6wf/dombon-mihil-russey-keo-o6wf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x1176c5310>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-o6wf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/o6wf/dombon-mihil-russey-keo-o6wf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x1176c51d0>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-o6wf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/o6wf/dombon-mihil-russey-keo-o6wf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x1176c4b90>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+5 network errors in a row. Stopping; run again later to resume.
+1033 done, 1534 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1534 Dombon Mihil (Russey Keo) - 33 items, rating 4.0
+  2/1534 Ty Ty Deyveal (Sen Sok) - 32 items, rating 4.9
+  3/1534 Mi Oun Kuyteav Toek Khmao (Russey Keo) - 6 items, rating 4.9
+  fp-n2wd: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-hg6w: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-momp: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-bla7: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-bla7: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/bla7/ckc-burger-dangkao (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-bwk3: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/1534 Bao Cha-宝茶 (Sen Sok) - 60 items, rating 5.0
+  fp-jc8s: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  100/1534 Mi Dot LK Food (Dangkao) - 24 items, rating 4.6
+  fp-op7i: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-op7i: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/op7i/moon-pizza-sen-sok (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-op7i: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/op7i/moon-pizza-sen-sok (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-op7i: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/op7i/moon-pizza-sen-sok (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-op7i: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/op7i/moon-pizza-sen-sok (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1134 done, 1433 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+1219 done, 1348 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1348 No.50 cafe (Preaek Aeng) - 14 items, rating 5.0
+  2/1348 Ai-CHA&ZHENGDA (Wat Dambok Khpos) - 90 items, rating 5.0
+  fp-f2u1: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  3/1348 TUBE COFFEE (PREK THNAOT) - 49 items, rating 5.0
+  fp-ijbe: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/1348 Dong Bei BBQ-东北烧烤 (The Bridge) - 85 items, rating 4.3
+  fp-lpss: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  100/1348 CFC Fried Chicken - 炸鸡餐厅 (Sangkat IV) - 39 items, rating 3.0
+  fp-elag: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-elag: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/elag/matsusaka-teppanyaki-restaurant-60m-mall-elag (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  150/1348 Dak Dam Coffee (Tuek L'ak II) - 34 items, rating 4.4
+  fp-mfza: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-yot7: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-yot7: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/yot7/coffee-plus-beung-baitong-yot7 (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-yot7: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/yot7/coffee-plus-beung-baitong-yot7 (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-gh7u: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  200/1348 Mak Ny Order Food (Kambol) - 47 items, rating 4.6
+  250/1348 Heal Cafe (Kouk Khleang) - 25 items, rating 5.0
+  fp-tmb8: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-hpya: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hpya/morakot-kitchen-tuek-lak-ii-hpya (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x117db3ed0>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-hpya: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hpya/morakot-kitchen-tuek-lak-ii-hpya (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11a3c5f90>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-hpya: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hpya/morakot-kitchen-tuek-lak-ii-hpya (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11a3c65d0>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-hpya: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hpya/morakot-kitchen-tuek-lak-ii-hpya (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11a3c6710>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+  fp-hpya: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hpya/morakot-kitchen-tuek-lak-ii-hpya (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.foodpanda.com.kh', port=443) at 0x11a3c5a90>, 'Connection to www.foodpanda.com.kh timed out. (connect timeout=10)'))
+5 network errors in a row. Stopping; run again later to resume.
+1486 done, 1081 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1081 Morakot Kitchen (Tuek L'ak II) - 12 items, rating 2.6
+  2/1081 Tinh Morng Tov (Krang Thnong) - 9 items, rating 4.6
+  3/1081 Ima Cafe (Tumnob Tuek) - 40 items, rating 5.0
+  fp-sbbb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-sbbb: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  fp-sbbb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/sbbb/bobly-st-oknha-mong-reththy-sbbb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-sbbb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/sbbb/bobly-st-oknha-mong-reththy-sbbb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-sbbb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/sbbb/bobly-st-oknha-mong-reththy-sbbb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1533 done, 1034 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/1034 Bobly (St. Oknha Mong Reththy) - 31 items, rating 4.7
+  2/1034 Oun Thea Pizza (Toul Pong Ror) - 23 items, rating 5.0
+  3/1034 Real Good Bakery (TK) - 0 items, rating 5.0
+  fp-v60s: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.

@@ -1,0 +1,5 @@
+,answers,faithfulness,faithfulness 95% CI,relevance,relevance 95% CI,fully faithful,claims,unsupported claims
+all,3,1.0,1.00-1.00,0.917,0.75-1.00,1.0,6,0
+followup,1,1.0,1.00-1.00,1.0,1.00-1.00,1.0,1,0
+search,2,1.0,1.00-1.00,0.875,0.75-1.00,1.0,5,0
+followup (facts),1,1.0,1.00-1.00,1.0,1.00-1.00,1.0,1,0

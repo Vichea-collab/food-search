@@ -8,21 +8,29 @@ from pathlib import Path
 import nbformat
 
 def sync_food_search_notebook():
-    nb_path = Path("food_search.ipynb")
+    nb_path = Path("notebook/food_search.ipynb")
+    if not nb_path.exists():
+        nb_path = Path("food_search.ipynb")
     nb = nbformat.read(nb_path, as_version=4)
     print(f"Loaded {nb_path} with {len(nb.cells)} cells")
 
     # Read latest working backend code
-    search_code = Path("backend/food_search/search.py").read_text(encoding="utf-8")
-    llm_code = Path("backend/food_search/llm.py").read_text(encoding="utf-8")
-    api_code = Path("backend/food_search/api.py").read_text(encoding="utf-8")
-    web_code = Path("backend/web.py").read_text(encoding="utf-8")
-
-    # Update export cells in Section 9
-    nb.cells[72].source = "%%writefile export/backend/food_search/search.py\n" + search_code
-    nb.cells[73].source = "%%writefile export/backend/food_search/llm.py\n" + llm_code
-    nb.cells[75].source = "%%writefile export/backend/food_search/api.py\n" + api_code
-    nb.cells[77].source = "%%writefile export/backend/web.py\n" + web_code
+    files = {
+        "export/backend/food_search/search.py": Path("backend/food_search/search.py"),
+        "export/backend/food_search/llm.py": Path("backend/food_search/llm.py"),
+        "export/backend/food_search/api.py": Path("backend/food_search/api.py"),
+        "export/backend/web.py": Path("backend/web.py"),
+    }
+    for cell in nb.cells:
+        if cell.cell_type != "code" or not cell.source.startswith("%%writefile "):
+            continue
+        target = cell.source.splitlines()[0].split("%%writefile ", 1)[1].strip()
+        if target in files:
+            code = files[target].read_text(encoding="utf-8")
+            cell.source = f"%%writefile {target}\n" + code
+            export_path = Path(target)
+            export_path.parent.mkdir(parents=True, exist_ok=True)
+            export_path.write_text(code, encoding="utf-8")
 
     # Also update in-notebook code definitions in Section 1, 3, 5, 7 so the notebook runs identically:
     # Cell 14: data loading
@@ -51,7 +59,9 @@ def sync_food_search_notebook():
     print(f"✅ Successfully updated {nb_path} with latest backend code, exports, and menu RAG!")
 
 def sync_data_preprocessing_notebook():
-    nb_path = Path("data_preprocessing.ipynb")
+    nb_path = Path("notebook/data_preprocessing.ipynb")
+    if not nb_path.exists():
+        nb_path = Path("data_preprocessing.ipynb")
     nb = nbformat.read(nb_path, as_version=4)
     print(f"Loaded {nb_path} with {len(nb.cells)} cells")
 

@@ -220,6 +220,8 @@ export interface CompareResponse {
   filters: string[];
   method: string;
   weight: number;
+  tfidf: RankedRow[];
+  tfidf_cosine: RankedRow[];
   bm25: RankedRow[];
   embeddings: RankedRow[];
   hybrid: RankedRow[];
@@ -227,6 +229,15 @@ export interface CompareResponse {
   shared: number;
   hybrid_from_bm25: number;
   hybrid_from_embeddings: number;
+  top_k: number;
+}
+
+export interface BooleanResponse {
+  query: string;
+  parsed: string;
+  total_matches: number;
+  vocab_size: number;
+  results: RankedRow[];
   top_k: number;
 }
 

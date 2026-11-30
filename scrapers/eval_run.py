@@ -31,6 +31,25 @@ K = 5
 
 def precision(ranked, rel): return len(set(ranked[:K]) & rel) / K
 def recall(ranked, rel): return len(set(ranked[:K]) & rel) / len(rel) if rel else 0.0
+
+
+def f1(ranked, rel):
+    p, r = precision(ranked, rel), recall(ranked, rel)
+    return 2 * p * r / (p + r) if (p + r) else 0.0
+
+
+def average_precision(ranked, rel):
+    """AP@K (mean across queries = MAP@K), normalized by min(|rel|, K)."""
+    if not rel:
+        return 0.0
+    hits, total = 0, 0.0
+    for r, d in enumerate(ranked[:K], 1):
+        if d in rel:
+            hits += 1
+            total += hits / r
+    return total / min(len(rel), K)
+
+
 def mrr(ranked, rel): return next((1 / r for r, d in enumerate(ranked[:K], 1) if d in rel), 0.0)
 
 
@@ -66,6 +85,8 @@ def main():
         return lm[near]
 
     methods = {
+        "TF-IDF": lambda t: S.tfidf_search(t, K)["id"].tolist(),
+        "TF-IDF + Cosine": lambda t: S.tfidf_cosine_search(t, K)["id"].tolist(),
         "BM25 + fuzzy": lambda t: S.bm25_search(t, K)["id"].tolist(),
         "Embeddings": lambda t: S.embedding_search(t, K)["id"].tolist(),
         "Hybrid (no filters)": lambda t: S.hybrid_search(t, K, use_query_filters=False)["id"].tolist(),
@@ -123,9 +144,10 @@ def main():
         for text, rel, kind in zip(q["query"], q["relevant"], q["kind"]):
             ranked = fn(text)
             rows.append(dict(method=name, query=text, kind=kind, n_relevant=len(rel), **{
-                "P@5": precision(ranked, rel), "Recall@5": recall(ranked, rel), "MRR": mrr(ranked, rel), "nDCG@5": ndcg(ranked, rel)}))
+                "P@5": precision(ranked, rel), "Recall@5": recall(ranked, rel), "F1@5": f1(ranked, rel),
+                "MAP@5": average_precision(ranked, rel), "MRR": mrr(ranked, rel), "nDCG@5": ndcg(ranked, rel)}))
     per = pd.DataFrame(rows)
-    metrics = ["P@5", "Recall@5", "MRR", "nDCG@5"]
+    metrics = ["P@5", "Recall@5", "F1@5", "MAP@5", "MRR", "nDCG@5"]
     rng = np.random.default_rng(0)
     out = {}
     for name, g in per.groupby("method", sort=False):

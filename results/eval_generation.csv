@@ -1,0 +1,4 @@
+kind,question,followup,lang,answer,model,n_places,claims,supported,faithfulness,relevance,relevance_1_5,unsupported,reason,judge,provider
+search,amok,,en,"1. Frizz, 2. Confirel Degustation, and 3. Ambau Khmer Restaurant serve amok.",gemini:gemini-3.5-flash-lite,5,3,3,1.0,0.75,4,,"The answer correctly lists places serving amok, though it leaves out two other matching restaurants from the data.",gemini:gemini-3.6-flash,
+followup,amok,which one is the cheapest?,en,"Sorry, our data has no price for these 5 places.",facts,5,1,1,1.0,1.0,5,,The answer accurately states that price data is not provided for any of the listed places.,gemini:gemini-3.6-flash,facts
+search,bai sach chrouk,,en,1. បាយសាច់ជ្រូកអាំង ពិសេស (Russey Keo) and 2. បាយសាច់ជ្រូកអាំង (Daun Penh) serve bai sach chrouk.,gemini:gemini-3.5-flash-lite,5,2,2,1.0,1.0,5,,The answer accurately lists places serving the requested dish from the provided data.,gemini:gemini-3.6-flash,

@@ -637,7 +637,24 @@ class TestDemo:
 
     def test_compare_retrieval(self, client):
         d = client.post("/api/demo/compare", json={"query": "kuy teav", "weight": 0.5}).json()
-        assert d["bm25"] and d["embeddings"] and d["hybrid"]
+        assert d["tfidf"] and d["tfidf_cosine"] and d["bm25"] and d["embeddings"] and d["hybrid"]
+        assert all(0 < r["score"] <= 1.0001 for r in d["tfidf_cosine"])
+
+    def test_boolean_search_endpoint(self, client):
+        d = client.post("/api/demo/boolean", json={"query": "pizza AND NOT coffee"}).json()
+        assert d["total_matches"] > 0 and d["vocab_size"] > 1000 and d["results"]
+        only_pizza = client.post("/api/demo/boolean", json={"query": "pizza"}).json()
+        assert d["total_matches"] <= only_pizza["total_matches"]
+        either = client.post("/api/demo/boolean", json={"query": "pizza OR burger"}).json()
+        assert either["total_matches"] >= only_pizza["total_matches"]
+        bad = client.post("/api/demo/boolean", json={"query": "(pizza AND"})
+        assert bad.status_code == 400 and bad.json()["error"] == "bad_boolean"
+
+    def test_stopwords_and_inverted_index(self, client):
+        from food_search import search as S
+        toks = S.tokenize("the best pizza in phnom penh", remove_stopwords=True)
+        assert "the" not in toks and "in" not in toks and "pizza" in toks
+        assert S.inv_index and "pizza" in S.inv_index
 
     def test_data_overview(self, client):
         d = client.get("/api/demo/data").json()

@@ -26,6 +26,7 @@ log = logging.getLogger("food_search")
 
 # Filled by init(): the cleaned table, indexes and models
 df = bm25 = BM25_VOCAB = FOOD_VOCAB = embedder = text_col = image_col = None
+inv_index = tfidf_idf = tfidf_doc_norms = None
 HAS_PHOTOS = False
 
 
@@ -440,7 +441,23 @@ def clean_df(raw: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
-def tokenize(text) -> list:
+EN_STOP_WORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "does",
+    "for", "from", "had", "has", "have", "how", "i", "if", "in", "into", "is",
+    "it", "its", "me", "my", "no", "not", "of", "on", "or", "our", "such",
+    "that", "the", "their", "then", "there", "these", "they", "this", "to",
+    "was", "we", "were", "what", "where", "which", "who", "will", "with",
+    "you", "your",
+})
+KH_STOP_WORDS = frozenset({
+    "និង", "ឬ", "នៃ", "នៅ", "ក្នុង", "ពី", "ទៅ", "មក", "ជា", "ដែល",
+    "នេះ", "នោះ", "គឺ", "មាន", "មិន", "បាន", "សម្រាប់", "ដោយ", "លើ", "ក្រោម",
+    "ខ្ញុំ", "ឯង",
+})
+STOP_WORDS = EN_STOP_WORDS | KH_STOP_WORDS
+
+
+def tokenize(text, remove_stopwords: bool = False) -> list:
     """English words (with light plural stemming) + Khmer tokens (domain vocabulary words + runs + 2/3-grams)."""
     text = normalize_text(text)
     tokens = [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
@@ -455,7 +472,35 @@ def tokenize(text) -> list:
             tokens.append(run)
         for n in (2, 3):
             tokens += [run[i:i + n] for i in range(len(run) - n + 1)]
+    if remove_stopwords:
+        tokens = [t for t in tokens if t not in STOP_WORDS]
     return tokens
+
+
+def build_inverted_index(d: pd.DataFrame) -> dict:
+    """Inverted index mapping each stopword-filtered token -> {doc_row_index: term_frequency}."""
+    index = {}
+    for doc_idx, text in enumerate(d["doc_text"]):
+        for tok in tokenize(text, remove_stopwords=True):
+            postings = index.get(tok)
+            if postings is None:
+                index[tok] = {doc_idx: 1}
+            else:
+                postings[doc_idx] = postings.get(doc_idx, 0) + 1
+    return index
+
+
+def build_tfidf(index: dict, n_docs: int) -> tuple:
+    """Smoothed IDF per term and L2 norm per document over log-TF * IDF weights."""
+    idf = {term: math.log((n_docs + 1) / (len(postings) + 1)) + 1.0
+           for term, postings in index.items()}
+    sq_norms = np.zeros(n_docs, dtype=float)
+    for term, postings in index.items():
+        w_idf = idf[term]
+        for doc_idx, tf in postings.items():
+            w = (1.0 + math.log(tf)) * w_idf
+            sq_norms[doc_idx] += w * w
+    return idf, np.sqrt(sq_norms)
 
 
 def build_bm25(d: pd.DataFrame):
@@ -606,6 +651,197 @@ def bm25_search(query, k=TOP_K) -> pd.DataFrame:
     out["score"] = scores[order].round(3)
     out["method"] = method
     return out.reset_index(drop=True)
+
+
+def _rank_scores(scores: np.ndarray, k: int, method: str) -> pd.DataFrame:
+    order = [i for i in np.argsort(-scores, kind="stable") if scores[i] > 0][:k]
+    out = df.iloc[order][["id", "name", "dish_en", "dish_kh", "price_usd", "area"]].copy()
+    out["score"] = scores[order].round(4)
+    out["method"] = method
+    return out.reset_index(drop=True)
+
+
+def tfidf_scores(query: str, normalize: bool = False) -> np.ndarray:
+    """TF-IDF scores using the inverted index; normalize=True yields exact Cosine Similarity."""
+    scores = np.zeros(len(df), dtype=float)
+    if inv_index is None or tfidf_idf is None:
+        return scores
+    tokens = [t for t in tokenize(query, remove_stopwords=True) if t in tfidf_idf]
+    if not tokens:
+        return scores
+    q_counts = {}
+    for t in tokens:
+        q_counts[t] = q_counts.get(t, 0) + 1
+    q_sq = 0.0
+    for term, q_tf in q_counts.items():
+        w_idf = tfidf_idf[term]
+        wq = (1.0 + math.log(q_tf)) * w_idf
+        q_sq += wq * wq
+        for doc_idx, doc_tf in inv_index[term].items():
+            scores[doc_idx] += wq * ((1.0 + math.log(doc_tf)) * w_idf)
+    if normalize and q_sq > 0:
+        q_norm = math.sqrt(q_sq)
+        denom = np.where(tfidf_doc_norms > 0, tfidf_doc_norms * q_norm, 1.0)
+        scores = scores / denom
+    return scores
+
+
+def tfidf_search(query: str, k=TOP_K) -> pd.DataFrame:
+    """Classical TF-IDF search (unnormalized dot product over log-TF * IDF)."""
+    return _rank_scores(tfidf_scores(query, normalize=False), k, "tfidf")
+
+
+def tfidf_cosine_scores(query: str) -> np.ndarray:
+    """Classical Vector Space Model: L2-normalized TF-IDF cosine similarity (0..1)."""
+    return tfidf_scores(query, normalize=True)
+
+
+def tfidf_cosine_search(query: str, k=TOP_K) -> pd.DataFrame:
+    """Classical TF-IDF with Cosine Similarity ranking."""
+    return _rank_scores(tfidf_cosine_scores(query), k, "tfidf_cosine")
+
+
+_BOOL_TOK_RE = re.compile(r'"([^"]+)"|(\()|(\))|([^\s()]+)')
+
+
+def _term_postings(term: str, is_phrase: bool = False) -> set:
+    if inv_index is None:
+        return set()
+    if is_phrase:
+        toks = tokenize(term, remove_stopwords=True)
+        if not toks:
+            return set()
+        sets = [set(inv_index.get(t, {}).keys()) for t in toks]
+        candidates = set.intersection(*sets) if sets else set()
+        needle = normalize_text(term)
+        return {i for i in candidates if needle in normalize_text(df["doc_text"].iloc[i])}
+    if KHMER_RE.fullmatch(term) and term in inv_index:
+        return set(inv_index[term].keys())
+    toks = tokenize(term, remove_stopwords=True)
+    if not toks:
+        return set()
+    sets = [set(inv_index.get(t, {}).keys()) for t in toks]
+    return set.intersection(*sets) if sets else set()
+
+
+def eval_boolean_query(query: str) -> tuple:
+    """Parse and evaluate a Boolean query with AND, OR, NOT, parentheses, and quoted phrases.
+    Returns (matching_doc_indices: set[int], positive_terms: list[str], parsed_repr: str)."""
+    raw_tokens = []
+    for m in _BOOL_TOK_RE.finditer(query.strip()):
+        phrase, lparen, rparen, word = m.groups()
+        if phrase is not None:
+            raw_tokens.append(("PHRASE", phrase))
+        elif lparen is not None:
+            raw_tokens.append(("LPAREN", "("))
+        elif rparen is not None:
+            raw_tokens.append(("RPAREN", ")"))
+        else:
+            upper = word.upper()
+            if upper in ("AND", "OR", "NOT"):
+                raw_tokens.append((upper, upper))
+            else:
+                raw_tokens.append(("TERM", word))
+    if not raw_tokens:
+        return set(), [], ""
+
+    all_docs = set(range(len(df)))
+    pos = [0]
+    positive_terms = []
+
+    def peek():
+        return raw_tokens[pos[0]] if pos[0] < len(raw_tokens) else (None, None)
+
+    def consume():
+        tok = raw_tokens[pos[0]]
+        pos[0] += 1
+        return tok
+
+    def parse_or(negated=False):
+        left_set, left_str = parse_and(negated)
+        while peek()[0] == "OR":
+            consume()
+            right_set, right_str = parse_and(negated)
+            left_set = left_set | right_set
+            left_str = f"({left_str} OR {right_str})"
+        return left_set, left_str
+
+    def parse_and(negated=False):
+        left_set, left_str = parse_not(negated)
+        while True:
+            kind, _ = peek()
+            if kind == "AND":
+                consume()
+                right_set, right_str = parse_not(negated)
+                left_set = left_set & right_set
+                left_str = f"({left_str} AND {right_str})"
+            elif kind in ("NOT", "LPAREN", "TERM", "PHRASE"):
+                # Implicit AND between adjacent terms: "kuy teav" -> kuy AND teav
+                right_set, right_str = parse_not(negated)
+                left_set = left_set & right_set
+                left_str = f"({left_str} AND {right_str})"
+            else:
+                break
+        return left_set, left_str
+
+    def parse_not(negated=False):
+        if peek()[0] == "NOT":
+            consume()
+            sub_set, sub_str = parse_not(not negated)
+            return all_docs - sub_set, f"(NOT {sub_str})"
+        return parse_primary(negated)
+
+    def parse_primary(negated=False):
+        kind, val = peek()
+        if kind == "LPAREN":
+            consume()
+            inner_set, inner_str = parse_or(negated)
+            if peek()[0] != "RPAREN":
+                raise ValueError("Unmatched '(' in Boolean query.")
+            consume()
+            return inner_set, f"({inner_str})"
+        if kind == "PHRASE":
+            consume()
+            if not negated:
+                positive_terms.append(val)
+            return _term_postings(val, is_phrase=True), f'"{val}"'
+        if kind == "TERM":
+            consume()
+            if not negated:
+                positive_terms.append(val)
+            return _term_postings(val, is_phrase=False), val
+        raise ValueError(f"Unexpected token {val!r} in Boolean query.")
+
+    matched, expr_str = parse_or(False)
+    if pos[0] < len(raw_tokens):
+        raise ValueError(f"Unexpected token {raw_tokens[pos[0]][1]!r} in Boolean query.")
+    return matched, positive_terms, expr_str
+
+
+def boolean_search(query: str, k=TOP_K) -> tuple:
+    """Boolean search over the inverted index (AND, OR, NOT, parentheses, quoted phrases).
+    Returns (top_k_df, total_matches, parsed_expr)."""
+    matched, pos_terms, expr_str = eval_boolean_query(query)
+    if not matched:
+        empty = df.iloc[0:0][["id", "name", "dish_en", "dish_kh", "price_usd", "area"]].copy()
+        empty["score"] = pd.Series(dtype=float)
+        empty["method"] = pd.Series(dtype=str)
+        return empty, 0, expr_str
+    idx_list = sorted(matched)
+    ratings = pd.to_numeric(df["rating"].iloc[idx_list], errors="coerce").fillna(0.0).to_numpy()
+    if pos_terms:
+        cos = tfidf_cosine_scores(" ".join(pos_terms))
+        scores = cos[idx_list]
+        order = sorted(range(len(idx_list)), key=lambda j: (-scores[j], -ratings[j]))
+    else:
+        scores = np.ones(len(idx_list), dtype=float)
+        order = sorted(range(len(idx_list)), key=lambda j: -ratings[j])
+    chosen = [idx_list[j] for j in order[:k]]
+    chosen_scores = [round(float(scores[j]), 4) for j in order[:k]]
+    out = df.iloc[chosen][["id", "name", "dish_en", "dish_kh", "price_usd", "area"]].copy()
+    out["score"] = chosen_scores
+    out["method"] = "boolean"
+    return out.reset_index(drop=True), len(matched), expr_str
 
 
 def embed_texts(texts) -> np.ndarray:
@@ -1347,12 +1583,14 @@ def image_search_available() -> bool:
 
 def init():
     """Load data/restaurants.csv and build (or refresh) every index. Call once at startup."""
-    global df, bm25, BM25_VOCAB, FOOD_VOCAB, embedder, text_col, image_col, HAS_PHOTOS
+    global df, bm25, BM25_VOCAB, FOOD_VOCAB, inv_index, tfidf_idf, tfidf_doc_norms, embedder, text_col, image_col, HAS_PHOTOS
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
     from sentence_transformers import SentenceTransformer
     df = clean_df(pd.read_csv(DATA_DIR / "restaurants.csv", dtype={"id": str, "phone_public": str, "price_usd": str}))
     bm25, BM25_VOCAB = build_bm25(df)
+    inv_index = build_inverted_index(df)
+    tfidf_idf, tfidf_doc_norms = build_tfidf(inv_index, len(df))
     FOOD_VOCAB = build_food_vocab(df)
     embedder = SentenceTransformer(EMBED_MODEL, device=DEVICE)
     client = open_chroma()

@@ -48,9 +48,9 @@ from .llm import (followup_origin, CONTEXT_PLACES, delivery_platforms, DEFAULT_M
                   answer_followup, asked_fields, build_prompt, chat_reply, generate_answer, plan_turn, safe_error, search_lead,
                   unverified_note, is_more_request, expand_search, retry_note,
                   valid_model_id)
-from .search import (bm25_search, detect_lang, dish_keys, embedding_search, geocode_place, get_rows, haversine_km,
-                     hybrid_search, image_search_available, is_open_at, matching_dishes, parse_query_filters,
-                     search_images_by_image, search_with_retry, PLACE_NAMES_KH)
+from .search import (bm25_search, boolean_search, detect_lang, dish_keys, embedding_search, geocode_place, get_rows,
+                     haversine_km, hybrid_search, image_search_available, is_open_at, matching_dishes, parse_query_filters,
+                     search_images_by_image, search_with_retry, tfidf_cosine_search, tfidf_search, PLACE_NAMES_KH)
 
 log = logging.getLogger("food_search.web")
 
@@ -430,6 +430,10 @@ class DemoAskRequest(BaseModel):
 class CompareRequest(BaseModel):
     query: str = Field(max_length=2000, examples=["curry noodle", "carry nodle"])
     weight: float = Field(0.5, ge=0, le=1, description="0 = BM25 only, 1 = embeddings only.")
+
+
+class BooleanRequest(BaseModel):
+    query: str = Field(max_length=500, examples=["pizza AND NOT coffee", "(amok OR curry) AND noodle"])
 
 
 # ======================= chat app routes (website and Telegram Mini App) =======================
@@ -961,7 +965,7 @@ async def demo_photo(request: Request, photo: UploadFile = File(...)):
         Path(tmp_path).unlink(missing_ok=True)
 
 
-@demo_router.post("/compare", summary="BM25 vs embeddings vs hybrid for one query")
+@demo_router.post("/compare", summary="Classical (TF-IDF, Cosine, BM25) vs embeddings vs hybrid for one query")
 async def compare(body: CompareRequest, request: Request):
     query = body.query.strip()[:200]
     if not query:
@@ -974,17 +978,41 @@ async def compare(body: CompareRequest, request: Request):
         hy = hybrid_search(query, TOP_K, weight=body.weight)
         bm = bm25_search(text, TOP_K) if text else None
         em = embedding_search(text, TOP_K) if text else None
-        return hy, bm, em
-    hy, bm, em = await asyncio.to_thread(run)
+        tf = tfidf_search(text, TOP_K) if text else None
+        tc = tfidf_cosine_search(text, TOP_K) if text else None
+        return hy, bm, em, tf, tc
+    hy, bm, em, tf, tc = await asyncio.to_thread(run)
     ids = lambda t: set() if t is None else set(t["id"])
     in_hybrid = ids(hy)
     return {
         "text": text, "filters": filters_list(flt, query), "method": hy.attrs.get("method", "-"), "weight": body.weight,
+        "tfidf": ranked(tf, "score"), "tfidf_cosine": ranked(tc, "score"),
         "bm25": ranked(bm, "score"), "embeddings": ranked(em, "score"), "hybrid": ranked(hy, "final"),
         "in_hybrid": sorted(in_hybrid),
         "shared": len(ids(bm) & ids(em)),
         "hybrid_from_bm25": len(ids(bm) & in_hybrid),
         "hybrid_from_embeddings": len(ids(em) & in_hybrid),
+        "top_k": TOP_K,
+    }
+
+
+@demo_router.post("/boolean", summary="Boolean query (AND, OR, NOT) over the inverted index")
+async def demo_boolean(body: BooleanRequest, request: Request):
+    query = body.query.strip()[:500]
+    if not query:
+        return error(400, "empty_query", "Type a Boolean query.")
+    if not allow_request(client_key(request)):
+        return too_many(detect_lang(query))
+    try:
+        rows, total, parsed = await asyncio.to_thread(boolean_search, query, TOP_K)
+    except ValueError as e:
+        return error(400, "bad_boolean", str(e))
+    return {
+        "query": query,
+        "parsed": parsed,
+        "total_matches": total,
+        "vocab_size": len(search.inv_index or {}),
+        "results": ranked(rows, "score"),
         "top_k": TOP_K,
     }
 
