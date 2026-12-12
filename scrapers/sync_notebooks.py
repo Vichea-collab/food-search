@@ -19,6 +19,7 @@ def sync_food_search_notebook():
         "export/backend/food_search/search.py": Path("backend/food_search/search.py"),
         "export/backend/food_search/llm.py": Path("backend/food_search/llm.py"),
         "export/backend/food_search/api.py": Path("backend/food_search/api.py"),
+        "export/backend/food_search/voice.py": Path("backend/food_search/voice.py"),
         "export/backend/web.py": Path("backend/web.py"),
     }
     for cell in nb.cells:

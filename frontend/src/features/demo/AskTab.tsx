@@ -18,7 +18,7 @@ function originNote(o: DemoAskResponse["origin"]): string | undefined {
 
 type Turn =
   | { id: number; role: "user"; text: string }
-  | { id: number; role: "bot"; text: string; note?: string; error?: boolean };
+  | { id: number; role: "bot"; text: string; note?: string; modelLabel?: string | null; error?: boolean };
 
 let turnId = 0;
 
@@ -44,8 +44,8 @@ export function AskTab({ config }: { config: AppConfig | null }) {
     setBusy(true);
     try {
       const res = await api.demoAsk(q, model ?? config?.default_model ?? null);
-      const note = originNote(res.origin);
-      setTurns((t) => [...t, { id: ++turnId, role: "bot", text: res.answer, note }]);
+      const note = [originNote(res.origin), res.unverified_note].filter(Boolean).join(" ") || undefined;
+      setTurns((t) => [...t, { id: ++turnId, role: "bot", text: res.answer, note, modelLabel: res.model_label }]);
       setLast(res);
     } catch (e) {
       const message = e instanceof ApiError && e.kind === "client" && e.message !== "client" ? e.message
@@ -95,7 +95,15 @@ export function AskTab({ config }: { config: AppConfig | null }) {
                 <div key={turn.id} className="demo-turn bot">
                   <Avatar size="sm" />
                   <div>
-                    <div className={`demo-bubble${turn.error ? " error" : ""}`}><Markdown text={turn.text} /></div>
+                    <div className={`demo-bubble${turn.error ? " error" : ""}`}>
+                      {turn.modelLabel && (
+                        <div className="demo-ai-badge">
+                          <span aria-hidden="true">✨</span>
+                          <span>{turn.modelLabel}</span>
+                        </div>
+                      )}
+                      <Markdown text={turn.text} />
+                    </div>
                     {turn.note && <p className="demo-note">{turn.note}</p>}
                   </div>
                 </div>
@@ -128,7 +136,7 @@ export function AskTab({ config }: { config: AppConfig | null }) {
 
       <div className="demo-ask-side">
         <Pipeline result={last} total={config?.places ?? null} topK={topK} />
-        <RowsTable rows={last?.rows ?? []} weight={last?.weight ?? 0.5} asked={!!last} />
+        <RowsTable rows={last?.rows ?? []} weight={last?.weight ?? 0.5} reranked={!!last?.steps.reranked} asked={!!last} />
         <details className="demo-prompt">
           <summary>Exact prompt sent to the model</summary>
           <pre>{last?.prompt || "Ask a question to see the prompt."}</pre>

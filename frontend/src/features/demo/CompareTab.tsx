@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ExternalLink } from "../../components/ExternalLink";
 import { api, ApiError } from "../../lib/api";
-import type { BooleanResponse, CompareResponse, RankedRow } from "../../lib/types";
+import type { AppConfig, BooleanResponse, CompareResponse, RankedRow } from "../../lib/types";
 import { Meter } from "./Meter";
 
 const EXAMPLES = ["curry noodle", "carry nodle", "something sweet and cold", "ភីហ្សា", "coffee open late"];
@@ -24,7 +25,12 @@ function RankedList({ title, sub, rows, inHybrid, digits, scaleMax }: {
               <span className="demo-rank">{i + 1}</span>
               <div className="demo-ranked-main">
                 <span className="demo-pname">{r.name}</span>
-                <span className="demo-psub">{[r.dish, r.area].filter(Boolean).join(", ")}</span>
+                <span className="demo-psub">
+                  {[r.dish, r.area].filter(Boolean).join(", ")}
+                  {r.source_url ? (
+                    <> · <ExternalLink href={r.source_url} className="demo-src-link">{r.source ?? "Source"}</ExternalLink></>
+                  ) : r.source ? ` · ${r.source}` : null}
+                </span>
                 <div className="demo-ranked-score">
                   <Meter value={r.score} max={top} label={r.score.toFixed(digits)} />
                   {inHybrid.has(r.id) && <span className="demo-also">✓ in hybrid</span>}
@@ -39,10 +45,15 @@ function RankedList({ title, sub, rows, inHybrid, digits, scaleMax }: {
 }
 
 /** Classical (TF-IDF, Cosine, BM25) vs embeddings vs hybrid + Boolean inverted-index search. */
-export function CompareTab() {
+export function CompareTab({ config }: { config: AppConfig | null }) {
   const [query, setQuery] = useState("");
-  const [weight, setWeight] = useState(0.5);
+  const [weight, setWeight] = useState(config?.hybrid_weight ?? 0.5);
+  const [weightTouched, setWeightTouched] = useState(false);
   const [result, setResult] = useState<CompareResponse | null>(null);
+
+  useEffect(() => {
+    if (!weightTouched && config?.hybrid_weight != null) setWeight(config.hybrid_weight);
+  }, [config?.hybrid_weight, weightTouched]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -101,7 +112,7 @@ export function CompareTab() {
         <div className="demo-field">
           <label htmlFor="cmpWeight">Hybrid weight <output htmlFor="cmpWeight">{weight.toFixed(2)}</output></label>
           <input id="cmpWeight" type="range" min={0} max={1} step={0.05} value={weight}
-                 onChange={(e) => setWeight(Number(e.target.value))}
+                 onChange={(e) => { setWeightTouched(true); setWeight(Number(e.target.value)); }}
                  onPointerUp={() => result && void run(query, weight)}
                  onKeyUp={() => result && void run(query, weight)} />
           <span className="demo-field-hint">0 = BM25 only, 1 = embeddings only</span>
@@ -140,16 +151,16 @@ export function CompareTab() {
           </div>
           <div className="demo-compare-grid">
             <RankedList title="TF-IDF" sub="Inverted index, unnormalized log-TF × IDF (favors longer docs)"
-                        rows={result.tfidf} inHybrid={inHybrid} digits={1} />
+                        rows={result.tfidf ?? []} inHybrid={inHybrid} digits={1} />
             <RankedList title="TF-IDF Cosine" sub="Vector space model: L2-normalized TF-IDF cosine similarity 0–1"
-                        rows={result.tfidf_cosine} inHybrid={inHybrid} digits={3} scaleMax={1} />
+                        rows={result.tfidf_cosine ?? []} inHybrid={inHybrid} digits={3} scaleMax={1} />
             <RankedList title="BM25" sub="TF saturation + length norm + typo fixing (bars relative to best)"
-                        rows={result.bm25} inHybrid={inHybrid} digits={1} />
+                        rows={result.bm25 ?? []} inHybrid={inHybrid} digits={1} />
             <RankedList title="Embeddings" sub="Meaning (multilingual MiniLM), cosine similarity 0–1"
-                        rows={result.embeddings} inHybrid={inHybrid} digits={2} scaleMax={1} />
+                        rows={result.embeddings ?? []} inHybrid={inHybrid} digits={2} scaleMax={1} />
             <RankedList title="Hybrid (what the app uses)"
                         sub={`${result.weight.toFixed(2)} × embedding + ${(1 - result.weight).toFixed(2)} × BM25, after filters`}
-                        rows={result.hybrid} inHybrid={inHybrid} digits={2} scaleMax={1} />
+                        rows={result.hybrid ?? []} inHybrid={inHybrid} digits={2} scaleMax={1} />
           </div>
         </>
       )}

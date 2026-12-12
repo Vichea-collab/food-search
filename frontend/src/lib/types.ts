@@ -10,6 +10,7 @@ export interface AppConfig {
   /** the model that names the dish in a photo ("EfficientNet-B0 (Food-101)" or "CLIP zero-shot"), null if none */
   dish_model?: string | null;
   places: number;
+  hybrid_weight?: number;
   models: ModelOption[];
   default_model: string;
   no_llm: string;
@@ -168,6 +169,7 @@ export interface DemoSteps {
   total: number;
   top_k: number;
   method: string;
+  reranked?: boolean;
   geocoded: boolean;
   retrieve_ms: number;
   generate_ms: number;
@@ -192,6 +194,8 @@ export interface ScoredRow {
   distance_bonus: number;
   final: number;
   distance_km: number | null;
+  source?: string | null;
+  source_url?: string | null;
 }
 
 export interface DemoAskResponse {
@@ -201,6 +205,7 @@ export interface DemoAskResponse {
   chosen_label: string | null;
   fallback: boolean;
   origin: Origin | null;
+  unverified_note?: string | null;
   steps: DemoSteps;
   rows: ScoredRow[];
   prompt: string;
@@ -213,6 +218,8 @@ export interface RankedRow {
   dish: string;
   area: string;
   score: number;
+  source?: string | null;
+  source_url?: string | null;
 }
 
 export interface CompareResponse {

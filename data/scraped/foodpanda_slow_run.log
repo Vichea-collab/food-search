@@ -143,3 +143,39 @@
   fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
   fp-mxux: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/mxux/layover-cafe-ttp-mxux (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
 5 network errors in a row. Stopping; run again later to resume.
+1582 done, 985 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/985 Layover Cafe (TTP) - 31 items, rating 4.9
+  2/985 Kiri Coffee (Chamkar Doung) - 48 items, rating None
+  3/985 Hero Tea-英歌魂潮汕功夫奶茶 (The Bridge) - 62 items, rating 5.0
+  fp-xa79: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-xa79: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/xa79/520-cafe-krang-thnong-xa79 (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-jp95: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-k6cf: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-cqgq: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/985 Keoprak Coffee Doung (Kampong Thom) - 37 items, rating 4.8
+  fp-fquh: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  fp-fquh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/fquh/bingooo-st-271-fquh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-fquh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/fquh/bingooo-st-271-fquh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-fquh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/fquh/bingooo-st-271-fquh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-fquh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/fquh/bingooo-st-271-fquh (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1648 done, 919 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  1/919 Bingooo (St. 271) - 9 items, rating 5.0
+  2/919 2Men Seafood (Prey Sa) - 63 items, rating 4.2
+  fp-km30: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  3/919 Chagee-霸王茶姬 (The Bridge) - 12 items, rating None
+  fp-pt38: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-pt38: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pt38/dfc-maanchngaany-mcaastoem-pt38 (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-s3w4: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-m9qb: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-m9qb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/m9qb/adora-matcha-orkide-the-pochentong-m9qb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-m9qb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/m9qb/adora-matcha-orkide-the-pochentong-m9qb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-m9qb: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/m9qb/adora-matcha-orkide-the-pochentong-m9qb (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.

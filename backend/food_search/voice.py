@@ -147,6 +147,8 @@ def spoken_text(text) -> str:
             nxt = str(text)[m.end():m.end() + 1]
             if lang == "en" or not KHMER_RE.match(nxt):
                 piece = NUMBER_RE.sub(say_number, re.sub(r"(?<=\d),(?=\d{3})", "", piece))
+                if piece and piece[-1].isalpha() and nxt.isascii() and nxt.isalpha():
+                    piece += " "
         out.append(piece)
     return "".join(out)
 

@@ -114,6 +114,11 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
             {t(p.page_kind === "facebook" ? "pageFacebook" : "pageWebsite")}
           </ExternalLink>
         )}
+        {p.source_url && (
+          <ExternalLink href={p.source_url} className="act">
+            {t("source", { s: p.source ?? "Link" })}
+          </ExternalLink>
+        )}
       </div>
     </li>
   );

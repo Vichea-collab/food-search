@@ -61,8 +61,10 @@ export function ProfilePanel({
     try {
       const url = await api.speak(t("voiceSample"), lang, voiceGender);
       const audio = new Audio(url);
-      audio.onended = () => URL.revokeObjectURL(url);
-      await audio.play();
+      const cleanup = () => URL.revokeObjectURL(url);
+      audio.onended = cleanup;
+      audio.onerror = cleanup;
+      await audio.play().catch((err) => { cleanup(); throw err; });
     } catch {
       /* no voice right now: nothing to hear */
     } finally {

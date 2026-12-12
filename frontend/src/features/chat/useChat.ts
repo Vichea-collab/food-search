@@ -397,6 +397,8 @@ export function useChat({
     dishRef.current = null;
     photoRef.current = null;
     answeredRef.current = null;
+    aheadRef.current.forEach((a) => void a.audio.then((url) => url && URL.revokeObjectURL(url)));
+    aheadRef.current.clear();
     stopCorrecting();
     setMessages((list) => {
       list.forEach((m) => {

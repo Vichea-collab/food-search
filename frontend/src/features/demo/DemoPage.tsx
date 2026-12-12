@@ -74,7 +74,7 @@ export function DemoPage() {
       <div className="demo-intro">
         <h1>How the answers are made</h1>
         <p className="demo-lead">
-          <b>Retrieve:</b> hybrid search (BM25 keywords + multilingual embeddings) finds places in our list.{" "}
+          <b>Retrieve:</b> classical IR (Boolean inverted index, TF-IDF, Cosine, BM25) and hybrid search (BM25 + multilingual embeddings) find places in our list.{" "}
           <b>Generate:</b> an AI model writes a short answer from those rows only, so it cannot invent a restaurant.{" "}
           <b>Photo:</b> an EfficientNet-B0 trained on Food-101 + Khmer dishes names the dish in a photo.
         </p>
@@ -105,7 +105,7 @@ export function DemoPage() {
                  hidden={tab !== t.id}>
           {t.id === "ask" && <AskTab config={config} />}
           {t.id === "photo" && <PhotoTab />}
-          {t.id === "compare" && <CompareTab />}
+          {t.id === "compare" && <CompareTab config={config} />}
           {t.id === "data" && <DataTab />}
         </section>
       ))}

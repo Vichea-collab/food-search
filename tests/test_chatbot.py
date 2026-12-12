@@ -27,6 +27,7 @@ class TestSystem:
         c = client.get("/api/config").json()
         assert c["places"] > 10000 and c["photo_search"] and c["dish_model"].startswith("EfficientNet")
         assert c["default_model"] in {m["id"] for m in c["models"]}
+        assert 0 <= c["hybrid_weight"] <= 1
 
     def test_frontend_served(self, client):
         assert client.get("/").status_code == 200 and client.get("/demo").status_code == 200
@@ -634,11 +635,17 @@ class TestDemo:
     def test_ask_shows_rows_and_prompt(self, client):
         d = client.post("/api/demo/ask", json={"query": "kuy teav", "model": "none"}).json()
         assert d["rows"] and d["steps"]["matched"] > 0
+        assert "reranked" in d["steps"] and any(r.get("source") for r in d["rows"])
 
     def test_compare_retrieval(self, client):
         d = client.post("/api/demo/compare", json={"query": "kuy teav", "weight": 0.5}).json()
         assert d["tfidf"] and d["tfidf_cosine"] and d["bm25"] and d["embeddings"] and d["hybrid"]
         assert all(0 < r["score"] <= 1.0001 for r in d["tfidf_cosine"])
+        assert any(r.get("source") for r in d["hybrid"])
+
+    def test_voice_spoken_text_spacing(self):
+        from food_search import voice
+        assert voice.spoken_text("open until 10pm") == "open until ten pm"
 
     def test_boolean_search_endpoint(self, client):
         d = client.post("/api/demo/boolean", json={"query": "pizza AND NOT coffee"}).json()

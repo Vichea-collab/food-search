@@ -198,6 +198,12 @@
 .demo-compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
 @media (max-width: 960px) { .demo-compare-grid { grid-template-columns: minmax(0, 1fr); } }
 .demo-sep { border: 0; border-top: 1px solid var(--line); margin: 24px 0 18px; }
+.demo-src-link { color: var(--link, var(--tarp)); text-decoration: none; font-weight: 500; }
+.demo-src-link:hover { text-decoration: underline; }
+.demo-ai-badge {
+  display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px;
+  font-size: var(--t-xs); font-weight: 600; color: var(--tarp);
+}
 .demo-ranked { list-style: none; margin: 0; padding: 0; }
 .demo-ranked li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .demo-ranked li:first-child { border-top: 0; }

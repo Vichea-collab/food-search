@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import { storage } from "../../lib/storage";
 
@@ -37,6 +37,7 @@ function wave(url: string) {
  *  remembered on this device. The voice keeps its pitch (the browser's default). */
 const RATES = [1, 1.5, 2, 0.5] as const;
 const RATE_EVENT = "kn-voice-rate";
+const PLAY_EVENT = "kn-voice-play";
 const savedRate = (): number => {
   const r = Number(storage.get("voice-rate"));
   return (RATES as readonly number[]).includes(r) ? r : 1;
@@ -53,6 +54,7 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
   transcript?: string;
 }) {
   const { t } = useI18n();
+  const bubbleId = useId();
   const audio = useRef<HTMLAudioElement>(null);
   const [peaks, setPeaks] = useState<number[]>(() => Array(BARS).fill(0.25));
   const [seconds, setSeconds] = useState(0);
@@ -60,6 +62,16 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(savedRate);
   const [showText, setShowText] = useState(false);
+
+  useEffect(() => {                             // playing one voice message pauses any other playing bubble
+    const onOtherPlay = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== bubbleId && audio.current && !audio.current.paused) {
+        audio.current.pause();
+      }
+    };
+    window.addEventListener(PLAY_EVENT, onOtherPlay);
+    return () => window.removeEventListener(PLAY_EVENT, onOtherPlay);
+  }, [bubbleId]);
 
   useEffect(() => {                             // a speed chosen on another voice message applies here too
     const sync = () => setRate(savedRate());
@@ -120,7 +132,13 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
       <div className="voice-row">
       {url && (
         <audio ref={audio} src={url} preload="auto"
-               onPlay={(e) => { e.currentTarget.playbackRate = rate; setPlaying(true); }} onPause={() => setPlaying(false)}
+               onPlay={(e) => {
+                 window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: bubbleId }));
+                 e.currentTarget.playbackRate = rate;
+                 setPlaying(true);
+               }}
+               onPause={() => setPlaying(false)}
+               onError={() => setPlaying(false)}
                onEnded={() => { setPlaying(false); setAt(0); }}
                onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)}
                onLoadedMetadata={(e) => Number.isFinite(e.currentTarget.duration) && !seconds && setSeconds(e.currentTarget.duration)} />

@@ -49,7 +49,7 @@ export function Pipeline({ result, total, topK }: { result: DemoAskResponse | nu
         )}
         {s.retry && <p><b>Searched again:</b> {s.retry}</p>}
         <p className="demo-muted">
-          Keyword method: {s.method} · {s.retrieve_ms.toLocaleString()} ms
+          Keyword method: {s.method}{s.reranked ? " + cross-encoder reranker" : ""} · {s.retrieve_ms.toLocaleString()} ms
           {s.geocoded && " (includes looking the place up on the map)"}
         </p>
       </>,

@@ -446,6 +446,7 @@ async def config():
     return {"photo_search": dishes.available() or image_search_available(), "dish_model": dishes.model_label(),
             "learned_photos": dishes.memory_size(),
             "places": int(len(search.df)),
+            "hybrid_weight": HYBRID_WEIGHT,
             "models": [{"id": m["id"], "label": m["label"]} for m in MODELS], "default_model": DEFAULT_MODEL_ID,
             "no_llm": NO_LLM, "voice": voice.available()}
 
@@ -830,11 +831,25 @@ def filters_list(flt, query="") -> list:
     return out
 
 
+def _source_meta(r) -> dict:
+    src = str(getattr(r, "source", "") or "").strip()
+    url = str(getattr(r, "source_url", "") or "").strip()
+    if (not src or not url) and getattr(r, "id", None) and search.df is not None:
+        m = search.df.loc[search.df["id"] == r.id]
+        if len(m):
+            row0 = m.iloc[0]
+            src = src or str(row0.get("source", "") or "").strip()
+            url = url or str(row0.get("source_url", "") or "").strip()
+    label = SOURCE_LABELS.get(src.lower(), src.capitalize()) if src and src.lower() != "nan" else None
+    return {"source": label, "source_url": url if url.startswith(("http://", "https://")) else None}
+
+
 def scored_rows(results) -> list:
     """The rows the model receives, with every score that ranked them (0-1 per query, plus small bonuses)."""
     return [{"name": r.name, "dish": (r.dish_en or "").replace(";", ","), "area": r.area,
              "bm25": num(r.bm25, 3), "embed": num(r.embed, 3), "rating_bonus": num(r.rating_boost, 3),
-             "distance_bonus": num(r.distance, 3), "final": num(r.final, 3), "distance_km": num(r.distance_km)}
+             "distance_bonus": num(r.distance, 3), "final": num(r.final, 3), "distance_km": num(r.distance_km),
+             **_source_meta(r)}
             for r in results.itertuples()]
 
 
@@ -842,7 +857,7 @@ def ranked(rows, score_key) -> list:
     if rows is None:
         return []
     return [{"id": r.id, "name": r.name, "dish": (getattr(r, "dish_en", "") or "").replace(";", ","), "area": r.area,
-             "score": num(getattr(r, score_key), 3)} for r in rows.itertuples()]
+             "score": num(getattr(r, score_key), 3), **_source_meta(r)} for r in rows.itertuples()]
 
 
 @demo_router.post("/ask", summary="Ask, and see every step of the answer")
@@ -859,6 +874,7 @@ async def ask(body: DemoAskRequest, request: Request):
     prompt = build_prompt(out["llm_query"], top, detect_lang(query)) if len(top) else ""
     attrs = results.attrs
     chosen = out["chosen_model"]
+    lang = detect_lang(query)
     return {
         "answer": out["answer"],
         "provider": out["provider"],                      # gemini | ollama | cards | no-results
@@ -866,14 +882,16 @@ async def ask(body: DemoAskRequest, request: Request):
         "chosen_label": MODELS_BY_ID[chosen]["label"] if chosen in MODELS_BY_ID else None,
         "fallback": chosen in MODELS_BY_ID and out["model"] != chosen and out["model"] is not None,
         "origin": out["origin"],
+        "unverified_note": unverified_note(results, lang) or None,
         "steps": {
             "text": attrs.get("query_text", ""),
             "filters": filters_list(attrs.get("filters", {}), query),
-            "lang": detect_lang(query),
+            "lang": lang,
             "matched": len(results),
             "total": len(search.df),
             "top_k": min(TOP_K, len(results)),
             "method": attrs.get("method", "-").split(" + fusion")[0],      # the merge is shown as "fused" below
+            "reranked": bool(attrs.get("reranked")),
             "geocoded": bool(out["origin"] and out["origin"]["kind"] in ("place", "not_found")),
             "retrieve_ms": out["timing"]["retrieve_ms"],
             "generate_ms": out["timing"]["generate_ms"],
@@ -882,7 +900,7 @@ async def ask(body: DemoAskRequest, request: Request):
             "variants": out["expansion"].get("variants") or [],
             "hyde": out["expansion"].get("hyde") or "",
             "fused": bool(attrs.get("fused")),
-            "retry": retry_note(results, detect_lang(query)).strip() or None,
+            "retry": retry_note(results, lang).strip() or None,
             "prompt_chars": len(prompt),
         },
         "rows": scored_rows(top),
@@ -1093,14 +1111,17 @@ def create_app(lifespan=None) -> FastAPI:
     async def frontend(path: str):
         if path.startswith("api/") or path == "api":
             return error(404, "not_found", "No such API endpoint. See /docs.")
+        if path.startswith("assets/"):
+            file = (dist / path).resolve()
+            if file.is_file() and dist in file.parents:
+                return FileResponse(file, headers={"Cache-Control": "public, max-age=31536000, immutable"})
+            return error(404, "not_found", "Asset not found.")
         index = dist / "index.html"
         if not index.exists():
             return HTMLResponse(NOT_BUILT, status_code=503)
         file = (dist / path).resolve()
         if path and file.is_file() and dist in file.parents:            # never serve files outside dist/
-            # Vite puts a content hash in asset file names, so they can be cached for a long time
-            cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
-            return FileResponse(file, headers={"Cache-Control": cache})
+            return FileResponse(file, headers={"Cache-Control": "no-cache"})
         return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
     return app
