@@ -247,7 +247,7 @@ class TestFilters:
         or have it on its menu; when none is left, the answer says so."""
         d = chat(q, **NO_AI)
         for p in d["results"]:
-            text = f"{p['name']} {p.get('dish') or ''} " + " ".join(m["name"] for m in p.get("menu") or [])
+            text = f"{p['name']} {p.get('dish') or ''} " + " ".join(m["name"] for m in (p.get("matched") or p.get("menu") or []))
             assert re.search(dish, text, re.I), p["name"]
         assert d["results"] or d.get("no_match")
 
@@ -1070,3 +1070,44 @@ class TestFusion:
     def test_demo_shows_the_fusion_step(self, client):
         d = client.post("/api/demo/ask", json={"query": "lok lak", "model": "none"}).json()
         assert {"variants", "hyde", "fused", "expand_ms", "retry"} <= set(d["steps"])
+
+
+class TestBudgetAndDemo:
+    """Budget evidence and model decisions must carry through to the user-facing result."""
+
+    def test_dish_budget_uses_matching_menu_item(self, client):
+        d = client.post("/api/chat", json={"query": "fried rice under $3", "model": "none", "direct": True}).json()
+        assert d["results"] and d["filters"]["max_price"] == 3 and not d.get("unverified_note")
+        for place in d["results"]:
+            assert 0 < place["price_usd"] < 3 and place["matched"]
+            assert all(0 < item["price_usd"] < 3 for item in place["matched"])
+
+    def test_matching_prices_consider_full_menu(self):
+        import json
+        from food_search.search import dish_menu_price
+        menu = [{"name": "fried rice", "price_usd": 6}, {"name": "tea", "price_usd": 1},
+                {"name": "fried rice", "sold_out": True, "price_usd": 1},
+                {"name": "fried rice", "price_usd": 0}, {"name": "fried rice", "price_khr": 8200}]
+        assert dish_menu_price(json.dumps(menu), ["friedrice"]) == 2
+
+    def test_demo_reranks_a_bounded_pool(self, client, monkeypatch):
+        from food_search import search
+        sizes = []
+        def record_size(text, rows, n):
+            sizes.append(len(rows.head(n)))
+            return rows
+        monkeypatch.setattr(search, "RERANK_MODEL", "test")
+        monkeypatch.setattr(search, "rerank_head", record_size)
+        d = client.post("/api/demo/ask", json={"query": "coffee", "model": "none"}).json()
+        assert sizes == [search.RERANK_TOP]
+        assert d["steps"]["matched"] > sizes[0] and len(d["rows"]) == search.TOP_K
+
+    def test_photo_demo_stops_on_nonfood(self, client, monkeypatch):
+        from food_search import dishes
+        monkeypatch.setattr(dishes, "recognise", lambda *args: {"not_food": "text", "learned": None})
+        with LOK_LAK.open("rb") as photo:
+            d = client.post("/api/demo/photo", files={"photo": photo}).json()
+        assert d["not_food"] == "text" and d["lead"]
+        assert not d["recipe"] and not d["places"] and not d["guesses"] and not d["search_query"]
+        assert d["classes"] == dishes.class_count()
+        assert d["evaluation"] == dishes.checkpoint_evaluation()

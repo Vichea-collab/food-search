@@ -156,7 +156,7 @@ def place_card(i, r, lang="en", hour_now=None, with_menu=False, keys=()) -> str:
     if pd.notna(r.rating):
         facts.append(f"⭐ {r.rating:.1f}")
     lines = [title] + [" · ".join(x) for x in (sub, facts) if x]
-    matched = matching_dishes(menu_items(r), keys) if keys and not with_menu else []
+    matched = matching_dishes(menu_items(r), keys, max_price=getattr(r, "dish_budget", None)) if keys and not with_menu else []
     if matched:                                    # the dish asked for, on its menu: why this place was found
         lines.append("🍽 " + " · ".join(esc(menu_line(it, lang)) for it in matched))
     if with_menu:                                  # "9K Foods menu": the dishes, one per line
@@ -184,7 +184,7 @@ def format_telegram(results, lang="en", start=0, max_items=5, origin="", with_me
         return html.escape(no_match(lang, results), quote=False)
     now = datetime.now(TZ)
     shown = results.iloc[start:start + max_items]
-    keys = dish_keys(results.attrs.get("query_text", ""))
+    keys = results.attrs.get("budget_keys") or dish_keys(results.attrs.get("query_text", ""))
     cards = [place_card(i, r, lang, now.hour + now.minute / 60, with_menu, keys)
              for i, r in enumerate(shown.itertuples(), start + 1)]
     footer = footer_line(shown, lang, origin)

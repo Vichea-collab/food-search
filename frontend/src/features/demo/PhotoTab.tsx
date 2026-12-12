@@ -28,6 +28,7 @@ export function PhotoTab() {
     setFile(f);
     setPreview(URL.createObjectURL(f));
     setErr(null);
+    setRes(null);
     setBusy(true);
     try {
       setRes(await api.demoPhoto(f));
@@ -44,7 +45,7 @@ export function PhotoTab() {
   // a photo can be dropped anywhere on the tab, not only on the dashed box
   const { dragging: drag, bind } = useImageDrop((f) => { if (!busy) void run(f); });
 
-  const inUse = (name: string) => !!res?.model && res.model.toLowerCase().startsWith(name.toLowerCase().split(" ")[0]);
+  const evaluation = res?.evaluation;
 
   return (
     <div className="demo-ask demo-photo" {...bind}>
@@ -101,7 +102,7 @@ export function PhotoTab() {
           ) : <p className="demo-muted">Choose a photo to see it.</p>}
         </section>
 
-        <section className="demo-card">
+        {!res?.not_food && <section className="demo-card">
           <h2 className="demo-card-title">2 · Classify: top 5 of {res?.classes ?? "all"} dishes</h2>
           <p className="demo-card-sub">
             {res ? `${res.model} · ${res.classify_ms.toFixed(0)} ms (softmax probabilities)`
@@ -121,9 +122,9 @@ export function PhotoTab() {
               ))}
             </ol>
           ) : <p className="demo-muted">—</p>}
-        </section>
+        </section>}
 
-        <section className="demo-card">
+        {(!res || res.search_query) && <section className="demo-card">
           <h2 className="demo-card-title">3 · Use the dish</h2>
           <p className="demo-card-sub">
             {res ? <>The chat then offers its recipe and searches the places for “{res.search_query}” ({res.retrieve_ms.toFixed(0)} ms).</>
@@ -150,10 +151,20 @@ export function PhotoTab() {
             </ol>
           )}
           {!res && <p className="demo-muted">—</p>}
-        </section>
+        </section>}
 
-        <section className="demo-card">
-          <h2 className="demo-card-title">The three models compared</h2>
+        {evaluation && <section className="demo-card">
+          <h2 className="demo-card-title">Current classifier · {res?.classes} dishes</h2>
+          <p className="demo-card-sub">Checkpoint trained {evaluation.trained ?? "on an unrecorded date"}. These scores were used to select its training epoch.</p>
+          <dl className="photo-recipe">
+            <div><dt>Khmer dishes · top 1</dt><dd>{pct(evaluation.test_top1_khmer)}</dd></div>
+            <div><dt>Khmer dishes · top 5</dt><dd>{pct(evaluation.test_top5_khmer)}</dd></div>
+            <div><dt>Food-101 · top 1{evaluation.food101_test_sample ? ` (${evaluation.food101_test_sample} photos per class)` : ""}</dt><dd>{pct(evaluation.test_top1_food101)}</dd></div>
+          </dl>
+        </section>}
+
+        {(!res || res.models.length > 0) && <section className="demo-card">
+          <h2 className="demo-card-title">Earlier notebook benchmark</h2>
           <p className="demo-card-sub">Test set: 25,250 Food-101 + 233 Khmer photos never seen in training (food_classification.ipynb).</p>
           <div className="photo-table-wrap">
             <table className="photo-table">
@@ -162,8 +173,8 @@ export function PhotoTab() {
               </thead>
               <tbody>
                 {(res?.models ?? []).map((m) => (
-                  <tr key={m.model} className={inUse(m.model) ? "in-use" : undefined}>
-                    <td>{m.model}{inUse(m.model) && <span className="photo-tag">in the app</span>}</td>
+                  <tr key={m.model}>
+                    <td>{m.model}</td>
                     <td><Meter value={m.top1} label={pct(m.top1)} /></td>
                     <td>{pct(m.top5)}</td>
                     <td>{pct(m.khmer)}</td>
@@ -175,7 +186,7 @@ export function PhotoTab() {
               </tbody>
             </table>
           </div>
-        </section>
+        </section>}
       </div>
     </div>
   );

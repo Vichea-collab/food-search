@@ -89,9 +89,12 @@ The frontend is a separate app: edit `frontend/src/` directly.
 
 ## Dish photos and recipes (ML part)
 
-Send a food photo: the app names the dish (one of the 101 [Food-101](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/)
-dishes), shows its recipe (prep / cook / total time, ingredients, steps) and the places that serve it. Then ask
-“how do I make it?”, “how long does it take?”, “what are the ingredients?” or “where can I eat it?”.
+The current EfficientNet-B0 recognizes 134 dishes, including 33 Khmer dishes. On the 407 Khmer photos used for
+checkpoint selection, it identified 330 on its first guess (81.1%) and 388 in its top five (95.3%).
+The Food-101 top-1 score was 85.2% on a sample of ten photos per class. These are model-selection scores.
+The earlier three-model benchmark in the demo used a different checkpoint and 233 Khmer photos.
+
+Upload a photo to identify a dish, then ask for its recipe, cooking time, ingredients or nearby places.
 
 1. **Train** `notebook/food_classification.ipynb` on Kaggle or Colab (free GPU, ~2 h; instructions at the top of the notebook).
    It compares a small CNN from scratch, EfficientNet-B0 (transfer learning) and CLIP zero-shot, and writes the

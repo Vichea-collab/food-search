@@ -279,6 +279,14 @@ export interface ModelScore {
 }
 
 export interface DemoPhotoResponse {
+  not_food: string | null;
+  evaluation: {
+    test_top1_food101: number | null;
+    test_top1_khmer: number | null;
+    test_top5_khmer: number | null;
+    food101_test_sample: number | null;
+    trained: string | null;
+  } | null;
   model: string | null;
   /** how many dishes the model can tell apart */
   classes: number;

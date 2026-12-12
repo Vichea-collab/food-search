@@ -311,16 +311,20 @@ for _k, _info in {**KHAN_DETAILS, **PROVINCE_DETAILS}.items():
             KHMER_VOCAB.add(_a)
 
 
-def menu_names_list(menu) -> list:
-    """The dish names on a place's menu (English and Khmer), once each. Prices, categories and descriptions are left
-    out ("served with rice" would match every rice question)."""
-    if not isinstance(menu, str) or not menu.startswith("["):
+def menu_entries(menu) -> list:
+    if not isinstance(menu, str) or not menu.lstrip().startswith("["):
         return []
     try:
         items = json.loads(menu)
     except ValueError:
         return []
-    names = [str(it.get(f) or "").strip() for it in items if isinstance(it, dict) for f in ("name_en", "name_kh", "name")]
+    return [it for it in items if isinstance(it, dict)] if isinstance(items, list) else []
+
+
+def menu_names_list(menu) -> list:
+    """The dish names on a place's menu (English and Khmer), once each. Prices, categories and descriptions are left
+    out ("served with rice" would match every rice question)."""
+    names = [str(it.get(f) or "").strip() for it in menu_entries(menu) for f in ("name_en", "name_kh", "name")]
     return list(dict.fromkeys(n for n in names if n))
 
 
@@ -1002,7 +1006,7 @@ def _compact(text) -> str:
 DISH_TERMS = {_compact(x) for c in FOOD_CONCEPTS for x in c["en"] + c["kh"]} - BROAD_DISH_WORDS
 
 
-def dish_keys(query_text) -> list:
+def dish_keys(query_text, expand=True) -> list:
     """What a menu item must contain to be the dish asked for: the question's own dish words ("kuy teav" -> "kuyteav",
     also without a plural s) and their synonyms in FOOD_CONCEPTS ("គុយទាវ"). [] when no dish is named."""
     t = normalize_text(query_text)
@@ -1011,6 +1015,8 @@ def dish_keys(query_text) -> list:
     if words:
         keys += ["".join(words), "".join(w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words)]
     keys += [w for w in KHMER_RE.findall(t) if len(w) >= 3]
+    if not expand:
+        return list(dict.fromkeys(k for k in keys if k))
     own = set(keys)
     for c in FOOD_CONCEPTS:
         named = [k for k in c["kh"] if k in t] + [e for e in c["en"] if re.search(r"\b" + re.escape(e) + r"\b", t)]
@@ -1020,18 +1026,41 @@ def dish_keys(query_text) -> list:
     return [k for k in dict.fromkeys(keys) if len(k) >= 3]
 
 
-def matching_dishes(items, keys, k=2) -> list:
+def menu_price_usd(item):
+    """Menus store numeric amounts in USD or KHR. Zero denotes a missing price."""
+    for field, divisor in (("price_usd", 1), ("price_khr", KHR_PER_USD)):
+        try:
+            price = float(item.get(field)) / divisor
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(price) and price > 0:
+            return round(price, 2)
+    return np.nan
+
+
+def matching_dishes(items, keys, k=2, max_price=None) -> list:
     """The menu items (dicts with name_en / name_kh / name, price_usd) that are the dish asked for, best first:
     why a place was found ("lok lak" -> "Beef Lok Lak $3.50")."""
     if not keys or not items:
         return []
     found = []
     for it in items:
+        if max_price is not None:
+            price = menu_price_usd(it)
+            if it.get("sold_out") or not 0 < price <= max_price:
+                continue
         name = " ".join(str(it.get(f) or "") for f in ("name_en", "name_kh", "name"))
         key = _compact(name)
         if any(k in key for k in keys):
             found.append(it)
     return found[:k]
+
+
+def dish_menu_price(menu, keys):
+    """Lowest listed price for an available matching dish, across the full menu."""
+    matches = matching_dishes(menu_entries(menu), keys, k=None)
+    return min((price for it in matches if not it.get("sold_out")
+                if (price := menu_price_usd(it)) > 0), default=np.nan)
 
 
 def expand_query(text: str) -> str:
@@ -1073,6 +1102,8 @@ def parse_query_filters(query):
     # 2. Price
     m = next((x for x in PRICE_RE.finditer(q) if x.group(0).replace(" ", "") != "<3"), None)   # "pizza <3": a heart
     if m:
+        if not m.group(0).startswith("max"):
+            f["strict_price"] = True
         amount = float(m.group(1))
         unit = m.group(2) or "$"
         f["max_price"] = khr_to_usd(amount) if unit in ("khr", "riel", "៛", "រៀល") else amount
@@ -1166,6 +1197,11 @@ def closes_late(open_h, close_h) -> bool:
 MIN_CHECKABLE = 3          # a price / rating / hours condition is applied when at least this many matching places have the value
 
 
+def price_ceiling(filters):
+    maximum = filters["max_price"]
+    return math.nextafter(maximum, -math.inf) if filters.get("strict_price") else maximum
+
+
 def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=None) -> np.ndarray:
     """Boolean mask. relevant = the rows that match the words of the question: a price, rating or opening-hours
     condition is applied only if at least MIN_CHECKABLE of those rows have the value to check. Otherwise the condition
@@ -1189,7 +1225,12 @@ def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=
             unverified.append(name)
 
     if f.get("max_price") is not None:
-        condition("price", d["price_usd"].le(f["max_price"]).to_numpy(), d["price_usd"].notna().to_numpy())
+        bound = price_ceiling(f)
+        known = d["price_usd"].notna().to_numpy()
+        if "dish_budget" in d and (known & relevant).any():
+            mask &= d["price_usd"].le(bound).to_numpy()
+        else:
+            condition("price", d["price_usd"].le(bound).to_numpy(), known)
     if f.get("min_rating") is not None:
         condition("rating", d["rating"].ge(f["min_rating"]).to_numpy(), d["rating"].notna().to_numpy())
     has_hours = (d["open_hour"].notna() & d["close_hour"].notna()).to_numpy()
@@ -1375,7 +1416,10 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
     text, parsed = parse_query_filters(query) if use_query_filters else (normalize_text(query), {})
     flt = {**parsed, **(filters or {})}
     flt = {key: v for key, v in flt.items() if v is not None}      # filters={"open_now": None} drops a condition
+    if "max_price" not in flt:
+        flt.pop("strict_price", None)
     out = df.copy()
+    budget_keys = []
     if text:
         score, match_mask, method, fixed, bmn, emn = text_relevance(text, weight)
     else:                                    # query was only conditions, e.g. "open now"
@@ -1413,6 +1457,19 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
         # which only takes a wording that names a dish we know ("zzqxw stuff" must not bring places that say "stuff")
         if alt_match.any() and 0 < match_mask.sum() < k:
             match_mask = match_mask | alt_match
+    if flt.get("max_price") is not None and text:
+        from .dishes import equivalent_names
+        aliases = equivalent_names(text) or equivalent_names(fixed)
+        keys = list(dict.fromkeys(dish_keys(text, expand=False) + dish_keys(fixed, expand=False)
+                                  + [_compact(name) for name in aliases]))
+        generic = {"food", "foods", "place", "places", "restaurant", "restaurants", "shop", "shops", "ម្ហូប", "អាហារ"}
+        if set(keys) - generic:
+            # A venue price cannot substantiate the price of a specific dish.
+            budget_keys = keys
+            out["dish_budget"] = price_ceiling(flt)
+            has_menu = match_mask & out["menu"].ne("").to_numpy()
+            out["price_usd"] = np.nan
+            out.loc[has_menu, "price_usd"] = out.loc[has_menu, "menu"].map(lambda menu: dish_menu_price(menu, keys))
     unverified = []
     keep = apply_filters(out, flt, now, match_mask, unverified)
     if text:                                   # never pad with places that do not match: none left (a dish we do not
@@ -1452,8 +1509,9 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
             reranked = True
         except Exception as e:                           # model missing or offline: keep the hybrid order
             log.warning("reranker failed (%s): continuing without it", e)
+    matched_count = len(out)
     out = out.head(k).reset_index(drop=True)
-    out.attrs.update(filters=flt, method=method, query_text=text, unverified=unverified, fused=used if fused else [],
+    out.attrs.update(budget_keys=budget_keys, matched_count=matched_count, filters=flt, method=method, query_text=text, unverified=unverified, fused=used if fused else [],
                      reranked=reranked, n_match=int(match_mask.sum()) if text else None)
     return out
 

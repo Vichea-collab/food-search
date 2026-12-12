@@ -239,8 +239,9 @@ def place_json(r, lang, hour_now) -> dict:
                         "name_en": it.get("name_en") or it.get("name", ""),
                         "name_kh": it.get("name_kh", ""),
                         "description": it.get("description", ""),
-                        "price_usd": float(it.get("price_usd") or 0),      # 0 = the source gave no price
+                        "price_usd": num(search.menu_price_usd(it)) or 0,
                         "price_khr": int(it.get("price_khr") or 0),
+                        "sold_out": bool(it.get("sold_out")),
                     })
         except Exception:
             menu_list = []
@@ -275,11 +276,12 @@ def places_json(results, lang, with_menu=False) -> list:
     now = datetime.now(TZ)
     hour = now.hour + now.minute / 60
     places = [place_json(r, lang, hour) for r in results.itertuples()]
-    keys = dish_keys(results.attrs.get("query_text", ""))
+    keys = results.attrs.get("budget_keys") or dish_keys(results.attrs.get("query_text", ""))
+    budget = search.price_ceiling(results.attrs["filters"]) if "dish_budget" in results else None
     for p in places:
         # the dish asked for on this place's menu ("lok lak" -> "Beef Lok Lak $3.50"): shows why it was found
         p["matched"] = [] if with_menu else [{"name": m["name"], "price_usd": m["price_usd"]}
-                                             for m in matching_dishes(p["menu"], keys)]
+                                             for m in matching_dishes(p["menu"], keys, max_price=budget)]
         if not with_menu:
             p["menu"] = []
     return places
@@ -820,7 +822,7 @@ demo_router = APIRouter(prefix="/api/demo", tags=["demo"])
 
 def filters_list(flt, query="") -> list:
     """{'open_now': True, 'area': 'toul kork'} -> ['open now', 'in Toul Kork'] (readable conditions)."""
-    names = {"max_price": "under ${v}", "min_rating": "rated {v}+", "open_now": "open now", "open_late": "open late",
+    names = {"max_price": "under ${v}" if flt.get("strict_price") else "up to ${v}", "min_rating": "rated {v}+", "open_now": "open now", "open_late": "open late",
              "area": "in {v}"}
     out = []
     for k, v in flt.items():
@@ -867,8 +869,7 @@ async def ask(body: DemoAskRequest, request: Request):
         return error(400, "empty_query", "Type a dish or a place.")
     if not allow_request(client_key(request)):
         return too_many(detect_lang(query))
-    # k = every place: the demo shows how many matched, not only the top rows
-    out = await asyncio.to_thread(answer_query, query, None, valid_model_id(body.model), len(search.df))
+    out = await asyncio.to_thread(answer_query, query, None, valid_model_id(body.model), TOP_K)
     results = out["results"]
     top = results.head(TOP_K)
     prompt = build_prompt(out["llm_query"], top, detect_lang(query)) if len(top) else ""
@@ -887,7 +888,7 @@ async def ask(body: DemoAskRequest, request: Request):
             "text": attrs.get("query_text", ""),
             "filters": filters_list(attrs.get("filters", {}), query),
             "lang": lang,
-            "matched": len(results),
+            "matched": attrs.get("matched_count", len(results)),
             "total": len(search.df),
             "top_k": min(TOP_K, len(results)),
             "method": attrs.get("method", "-").split(" + fusion")[0],      # the merge is shown as "fused" below
@@ -933,14 +934,23 @@ def photo_steps(path, user) -> dict:
     started = time.perf_counter()
     seen = dishes.recognise(path, user, 5)
     classify_ms = (time.perf_counter() - started) * 1000
-    guesses = seen["guesses"]
-    best = guesses[0]
-    recipe = dishes.recipe_json(best["id"])
-    words = dishes.search_words(best["id"])
-    started = time.perf_counter()
-    results = hybrid_search(words, TOP_K)
-    retrieve_ms = (time.perf_counter() - started) * 1000
-    places = [{k: p.get(k) for k in ("name", "dish", "area", "matched", "maps_url")} for p in places_json(results, "en")]
+    rejected = seen.get("not_food")
+    guesses = [] if rejected else seen["guesses"]
+    words, recipe, places, retrieve_ms = "", None, [], 0.0
+    if rejected:
+        lead = dishes.not_food_text(rejected)
+    else:
+        best = guesses[0]
+        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:], seen["photo_id"], seen["learned"])
+        lead = dishes.photo_lead(dish)
+        if not dish["low"]:
+            recipe = dishes.recipe_json(best["id"])
+            words = dishes.search_words(best["id"])
+            started = time.perf_counter()
+            results = hybrid_search(words, TOP_K)
+            retrieve_ms = (time.perf_counter() - started) * 1000
+            places = [{k: p.get(k) for k in ("name", "dish", "area", "matched", "maps_url")}
+                      for p in places_json(results, "en")]
     return {
         "model": dishes.model_label(),
         "classes": dishes.class_count(),
@@ -949,8 +959,9 @@ def photo_steps(path, user) -> dict:
         "guesses": [{**g, "name_kh": dishes.DISH_INFO.get(g["id"], {}).get("name_kh") or None,
                      "khmer": g["id"].startswith("kh_")} for g in guesses],
         "learned": seen["learned"],
-        "lead": dishes.photo_lead(dishes.dish_json(best["id"], best["confidence"], guesses[1:], seen["photo_id"],
-                                                   seen["learned"])),
+        "lead": lead,
+        "not_food": rejected,
+        "evaluation": dishes.checkpoint_evaluation(),
         "classify_ms": round(classify_ms, 1),
         "recipe": recipe and {k: recipe[k] for k in ("title", "prep_minutes", "cook_minutes", "total_minutes", "servings",
                                                      "source")} | {"ingredients": len(recipe["ingredients"]),

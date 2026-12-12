@@ -43,13 +43,16 @@ UNVERIFIED_TEXT = {"en": "Our data has no {what} for these places, so I could no
 def unverified_note(results, lang) -> str:
     """One sentence when a condition of the question (under $5, open now, rated 4+) could not be checked because the
     data has no such value for the places that match the question; '' when every condition was applied."""
-    names = [UNVERIFIED_WHAT[lang][u] for u in (results.attrs.get("unverified") or []) if u in UNVERIFIED_WHAT[lang]]
+    fields = UNVERIFIED_WHAT[lang]
+    if "dish_budget" in results:
+        fields = {**fields, "price": "menu prices for this dish" if lang == "en" else "តម្លៃម្ហូបនេះក្នុងម៉ឺនុយ"}
+    names = [fields[u] for u in results.attrs.get("unverified", []) if u in fields]
     return UNVERIFIED_TEXT[lang].format(what=(" / " if lang == "en" else " និង ").join(names)) if names else ""
 
 
 LEAD_TEXT = {
     "en": {"found": "Here's what I found", "for": " for “{what}”", "in": " in {place}", "open_now": "open now",
-           "open_late": "open late", "under": "under ${v}", "rated": "rated {v}+", "near_me": "closest first",
+           "open_late": "open late", "under": "under ${v}", "at_most": "up to ${v}", "rated": "rated {v}+", "near_me": "closest first",
            "near": "closest to {name} first", "end": ".", "named": "Here it is: {name}.",
            "count": "{n} places", "phones": "{k} with a phone number", "all_phones": "all with a phone number",
            "closest": " The closest is {name}, {d} away.",
@@ -59,7 +62,7 @@ LEAD_TEXT = {
            "r_open_now": "open now", "r_open_late": "open late", "r_max_price": "under ${v}", "r_min_rating": "rated {v}+",
            "r_area": "in {v}", "r_city": "in {v}", "r_and": " and "},
     "kh": {"found": "នេះជាអ្វីដែលខ្ញុំរកឃើញ", "for": " សម្រាប់ “{what}”", "in": " នៅ{place}", "open_now": "កំពុងបើក",
-           "open_late": "បើកយប់", "under": "ក្រោម ${v}", "rated": "ពិន្ទុ {v}+", "near_me": "ជិតខ្ញុំមុន",
+           "open_late": "បើកយប់", "under": "ក្រោម ${v}", "at_most": "មិនលើស ${v}", "rated": "ពិន្ទុ {v}+", "near_me": "ជិតខ្ញុំមុន",
            "near": "ជិត {name} មុន", "end": "។", "named": "នេះគឺ {name}។",
            "count": "{n} កន្លែង", "phones": "{k} មានលេខទូរស័ព្ទ", "all_phones": "ទាំងអស់មានលេខទូរស័ព្ទ",
            "closest": " ជិតបំផុតគឺ {name} ចម្ងាយ {d}។",
@@ -113,7 +116,8 @@ def _search_lead(results, lang, near=None) -> str:
     if flt.get("open_late") and "hours" not in unverified:
         notes.append(W["open_late"])
     if flt.get("max_price") is not None and "price" not in unverified:
-        notes.append(W["under"].format(v=f"{flt['max_price']:g}"))
+        phrase = "under" if flt.get("strict_price") else "at_most"
+        notes.append(W[phrase].format(v=f"{flt['max_price']:g}"))
     if flt.get("min_rating") is not None and "rating" not in unverified:
         notes.append(W["rated"].format(v=f"{flt['min_rating']:g}"))
     dist = results["distance_km"] if "distance_km" in results else None
@@ -1076,8 +1080,9 @@ def field_value(r, field, lang, hour_now) -> str:
 
 def menu_line(item, lang) -> str:
     name = (item.get("name_kh") if lang == "kh" else "") or item.get("name_en") or item.get("name_kh") or item.get("name")
-    price = item.get("price_usd")
-    return f"{name} — {fmt_price(price)}" if price not in (None, "") else str(name)
+    from .search import menu_price_usd
+    price = menu_price_usd(item)
+    return f"{name} — {fmt_price(price)}" if pd.notna(price) else str(name)
 
 
 def _cell(text) -> str:

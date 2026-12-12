@@ -24,6 +24,9 @@ calls a day per stronger model (the judges): a run stops after 3 busy judges in 
 --judge takes other model ids (e.g. a paid key, or ollama:... for a local judge).
 """
 import argparse
+import hashlib
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 import json
 import sys
 import time
@@ -45,6 +48,7 @@ FOLLOWUPS = {
 }
 GAP_S = 4.5                       # between AI calls: the free Gemini tier allows ~15 a minute
 
+DEFAULT_JUDGES = "gemini:gemini-3.6-flash,gemini:gemini-3.5-flash"
 JUDGE_PROMPT = """You check the answers of a food-guide chatbot for Cambodia. The bot was given only the PLACES below \
 and had to answer the QUESTION from them.
 
@@ -75,8 +79,11 @@ def load_cache() -> dict:
     return out
 
 
+CACHE_LOCK = Lock()
+
+
 def save(row):
-    with CACHE.open("a") as f:
+    with CACHE_LOCK, CACHE.open("a") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
@@ -102,13 +109,22 @@ def judge(question, places, answer, judge_ids) -> dict:
         v = json.loads(text[text.find("{"):text.rfind("}") + 1])
     except ValueError:
         return {}
-    claims = [c for c in v.get("claims") or [] if isinstance(c, dict)]
-    supported = sum(bool(c.get("supported")) for c in claims)
+    return score_verdict(v, judge_id)
+
+
+def score_verdict(v, judge_id):
+    if not isinstance(v, dict) or not isinstance(v.get("claims"), list):
+        return {}
+    claims = v["claims"]
+    if any(not isinstance(c, dict) or not isinstance(c.get("supported"), bool) for c in claims):
+        return {}
+    supported = sum(c["supported"] for c in claims)
     rel = v.get("relevance")
-    rel = min(5, max(1, int(rel))) if isinstance(rel, (int, float)) or str(rel).isdigit() else None
+    if type(rel) is not int or not 1 <= rel <= 5:
+        return {}
     return {"claims": len(claims), "supported": supported,
             "faithfulness": supported / len(claims) if claims else 1.0,
-            "relevance": None if rel is None else (rel - 1) / 4, "relevance_1_5": rel,
+            "relevance": (rel - 1) / 4, "relevance_1_5": rel,
             "unsupported": " | ".join(str(c.get("claim")) for c in claims if not c.get("supported")),
             "reason": str(v.get("reason") or ""), "judge": judge_id}
 
@@ -124,8 +140,11 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N search questions")
     ap.add_argument("--followups", type=int, default=40, help="follow-up questions to grade")
     ap.add_argument("--model", default=None, help="the answering model id (default: the app's default)")
-    ap.add_argument("--judge", default="gemini:gemini-3.6-flash,gemini:gemini-3.5-flash",
-                    help="the grading model id(s), tried in order (stronger than the answering model)")
+    ap.add_argument("--judge", default=DEFAULT_JUDGES,
+                    help="the grading model id(s), tried in order (stronger than the answering model). A different judge only grades answers that have no grade yet; every row keeps the id of the judge that graded it")
+    ap.add_argument("--workers", type=int, choices=range(1, 9), default=1,
+                    help="concurrent independent evaluation cases (default 1)")
+    ap.add_argument("--answers-only", action="store_true", help="save answers and evidence for later grading")
     args = ap.parse_args()
     S.init()
     model = args.model or L.DEFAULT_MODEL_ID
@@ -138,84 +157,97 @@ def main():
     exp_path = ROOT / "data/eval/expansions.json"
     expansions = json.loads(exp_path.read_text()) if exp_path.exists() else {}
     cache, rows, follow_left = load_cache(), [], args.followups
-    busy = 0                                  # judges busy in a row: the daily free quota is used up -> stop
     geo = {}
     hour_now = L._hour_now()
-    for i, (question, lang) in enumerate(zip(q["query"], q["lang"]), 1):
-        if busy >= 3:
-            print("the judge models are busy or out of quota: stopping (run again later, nothing is lost)")
-            break
+    cases = []
+    for question, lang in zip(q["query"], q["lang"]):
         near = S.parse_query_filters(question)[1].get("near")
-        loc = None
-        if near and near != "me":
-            geo.setdefault(near, S.geocode_place(near))
-            loc = geo[near]
-        exp = (expansions.get(question) or {}) if (L.RAG_FUSION or L.RAG_HYDE) else {}     # as the app searches
-        results = S.search_with_retry(question, S.TOP_K, loc, exp.get("variants"), exp.get("hyde"))
-        top = results.head(S.TOP_K)
-        key = f"search|{question}"
+        if near and near != "me" and near not in geo:
+            geo[near] = S.geocode_place(near)
+        exp = (expansions.get(question) or {}) if (L.RAG_FUSION or L.RAG_HYDE) else {}
+        top = S.search_with_retry(question, S.TOP_K, geo.get(near), exp.get("variants"), exp.get("hyde"))
+        cases.append((question, lang, top, ""))
+        if follow_left and len(top) >= 3:
+            msg = FOLLOWUPS[lang][follow_left % len(FOLLOWUPS[lang])]
+            cases.append((question, lang, top, msg))
+            follow_left -= 1
+
+    def grade_case(case):
+        question, lang, top, msg = case
+        kind = "followup" if msg else "search"
+        prompt = L.build_prompt(question, top, lang)
+        places = prompt_places(prompt) if len(top) else "(none: the search found nothing)"
+        if msg:
+            places = "\n".join(L.place_facts(n, r, hour_now) for n, (_, r) in enumerate(top.iterrows(), 1))
+        # Resume only when the model, evidence and grading instructions still match.
+        version = hashlib.sha256(json.dumps([prompt, places, model, DEFAULT_JUDGES.split(","), JUDGE_PROMPT],
+                                             ensure_ascii=False).encode()).hexdigest()
+        key = f"{kind}|{question}|{msg}|{version}"
         row = cache.get(key)
-        if row is None or "faithfulness" not in row:
-            if row and row.get("answer"):             # answered in an earlier run, not graded yet
-                answer, used, places = row["answer"], row["model"], row["places"]
+        if row is None:
+            if msg:
+                shown = "; ".join(f"{n}. {r.name}" for n, r in enumerate(top.itertuples(), 1))
+                history = [{"role": "user", "text": question},
+                           {"role": "assistant", "text": f"{L.search_lead(top, lang)} Places shown: {shown}"}]
+                out = L.answer_followup(msg, history, top, None, model)
+                answer, provider = out["text"], out["provider"]
+                used = out["model"] or provider
             elif len(top):
-                prompt = L.build_prompt(question, top, lang)
                 answer, used = ask(prompt, model)
                 if answer is None:
-                    print(f"[{i}] no answer (models busy): {question}")
-                    continue
-                answer, places = L.as_sentences(answer), prompt_places(prompt)
+                    return None
+                answer, provider = L.as_sentences(answer), used.partition(":")[0]
             else:
-                answer, used, places = L.no_match(lang, results), "no-results", "(none: the search found nothing)"
-            row = {"key": key, "kind": "search", "question": question, "followup": "", "lang": lang,
-                   "answer": answer, "model": used, "n_places": len(top), "places": places}
-            verdict = judge(question, places, answer, judges)
+                answer, used, provider = L.no_match(lang, top), "no-results", "no-results"
+            row = {"key": key, "kind": kind, "question": question, "followup": msg, "lang": lang,
+                   "answer": answer, "model": used, "provider": provider, "n_places": len(top), "places": places}
+            save(row)
+        if not args.answers_only and "faithfulness" not in row:
+            verdict = judge(msg or question, places, row["answer"], judges)
             if not verdict:
-                save(row)                             # the answer is kept: the next run only grades it
-                busy += 1
-                print(f"[{i}] judge busy: {question}")
-                continue
-            busy = 0
+                return None
             row.update(verdict)
             save(row)
-        rows.append(row)
-        print(f"[{i}] search  faith {row['faithfulness']:.2f}  rel {row['relevance_1_5']}  {question}")
-        # follow-ups on the places just shown (as the chat: the history holds the question and the list)
-        if follow_left > 0 and len(top) >= 3:
-            msg = FOLLOWUPS[lang][follow_left % len(FOLLOWUPS[lang])]
-            fkey = f"followup|{question}|{msg}"
-            frow = cache.get(fkey)
-            if frow is None or "faithfulness" not in frow:
-                facts = "\n".join(L.place_facts(n, r, hour_now) for n, (_, r) in enumerate(top.iterrows(), 1))
-                if not (frow and frow.get("answer")):
-                    shown = "; ".join(f"{n}. {r.name}" for n, r in enumerate(top.itertuples(), 1))
-                    history = [{"role": "user", "text": question},
-                               {"role": "assistant", "text": f"{L.search_lead(top, lang)} Places shown: {shown}"}]
-                    time.sleep(GAP_S)
-                    out = L.answer_followup(msg, history, top, None, model)
-                    frow = {"key": fkey, "kind": "followup", "question": question, "followup": msg, "lang": lang,
-                            "answer": out["text"], "model": out["model"] or out["provider"], "n_places": len(top),
-                            "provider": out["provider"], "places": facts}
-                verdict = judge(msg, frow["places"], frow["answer"], judges)
-                if verdict:
-                    busy = 0
-                    frow.update(verdict)
-                else:
-                    busy += 1
-                save(frow)
-            if frow and "faithfulness" in frow:
-                rows.append(frow)
-                follow_left -= 1
-                print(f"[{i}] followup faith {frow['faithfulness']:.2f}  rel {frow['relevance_1_5']}  {msg}")
+        return row
 
+    # Modest batches bound outstanding calls and allow an early stop on sustained quota failures.
+    consecutive_failures = 0
+    with ThreadPoolExecutor(max_workers=args.workers) as workers:
+        for start in range(0, len(cases), args.workers):
+            for row in workers.map(grade_case, cases[start:start + args.workers]):
+                if row is None:
+                    consecutive_failures += 1
+                else:
+                    consecutive_failures = 0
+                    rows.append(row)
+                    action = "Prepared" if args.answers_only else "Graded"
+                    print(f"{action} {len(rows)}/{len(cases)}: {row['kind']} {row['question']}", flush=True)
+            if consecutive_failures >= max(3, args.workers):
+                break
+    if args.answers_only:
+        if len(rows) < len(cases):
+            sys.exit(f"Only prepared {len(rows)} of {len(cases)} answers")
+        snapshot = ROOT / "results/eval_generation_answers.jsonl"
+        with snapshot.open("w", encoding="utf-8") as stream:
+            for row in rows:
+                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+        return
     if not rows:
         sys.exit("nothing graded (the models were busy): run it again later, finished answers are kept")
+    write_report(rows)
+    if len(rows) != len(cases):
+        sys.exit(f"Evaluation incomplete: {len(rows)}/{len(cases)} graded. Re-run to resume.")
+
+
+def write_report(rows, suffix=""):
     per = pd.DataFrame(rows)
-    per.drop(columns=["key", "places"], errors="ignore").to_csv(ROOT / "results/eval_generation.csv", index=False)
+    per.drop(columns=["key", "places"], errors="ignore").to_csv(ROOT / f"results/eval_generation{suffix}.csv", index=False)
     rng = np.random.default_rng(0)
     summary = {}
     groups = [("all", per)] + [(k, g) for k, g in per.groupby("kind")] + \
              [(f"followup ({p})", g) for p, g in per[per.kind == "followup"].groupby("provider")]
+    if per["judge"].nunique() > 1:      # graded by more than one judge: report each judge's share separately
+        groups += [(f"judge {j}", g) for j, g in per.groupby("judge")]
     for name, g in groups:
         res = {"answers": len(g)}
         for m in ("faithfulness", "relevance"):
@@ -228,7 +260,7 @@ def main():
         res["unsupported claims"] = int((g["claims"] - g["supported"]).sum())
         summary[name] = res
     table = pd.DataFrame(summary).T
-    table.to_csv(ROOT / "results/eval_generation_summary.csv")
+    table.to_csv(ROOT / f"results/eval_generation_summary{suffix}.csv")
     print("\n" + table.to_string())
     bad = per[per["faithfulness"] < 1]
     if len(bad):

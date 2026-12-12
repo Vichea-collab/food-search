@@ -199,7 +199,9 @@ def _load_model():
                                                T.Normalize(ckpt["mean"], ckpt["std"])]),
                           label="EfficientNet-B0 (Food-101" + (" + Khmer dishes" if any(c.startswith("kh_") for c in ckpt["classes"]) else "")
                                 + ")" + (" · quick run" if ckpt.get("quick_run") else ""),
-                          top1=ckpt.get("test_top1"))
+                          top1=ckpt.get("test_top1"),
+                          evaluation={key: ckpt.get(key) for key in ("test_top1_food101", "test_top1_khmer",
+                                      "test_top5_khmer", "food101_test_sample", "trained")})
         else:
             from .search import DEVICE, load_clip
             model, preprocess, tokenizer = load_clip()
@@ -243,6 +245,10 @@ def input_preview(img):
     for step in steps[:2]:
         img = step(img)
     return img
+
+
+def checkpoint_evaluation():
+    return _model.get("evaluation")
 
 
 def class_count() -> int:
@@ -903,6 +909,12 @@ ASKS_ME_RE = re.compile(r"\b(can|could|should|do|may) (i|we|you)\b", re.I)    # 
 REFERS_RE = re.compile(r"\b(it|this|that|they|them|this dish|that dish|the dish|the recipe)\b|វា|នេះ|នោះ|(ទេ|អត់|ឬទេ|ម៉េច|ម្តេច|ម្ដេច)\s*[?？]?\s*$", re.I)   # Khmer drops "it": "ហឹរទេ?" = "is it spicy?"
 PLACE_RE = re.compile(r"\b(near|nearby|where|open|deliver|delivery|restaurant|restaurants|shop|place|places|buy|eat out|"
                       r"order|price|cheap|cost|wait|queue|get there|drive|walk|reservation|book)\b|នៅណា|ជិត|ហាង|ទិញ|បើក", re.I)
+
+
+def equivalent_names(name):
+    """Names of the same dish, for checking prices against actual menu items."""
+    dish_id = _name_ids.get(name.strip().lower())
+    return [alias for alias, identifier in _name_ids.items() if identifier == dish_id] if dish_id else []
 
 
 def find_dish(text):
