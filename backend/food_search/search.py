@@ -1311,7 +1311,7 @@ def load_reranker():
 
 def rerank_head(text, out, n) -> pd.DataFrame:
     """Put the first n rows of `out` in the order the cross-encoder gives, the rest keep theirs. Measured on 160
-    questions (docs/embedding-experiments.md): nDCG@5 0.885 -> 0.927 for n = 10, about 0.2 s per question."""
+    questions (docs/reports/embedding-experiments.md): nDCG@5 0.885 -> 0.927 for n = 10, about 0.2 s per question."""
     head = out.head(n)
     docs = [f'{r["name"]}. {r["dish_en"]} {r["dish_kh"]}. {str(r["tags"]).replace(";", ", ")}. {r["area"]}. '
             f'{menu_names(r["menu"])[:150]}' for _, r in head.iterrows()]

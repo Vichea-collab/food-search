@@ -10,4 +10,11 @@ docs/
 export/
 frontend/node_modules/
 frontend/dist/
-export_backups/
+.backups/
+data/food101/
+data/khfood/
+data/raw/
+data/scraped/
+models/archive/
+scripts/
+tests/

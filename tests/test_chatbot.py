@@ -1,5 +1,5 @@
 """End-to-end tests of the Klean Nham chatbot (web API, the same code the Telegram bot uses), by category.
-Each class is one category of docs/testing-report.md. See conftest.py for how to run them."""
+Each class is one category of docs/reports/testing-report.md. See conftest.py for how to run them."""
 import io
 import re
 from pathlib import Path

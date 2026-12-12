@@ -1015,7 +1015,7 @@ def last_answer(context):
 async def correction_cmd(update, context):
     """/correction <the right answer>: after a photo it corrects the dish (and the bot learns it); after a text answer
     the correction is saved with the question and answer, shown when this user asks again, and to everyone once
-    approved (scrapers/feedback_review.py --approve). /correction alone asks for the right answer, and the next
+    approved (scripts/dishes/feedback_review.py --approve). /correction alone asks for the right answer, and the next
     message is taken as it, without typing /correction again."""
     if not await _guard(update, "corrections"):
         return

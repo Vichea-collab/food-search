@@ -5,7 +5,7 @@ Photo -> one of the 101 Food-101 dishes or 16 Khmer dishes (ids "kh_...", from R
   * the EfficientNet-B0 trained in food_classification.ipynb (models/food101_efficientnet_b0.pt), or, while that
     file is missing, CLIP zero-shot (the photo is compared with sentences like "a photo of pizza, a type of food.").
 Dish -> its recipe from data/recipes.csv (Food.com: ingredients, steps, prep / cook minutes; built by
-scrapers/recipes_foodcom.py).
+scripts/dishes/recipes_foodcom.py).
 Message -> is it a recipe question ("how do I make it?", "how many minutes?"), and about which dish?
 
   init()                                   called by search.init(): dish list, recipes, model
@@ -55,7 +55,7 @@ CLIP_TEMPLATES = ["a photo of {}, a type of food.", "a close-up photo of {}.", "
 DISHES = {}               # id -> display name ("pad_thai" -> "Pad thai")
 DISH_INFO = {}            # id -> {"name_kh": "ឡុកឡាក់", "search": "lok lak"} (Khmer dishes)
 RECIPES = {}              # id -> recipe dict
-KNOWLEDGE = {}            # id -> {about_en, about_kh, about_kh_by, source, source_url} (scrapers/dish_knowledge.py)
+KNOWLEDGE = {}            # id -> {about_en, about_kh, about_kh_by, source, source_url} (scripts/dishes/dish_knowledge.py)
 _model = {}               # kind, label, model, transform, classes, text (CLIP)
 _name_re = None           # every dish name and alias, longest first
 _name_ids = {}            # lower-case name -> dish id
@@ -436,7 +436,7 @@ def _write_corrections():
 
 
 def _reload_if_changed():
-    """scrapers/feedback_review.py --remove edits the file while the app runs: read it again when it changed."""
+    """scripts/dishes/feedback_review.py --remove edits the file while the app runs: read it again when it changed."""
     mtime = CORRECTIONS_PATH.stat().st_mtime if CORRECTIONS_PATH.exists() else None
     if mtime != _memory["mtime"]:
         _load_memory()
@@ -608,7 +608,7 @@ def _norm_question(text) -> str:
 
 
 def save_text_correction(question, answer, correction_text, user="", channel="") -> dict:
-    """A user says a text answer was wrong. Saved for review (scrapers/feedback_review.py); shown to that user when
+    """A user says a text answer was wrong. Saved for review (scripts/dishes/feedback_review.py); shown to that user when
     they ask the same question again, and to everybody once approved there (--approve)."""
     entry = {"id": uuid.uuid4().hex[:12], "time": time.strftime("%Y-%m-%d %H:%M:%S"), "question": (question or "")[:300],
              "answer": " ".join(str(answer or "").split())[:600], "correction": correction_text[:300],

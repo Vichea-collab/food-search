@@ -2,10 +2,11 @@
 venv/
 chroma_db/
 __pycache__/
+.pytest_cache/
 .ipynb_checkpoints/
 *.session
 export/
-export_backups/
+.backups/
 data/food101/
 food_classification_outputs.zip
 data/raw/foodcom/
@@ -19,7 +20,7 @@ tests/last_run.json
 *.bak
 
 # local safety copies and personal contact data (never commit phone numbers of individual sellers)
-data/raw/restaurants_backup_before_template_removal.csv
-data/raw/restaurants_backup_before_foodpanda_merge.csv
-data/raw/restaurants_backup_before_city_filter.csv
+data/raw/backups/restaurants_backup_before_template_removal.csv
+data/raw/backups/restaurants_backup_before_foodpanda_merge.csv
+data/raw/backups/restaurants_backup_before_city_filter.csv
 data/scraped/overture_contacts.csv

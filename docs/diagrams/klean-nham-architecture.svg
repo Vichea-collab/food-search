@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1144" width="1600" height="1144" role="img" aria-labelledby="title description">
+  <title id="title">Klean Nham system architecture</title>
+  <desc id="description">The browser and Telegram Mini App use the React frontend and FastAPI, while Telegram bot chat reaches the Telegram handlers through the Bot API. Both backends use shared Python modules for hybrid place search, dish recognition and recipes, and grounded answers. Local files hold the search index, dish data, model weights, and corrections. The bottom lane shows offline data preparation and classifier training. The sidebar lists service dependencies and the Docker build.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#375b69"/>
+    </marker>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#536d63"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172e36; }
+      .title { font-size: 54px; font-weight: 750; letter-spacing: -1.8px; }
+      .brand { font-size: 19px; font-weight: 750; letter-spacing: 2.7px; fill: #176752; }
+      .subtitle { font-size: 20px; fill: #425a61; }
+      .lane-label { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+      .card-title { font-size: 19px; font-weight: 700; letter-spacing: -.25px; }
+      .body { font-size: 15px; fill: #41565f; }
+      .note { font-size: 14px; fill: #405860; }
+      .code { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; fill: #405860; }
+      .side-title { font-size: 20px; font-weight: 700; letter-spacing: -.35px; }
+      .item-title { font-size: 16px; font-weight: 700; }
+      .edge { fill: none; stroke: #375b69; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .data-edge { fill: none; stroke: #536d63; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 5; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1600" height="1144" rx="0" fill="#fafbf8" stroke="none"/>
+  <text x="56" y="58" class="brand" text-anchor="start">KLEAN NHAM</text>
+  <text x="54" y="113" class="title" text-anchor="start">System architecture</text>
+  <text x="57" y="147" class="subtitle" text-anchor="start">Khmer and English food search in Phnom Penh</text>
+  <path d="M1127 107h38" class="edge" marker-end="url(#arrow)"/>
+  <text x="1180" y="112" class="note" text-anchor="start">Request flow</text>
+  <path d="M1127 135h38" class="data-edge" marker-end="url(#data-arrow)"/>
+  <text x="1180" y="140" class="note" text-anchor="start">Data or model flow</text>
+  <rect x="56" y="184" width="1112" height="129" rx="17" fill="#f5f4fb" stroke="#d6d1e8"/>
+  <rect x="57" y="185" width="158" height="127" rx="16" fill="#eae8f7" stroke="none"/>
+  <path d="M198 185H215V312H198Z" fill="#eae8f7"/>
+  <path d="M215 184v129" stroke="#d6d1e8"/>
+  <text x="78" y="223" class="lane-label" text-anchor="start">Client</text>
+  <text x="78" y="247" class="lane-label" text-anchor="start">channels</text>
+  <rect x="56" y="331" width="1112" height="454" rx="17" fill="#f0f6f9" stroke="#c7dce6"/>
+  <rect x="57" y="332" width="158" height="452" rx="16" fill="#dfedf4" stroke="none"/>
+  <path d="M198 332H215V784H198Z" fill="#dfedf4"/>
+  <path d="M215 331v454" stroke="#c7dce6"/>
+  <text x="78" y="370" class="lane-label" text-anchor="start">Application</text>
+  <rect x="56" y="805" width="1112" height="145" rx="17" fill="#eff7f2" stroke="#c7dfd1"/>
+  <rect x="57" y="806" width="158" height="143" rx="16" fill="#deefe7" stroke="none"/>
+  <path d="M198 806H215V949H198Z" fill="#deefe7"/>
+  <path d="M215 805v145" stroke="#c7dfd1"/>
+  <text x="78" y="844" class="lane-label" text-anchor="start">Data and</text>
+  <text x="78" y="868" class="lane-label" text-anchor="start">models</text>
+  <rect x="56" y="970" width="1112" height="130" rx="17" fill="#fcf6ec" stroke="#eadbc1"/>
+  <rect x="57" y="971" width="158" height="128" rx="16" fill="#f6ead6" stroke="none"/>
+  <path d="M198 971H215V1099H198Z" fill="#f6ead6"/>
+  <path d="M215 970v130" stroke="#eadbc1"/>
+  <text x="78" y="1009" class="lane-label" text-anchor="start">Offline</text>
+  <text x="78" y="1033" class="lane-label" text-anchor="start">preparation</text>
+  <path d="M379 280v73" class="edge" marker-end="url(#arrow)"/>
+  <path d="M672 280v73" class="edge" marker-end="url(#arrow)"/>
+  <path d="M995 280v181" class="edge" marker-end="url(#arrow)"/>
+  <path d="M530 431v30" class="edge" marker-end="url(#arrow)"/>
+  <path d="M530 539v30" class="edge" marker-end="url(#arrow)"/>
+  <path d="M995 539v30" class="edge" marker-end="url(#arrow)"/>
+  <path d="M390 641v47" class="edge" marker-end="url(#arrow)"/>
+  <path d="M693 641v47" class="edge" marker-end="url(#arrow)"/>
+  <path d="M995 641v47" class="edge" marker-end="url(#arrow)"/>
+  <path d="M390 837v-61" class="data-edge" marker-end="url(#data-arrow)"/>
+  <path d="M693 837v-61" class="data-edge" marker-end="url(#data-arrow)"/>
+  <path d="M1136 609h16v272h-16" class="data-edge" marker-end="url(#data-arrow)"/>
+  <path d="M390 1006v-81" class="data-edge" marker-end="url(#data-arrow)"/>
+  <path d="M693 1006v-81" class="data-edge" marker-end="url(#data-arrow)"/>
+  <path d="M995 925v123h-160" class="data-edge" marker-end="url(#data-arrow)"/>
+  <rect x="250" y="210" width="258" height="70" rx="12" fill="#ffffff" stroke="#d6d1e8"/>
+  <rect x="264" y="224" width="36" height="36" rx="8" fill="#eae8f7" stroke="none"/>
+  <g transform="translate(270.0 230.0) scale(1)" fill="none" stroke="#564681" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-15-2h.01m3 0h.01"/></g>
+  <text x="312" y="238" class="card-title" text-anchor="start">Web browser</text>
+  <text x="312" y="259" class="body" text-anchor="start">Chat and demo</text>
+  <rect x="532" y="210" width="278" height="70" rx="12" fill="#ffffff" stroke="#d6d1e8"/>
+  <rect x="546" y="224" width="36" height="36" rx="8" fill="#eae8f7" stroke="none"/>
+  <g transform="translate(552.0 230.0) scale(1)" fill="none" stroke="#564681" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 5h3m-2 13.5h1"/></g>
+  <text x="594" y="238" class="card-title" text-anchor="start">Telegram Mini App</text>
+  <text x="594" y="259" class="body" text-anchor="start">Same web interface</text>
+  <rect x="854" y="210" width="282" height="70" rx="12" fill="#ffffff" stroke="#d6d1e8"/>
+  <rect x="868" y="224" width="36" height="36" rx="8" fill="#eae8f7" stroke="none"/>
+  <g transform="translate(874.0 230.0) scale(1)" fill="none" stroke="#564681" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Zm0 0-10.7 10.7"/></g>
+  <text x="916" y="238" class="card-title" text-anchor="start">Telegram bot chat</text>
+  <text x="916" y="259" class="body" text-anchor="start">Messages and commands</text>
+  <rect x="350" y="300" width="58" height="25" rx="12" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="379.0" y="317.5" class="note" text-anchor="middle">HTTPS</text>
+  <rect x="643" y="300" width="58" height="25" rx="12" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="672.0" y="317.5" class="note" text-anchor="middle">HTTPS</text>
+  <rect x="923" y="300" width="144" height="25" rx="12" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="995.0" y="317.5" class="note" text-anchor="middle">Telegram Bot API</text>
+  <rect x="250" y="353" width="560" height="78" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="264" y="367" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(270.0 373.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></g>
+  <text x="312" y="381" class="card-title" text-anchor="start">React frontend</text>
+  <text x="312" y="402" class="body" text-anchor="start">Vite and TypeScript · Shared chat and demo interface</text>
+  <rect x="250" y="461" width="560" height="78" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="264" y="475" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(270.0 481.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10m-10 4h5"/></g>
+  <text x="312" y="489" class="card-title" text-anchor="start">FastAPI</text>
+  <text x="312" y="510" class="body" text-anchor="start">Chat, photo, voice and demo routes</text>
+  <text x="546" y="452" class="note" text-anchor="start">JSON and uploads</text>
+  <rect x="854" y="461" width="282" height="78" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="868" y="475" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(874.0 481.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3m-2 0h4M8 12h.01m8 0h.01M9 16h6"/></g>
+  <text x="916" y="489" class="card-title" text-anchor="start">Telegram bot handlers</text>
+  <text x="916" y="510" class="body" text-anchor="start">Long polling</text>
+  <rect x="250" y="569" width="886" height="72" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="264" y="583" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(270.0 589.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h5a2 2 0 0 1 2 2v8a2 2 0 0 0 2 2h5M12 12h7m-2-2 2 2-2 2m0 2 2 2-2 2"/><circle cx="4" cy="6" r="1"/></g>
+  <text x="312" y="597" class="card-title" text-anchor="start">Shared Python modules</text>
+  <text x="312" y="618" class="body" text-anchor="start">Route text, photos, voice and follow-ups by intent</text>
+  <rect x="250" y="688" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="264" y="702" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(270.0 708.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></g>
+  <text x="312" y="716" class="card-title" text-anchor="start">Hybrid place search</text>
+  <text x="312" y="737" class="body" text-anchor="start">BM25 + multilingual vectors</text>
+  <text x="312" y="755" class="body" text-anchor="start">Location, hours and price filters</text>
+  <rect x="551" y="688" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="565" y="702" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(571.0 708.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></g>
+  <text x="613" y="716" class="card-title" text-anchor="start">Dish recognition</text>
+  <text x="613" y="737" class="body" text-anchor="start">Photo classification, dish facts</text>
+  <text x="613" y="755" class="body" text-anchor="start">and recipes</text>
+  <rect x="852" y="688" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dce6"/>
+  <rect x="866" y="702" width="36" height="36" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(872.0 708.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></g>
+  <text x="914" y="716" class="card-title" text-anchor="start">Grounded answers</text>
+  <text x="914" y="737" class="body" text-anchor="start">Place cards from search</text>
+  <text x="914" y="755" class="body" text-anchor="start">LLM for demo and follow-ups</text>
+  <rect x="250" y="837" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dfd1"/>
+  <rect x="264" y="851" width="36" height="36" rx="8" fill="#deefe7" stroke="none"/>
+  <g transform="translate(270.0 857.0) scale(1)" fill="none" stroke="#24664d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12a7 3 0 0 0 14 0V6M5 12a7 3 0 0 0 14 0"/></g>
+  <text x="312" y="865" class="card-title" text-anchor="start">Places &amp; search index</text>
+  <text x="312" y="886" class="body" text-anchor="start">restaurants.csv · ChromaDB</text>
+  <text x="312" y="904" class="body" text-anchor="start">BM25 index built at startup</text>
+  <rect x="551" y="837" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dfd1"/>
+  <rect x="565" y="851" width="36" height="36" rx="8" fill="#deefe7" stroke="none"/>
+  <g transform="translate(571.0 857.0) scale(1)" fill="none" stroke="#24664d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 12h6m-6 4h6"/></g>
+  <text x="613" y="865" class="card-title" text-anchor="start">Dish data &amp; weights</text>
+  <text x="613" y="886" class="body" text-anchor="start">Recipe and dish facts CSVs</text>
+  <text x="613" y="904" class="body" text-anchor="start">EfficientNet-B0 · CLIP fallback</text>
+  <rect x="852" y="837" width="284" height="88" rx="12" fill="#ffffff" stroke="#c7dfd1"/>
+  <rect x="866" y="851" width="36" height="36" rx="8" fill="#deefe7" stroke="none"/>
+  <g transform="translate(872.0 857.0) scale(1)" fill="none" stroke="#24664d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 4 4-9.8 9.8L5 19l1.2-5.2L16 4Zm-2 2 4 4"/></g>
+  <text x="914" y="865" class="card-title" text-anchor="start">User corrections</text>
+  <text x="914" y="886" class="body" text-anchor="start">Photo and answer corrections</text>
+  <text x="914" y="913" class="code" text-anchor="start">data/feedback/</text>
+  <rect x="250" y="1006" width="284" height="79" rx="12" fill="#ffffff" stroke="#eadbc1"/>
+  <rect x="264" y="1020" width="36" height="36" rx="8" fill="#f6ead6" stroke="none"/>
+  <g transform="translate(270.0 1026.0) scale(1)" fill="none" stroke="#835624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></g>
+  <text x="312" y="1034" class="card-title" text-anchor="start">Prepare place data</text>
+  <text x="312" y="1055" class="body" text-anchor="start">Maps, menus and directories</text>
+  <text x="312" y="1073" class="code" text-anchor="start">data_preprocessing.ipynb</text>
+  <rect x="551" y="1006" width="284" height="79" rx="12" fill="#ffffff" stroke="#eadbc1"/>
+  <rect x="565" y="1020" width="36" height="36" rx="8" fill="#f6ead6" stroke="none"/>
+  <g transform="translate(571.0 1026.0) scale(1)" fill="none" stroke="#835624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></g>
+  <text x="613" y="1034" class="card-title" text-anchor="start">Train food classifier</text>
+  <text x="613" y="1055" class="body" text-anchor="start">Food-101 and Khmer dishes</text>
+  <text x="613" y="1073" class="code" text-anchor="start">food_classification.ipynb</text>
+  <text x="888" y="1069" class="note" text-anchor="start">Optional photo feedback</text>
+  <rect x="1190" y="184" width="354" height="129" rx="17" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="1211" y="220" class="side-title" text-anchor="start">Inputs and replies</text>
+  <text x="1211" y="249" class="item-title" text-anchor="start">In</text>
+  <text x="1257" y="249" class="body" text-anchor="start">Text, photos, voice and location</text>
+  <text x="1211" y="279" class="item-title" text-anchor="start">Out</text>
+  <text x="1257" y="279" class="body" text-anchor="start">Answers, cards and optional audio</text>
+  <rect x="1190" y="331" width="354" height="454" rx="17" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="1211" y="367" class="side-title" text-anchor="start">Service dependencies</text>
+  <rect x="1211" y="392" width="34" height="34" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(1216.0 397.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1L12 3Z"/></g>
+  <text x="1257" y="406" class="item-title" text-anchor="start">Google Gemini</text>
+  <text x="1257" y="427" class="body" text-anchor="start">Language model and speech-to-text</text>
+  <rect x="1211" y="474" width="34" height="34" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(1216.0 479.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></g>
+  <text x="1257" y="488" class="item-title" text-anchor="start">Ollama</text>
+  <text x="1257" y="509" class="body" text-anchor="start">Alternative language model</text>
+  <rect x="1211" y="556" width="34" height="34" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(1216.0 561.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2m3-5v10m4-14v18m4-14v10m3-5h2"/></g>
+  <text x="1257" y="570" class="item-title" text-anchor="start">Edge TTS</text>
+  <text x="1257" y="591" class="body" text-anchor="start">Text-to-speech playback</text>
+  <rect x="1211" y="638" width="34" height="34" rx="8" fill="#dfedf4" stroke="none"/>
+  <g transform="translate(1216.0 643.0) scale(1)" fill="none" stroke="#285f77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 4.2-7 10.5-7 10.5S5 14.2 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></g>
+  <text x="1257" y="652" class="item-title" text-anchor="start">OpenStreetMap Nominatim</text>
+  <text x="1257" y="673" class="body" text-anchor="start">Landmark geocoding</text>
+  <rect x="1190" y="805" width="354" height="295" rx="17" fill="#ffffff" stroke="#d3dcd9"/>
+  <text x="1211" y="841" class="side-title" text-anchor="start">Docker build and startup</text>
+  <rect x="1211" y="858" width="34" height="34" rx="8" fill="#f6ead6" stroke="none"/>
+  <g transform="translate(1216.0 863.0) scale(1)" fill="none" stroke="#835624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></g>
+  <text x="1257" y="872" class="item-title" text-anchor="start">Build the frontend</text>
+  <text x="1257" y="893" class="body" text-anchor="start">Vite compiles the React app</text>
+  <rect x="1211" y="934" width="34" height="34" rx="8" fill="#f6ead6" stroke="none"/>
+  <g transform="translate(1216.0 939.0) scale(1)" fill="none" stroke="#835624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></g>
+  <text x="1257" y="948" class="item-title" text-anchor="start">Package the Python app</text>
+  <text x="1257" y="969" class="body" text-anchor="start">Bundle the frontend, data and models</text>
+  <rect x="1211" y="1010" width="34" height="34" rx="8" fill="#f6ead6" stroke="none"/>
+  <g transform="translate(1216.0 1015.0) scale(1)" fill="none" stroke="#835624" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/></g>
+  <text x="1257" y="1024" class="item-title" text-anchor="start">Start the web server</text>
+  <text x="1257" y="1045" class="body" text-anchor="start">FastAPI serves the UI and API</text>
+  <text x="1257" y="1064" class="body" text-anchor="start">Bot starts when enabled</text>
+</svg>

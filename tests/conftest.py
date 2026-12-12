@@ -1,7 +1,7 @@
 """Shared set-up for the chatbot tests: the real app (data, search, photo model) in this process, with
   * corrections written to a temporary folder (data/feedback is never touched),
   * no rate limit (the tests send many requests in a minute).
-Every test's outcome and time is written to tests/last_run.json (used by docs/testing-report.md).
+Every test's outcome and time is written to tests/last_run.json (used by docs/reports/testing-report.md).
 
 Run (from the project folder; loading the data takes ~30-60 s):
     venv/bin/python -m pytest tests -q                 # everything (needs internet: Gemini, OpenStreetMap)

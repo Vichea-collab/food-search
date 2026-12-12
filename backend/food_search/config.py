@@ -65,7 +65,7 @@ RERANK_MODEL = get_secret("RERANK_MODEL")   # cross-encoder that re-orders the b
 RERANK_TOP = 10           # how many of the best places the reranker puts in order (the rest keep their order)
 # Multi-query + HyDE (RAG-Fusion): the AI writes 2 other wordings of a search and a short made-up "ideal place" text;
 # each is searched and the lists are merged with reciprocal rank fusion. OFF by default: measured on 17 Nov
-# (docs/embedding-experiments.md) they did not beat hybrid + reranker (nDCG@5 0.920 vs 0.922 on the word-rule labels) and
+# (docs/reports/embedding-experiments.md) they did not beat hybrid + reranker (nDCG@5 0.920 vs 0.922 on the word-rule labels) and
 # lost on the second-opinion labels (0.873 vs 0.915, paired -0.042 [-0.063, -0.023]); each also costs an AI call.
 RAG_FUSION = get_secret("RAG_FUSION", "0") == "1"   # the other wordings; 1 = on
 RAG_HYDE = get_secret("RAG_HYDE", "0") == "1"       # the made-up place text; 1 = on
