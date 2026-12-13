@@ -1,17 +1,14 @@
 """End-to-end tests of the Klean Nham chatbot (web API, the same code the Telegram bot uses), by category.
 Each class is one category of docs/reports/testing-report.md. See conftest.py for how to run them."""
-import io
+import json
 import re
 from pathlib import Path
 
 import pytest
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PIZZA = ROOT / "data/food101/food-101/images/pizza/1001116.jpg"
 LOK_LAK = ROOT / "data/khfood/combined/images/kh_lok_lak/0003.jpg"
-WRONG = ROOT / "data/food101/food-101/images/ice_cream/2862530.jpg"    # the model says chocolate mousse
-SUSHI = ROOT / "data/food101/food-101/images/sushi/100332.jpg"         # only the Telegram correction test uses it
 NO_AI = {"model": "none"}            # results without an AI sentence: deterministic and fast
 
 
@@ -399,51 +396,6 @@ class TestEdgeCases:
         assert not d["results"] and d["no_match"]
 
 
-class TestCorrections:
-    """10. Dish API & corrections (learning from users)"""
-
-    def test_tap_correction_is_learned(self, client):
-        first = client.post("/api/photo", files={"photo": WRONG.open("rb")}).json()["dish"]
-        assert first["id"] == "chocolate_mousse"
-        d = client.post("/api/dish", json={"dish_id": "ice_cream", "photo_id": first["photo_id"]}).json()
-        assert d["dish"]["corrected"] == "saved"
-        im = Image.open(WRONG)
-        buf = io.BytesIO()
-        im.resize((im.width * 3 // 4, im.height * 3 // 4)).save(buf, "JPEG", quality=65)    # the same photo, sent again
-        again = client.post("/api/photo", files={"photo": ("again.jpg", buf.getvalue())}).json()["dish"]
-        assert again["id"] == "ice_cream" and again["learned"]
-
-    def test_correction_command_after_a_text_answer(self, chat):
-        d = chat("/correction the first place moved", last_question="kuy teav near CADT")
-        assert d["provider"] == "correction" and "saved" in d["answer"]
-        assert chat("kuy teav near CADT", **NO_AI).get("corrections")
-
-    def test_correction_command_without_text(self, chat):
-        assert "/correction" in chat("/correction")["answer"]
-
-    def test_bare_correction_asks_then_takes_the_next_message(self, chat):
-        ask = chat("/correction", last_question="num pang near AUPP")
-        assert ask["awaiting"] == "correction" and "num pang near AUPP" in ask["answer"] and ask["hint"]
-        d = chat("/correction the second place sells only drinks", last_question="num pang near AUPP")   # what the app sends
-        assert "saved" in d["answer"] and not d.get("awaiting")
-        assert any("only drinks" in c for c in chat("num pang near AUPP", **NO_AI).get("corrections", []))
-
-    def test_bare_correction_after_a_photo_offers_the_guesses(self, client, chat):
-        dish = client.post("/api/photo", files={"photo": PIZZA.open("rb")}).json()["dish"]
-        ask = chat("/correction", photo_id=dish["photo_id"], dish_id=dish["id"])
-        assert ask["awaiting"] == "correction" and ask["pick_dishes"] and ask["photo_id"] == dish["photo_id"]
-
-    def test_no_after_a_photo_waits_for_the_name(self, client, chat):
-        dish = client.post("/api/photo", files={"photo": PIZZA.open("rb")}).json()["dish"]
-        d = chat("no", photo_id=dish["photo_id"], dish_id=dish["id"])
-        assert d["awaiting"] == "correction" and d["pick_dishes"]
-
-    def test_cancel_saves_nothing(self, chat):
-        d = chat("/correction cancel", last_question="bai sach chrouk near Wat Phnom")
-        assert "no correction" in d["answer"].lower()
-        assert not chat("bai sach chrouk near Wat Phnom", **NO_AI).get("corrections")
-
-
 class TestTelegramLanguage:
     """10c. Telegram: /language sets the bot to English, Khmer, or Auto (the language of each message)"""
 
@@ -547,88 +499,6 @@ class TestTelegramLanguage:
         assert bot.replies[-1]["text"].startswith("របៀបធ្វើ"), bot.replies[-1]["text"][:60]
 
 
-class TestTelegramCorrection:
-    """10b. Telegram: tap /correction, then just type the right answer (no second /correction)"""
-
-    @pytest.fixture()
-    def bot(self, client):
-        import asyncio
-        import shutil
-        from types import SimpleNamespace as NS
-        from food_search import bot_handlers as B
-        B.allow_request = lambda *a, **k: True
-        replies = []
-
-        class Msg:
-            def __init__(self, text=None, photo=None):
-                self.text, self.caption, self.document, self.chat = text, None, None, NS(id=42)
-                self.photo = [NS(get_file=self._file)] if photo else None
-                self._src = photo
-
-            async def _file(self):
-                async def download(path):
-                    shutil.copy(self._src, path)
-                return NS(download_to_drive=download)
-
-            async def reply_text(self, text, **kw):
-                markup = kw.get("reply_markup")
-                rows = getattr(markup, "inline_keyboard", None) or []
-                replies.append({"text": text, "markup": markup, "buttons": [b.callback_data for r in rows for b in r]})
-                return NS(message_id=len(replies))
-
-        class Bot:
-            async def send_chat_action(self, *a, **k):
-                pass
-
-        ctx = NS(user_data={"model": "none"}, bot=Bot(), args=[])
-        user = NS(id=4242)
-
-        def update(msg):
-            return NS(message=msg, effective_user=user, effective_chat=NS(id=42), effective_message=msg, edited_message=None)
-
-        async def command(text):
-            ctx.args = text.split()[1:]
-            await B.correction_cmd(update(Msg(text=text)), ctx)
-
-        async def say(text):
-            await B.text_handler(update(Msg(text=text)), ctx)
-
-        async def photo(path):
-            await B.photo_handler(update(Msg(photo=path)), ctx)
-
-        run = lambda coro: asyncio.run(coro)
-        yield NS(ctx=ctx, replies=replies, command=lambda t: run(command(t)), say=lambda t: run(say(t)),
-                  photo=lambda p: run(photo(p)))
-        from food_search import dishes
-        dishes.forget_user(user.id)                    # what this fake user taught is not kept for other tests
-
-    def test_text_answer_then_plain_reply(self, bot):
-        bot.ctx.user_data.update(last_kind="text", last_question="lort cha near Olympic Stadium",
-                                 history=[{"role": "user", "text": "lort cha near Olympic Stadium"},
-                                          {"role": "assistant", "text": "Places shown: 1. Some Place"}])
-        bot.command("/correction")
-        assert "lort cha near Olympic Stadium" in bot.replies[-1]["text"]
-        assert type(bot.replies[-1]["markup"]).__name__ == "ForceReply"         # the reply box opens
-        bot.say("Some Place closed last year")
-        assert "saved" in bot.replies[-1]["text"] and "awaiting_correction" not in bot.ctx.user_data
-
-    def test_photo_then_plain_dish_name_is_learned(self, bot):
-        bot.photo(SUSHI)
-        first = bot.ctx.user_data["photo_dish"]
-        bot.command("/correction")
-        assert any(b.startswith("fix:") for b in bot.replies[-1]["buttons"])  # the guesses to tap
-        bot.say("amok")                                                        # just the name, no /correction
-        assert bot.ctx.user_data["photo_dish"] == "kh_amok" != first
-
-    def test_one_go_still_works_and_cancel(self, bot):
-        bot.ctx.user_data.update(last_kind="text", last_question="coffee near CADT", history=[])
-        bot.command("/correction the third cafe is closed on Sundays")
-        assert "saved" in bot.replies[-1]["text"]
-        bot.command("/correction")
-        bot.say("cancel")
-        assert "no correction" in bot.replies[-1]["text"].lower()
-
-
 class TestDemo:
     """11. Demo & explainability endpoints"""
 
@@ -679,6 +549,18 @@ class TestPhoto:
     def test_photo_names_the_dish(self, client, path, dish):
         d = client.post("/api/photo", files={"photo": path.open("rb")}).json()
         assert d["dish"]["id"] == dish and d["dish"]["confidence"] > 0.5
+
+    def test_photo_followup_uses_dish_without_feedback(self, client, chat):
+        with LOK_LAK.open("rb") as photo:
+            answer = client.post("/api/photo", files={"photo": photo}).json()
+        dish = answer["dish"]
+        assert dish["id"] == "kh_lok_lak" and dish["alternatives"]
+        assert {"photo_id", "learned", "corrected"}.isdisjoint(dish)
+        recipe = chat("how do I make it?", dish_id=dish["id"], model="none")
+        assert recipe["kind"] == "recipe" and recipe["recipe"]["dish_id"] == dish["id"]
+        paths = client.get("/openapi.json").json()["paths"]
+        assert "/api/dish" not in paths
+        assert "learned_photos" not in client.get("/api/config").json()
 
     def test_not_a_photo(self, client):
         r = client.post("/api/photo", files={"photo": ("x.jpg", b"not an image")})
@@ -1014,8 +896,10 @@ class TestFusion:
         near = self.S.hybrid_search("coffee near me", 5, user_loc=(11.5564, 104.9282), variants=["cafe"], hyde="A cafe")
         assert near.attrs["fused"] == [] and near["distance_km"].is_monotonic_increasing
 
-    def test_nothing_open_drops_open_now_and_says_so(self):
+    def test_nothing_open_drops_open_now_and_says_so(self, monkeypatch):
         from datetime import datetime
+        # every place shut at night: the real data has 24-hour ones, and more with each platform merge
+        monkeypatch.setattr(self.S, "df", self.S.df.assign(open_hour=8.0, close_hour=20.0))
         night = datetime(2026, 11, 17, 3, 30, tzinfo=self.S.TZ)
         assert len(self.S.hybrid_search("amok open now", 5, now=night)) == 0
         r = self.S.search_with_retry("amok open now", 5, now=night)
@@ -1025,9 +909,9 @@ class TestFusion:
         assert "open now" not in self.L.search_lead(r, "en").split("left that out.")[1]   # no longer claimed
 
     def test_nothing_under_the_price_drops_the_price(self):
-        r = self.S.search_with_retry("sushi under $1", 5)
-        assert len(r) and r.attrs["relaxed"] == {"max_price": 1.0}
-        assert "under $1" in self.L.retry_note(r, "en")
+        r = self.S.search_with_retry("sushi under $0.05", 5)         # below any real dish on a menu
+        assert len(r) and r.attrs["relaxed"] == {"max_price": 0.05}
+        assert "under $0.05" in self.L.retry_note(r, "en")
 
     def test_unknown_words_try_another_wording_that_names_a_dish(self):
         assert len(self.S.hybrid_search("zzqxw", 5)) == 0
@@ -1090,6 +974,29 @@ class TestBudgetAndDemo:
                 {"name": "fried rice", "price_usd": 0}, {"name": "fried rice", "price_khr": 8200}]
         assert dish_menu_price(json.dumps(menu), ["friedrice"]) == 2
 
+    @pytest.mark.parametrize("category", ["Condiment & Side", "Add-ons", "Extra Add On", "Sauces", "Choice of Toppings",
+                                          "Special Seasoning", "គ្រឿងបន្ថែម / Extra"])
+    def test_condiments_and_add_ons_are_not_the_dish(self, category):
+        from food_search.search import dish_menu_price, matching_dishes
+        menu = [{"name": "Sushi with Shoyu Sauce", "category": category, "price_usd": 0.1},
+                {"name": "Salmon sushi roll", "category": "Sushi", "price_usd": 0.8}]
+        assert dish_menu_price(json.dumps(menu), ["sushi"]) == 0.8
+        assert [m["name"] for m in matching_dishes(menu, ["sushi"], max_price=1)] == ["Salmon sushi roll"]
+
+    @pytest.mark.parametrize("category", ["Grilled Meat Set with Shrimp Paste Sauce", "Instant Noodles with Toppings",
+                                          "Soy Sauce Marinated", "Side Dishes", "Milk Tea Full Topping"])
+    def test_dish_categories_that_mention_sauce_or_topping_still_count(self, category):
+        from food_search.search import dish_menu_price
+        menu = [{"name": "Beef noodle", "category": category, "price_usd": 2}]
+        assert dish_menu_price(json.dumps(menu), ["noodle"]) == 2
+
+    def test_card_menu_skips_add_ons_when_saying_why_a_place_was_found(self, client):
+        from food_search import api, search
+        row = search.df.iloc[0].copy()
+        row["menu"] = json.dumps([{"name": "Add sushi", "category": "Add-ons", "price_usd": 0.5}])
+        card = api.place_json(row, "en", 12.0)
+        assert search.matching_dishes(card["menu"], ["sushi"], max_price=1) == []
+
     def test_demo_reranks_a_bounded_pool(self, client, monkeypatch):
         from food_search import search
         sizes = []
@@ -1104,7 +1011,7 @@ class TestBudgetAndDemo:
 
     def test_photo_demo_stops_on_nonfood(self, client, monkeypatch):
         from food_search import dishes
-        monkeypatch.setattr(dishes, "recognise", lambda *args: {"not_food": "text", "learned": None})
+        monkeypatch.setattr(dishes, "recognise", lambda *args: {"not_food": "text", "guesses": []})
         with LOK_LAK.open("rb") as photo:
             d = client.post("/api/demo/photo", files={"photo": photo}).json()
         assert d["not_food"] == "text" and d["lead"]

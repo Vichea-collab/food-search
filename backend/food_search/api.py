@@ -100,18 +100,6 @@ def client_key(request: Request):
     return f"ip:{host}"
 
 
-def feedback_user(request: Request):
-    """Who sent a correction, to show it to them again and to count different people: the verified Telegram user,
-    else the browser's random id (X-Client-Id, kept in the browser), else the address. Only a salted hash is stored."""
-    user = telegram_user(request.headers.get("X-Telegram-Init-Data", ""))
-    if user:
-        return user["id"]
-    cid = request.headers.get("X-Client-Id", "")
-    if re.fullmatch(r"[0-9a-fA-F-]{8,40}|\d{6,20}", cid):
-        return f"web:{cid.lower()}"
-    return client_key(request)
-
-
 def error(status, code, message):
     return JSONResponse({"error": code, "message": message}, status_code=status)
 
@@ -239,6 +227,7 @@ def place_json(r, lang, hour_now) -> dict:
                         "name_en": it.get("name_en") or it.get("name", ""),
                         "name_kh": it.get("name_kh", ""),
                         "description": it.get("description", ""),
+                        "category": it.get("category", ""),
                         "price_usd": num(search.menu_price_usd(it)) or 0,
                         "price_khr": int(it.get("price_khr") or 0),
                         "sold_out": bool(it.get("sold_out")),
@@ -410,18 +399,6 @@ class ChatRequest(BaseModel):
     direct: bool = Field(False, description="Search `query` as it is, without planning (e.g. after the location step).")
     dish_id: str | None = Field(None, max_length=60, description="The dish shown last (from a photo), so 'how long does "
                                                                  "it take?' is about that dish.")
-    photo_id: str | None = Field(None, max_length=40, description="The last photo (dish.photo_id), so 'no, it's amok' "
-                                                                  "corrects its dish and the app learns it.")
-    last_question: str | None = Field(None, max_length=300, description="The question the last answer was for (the "
-                                                                         "search actually run): what '/correction ...' corrects.")
-
-
-class DishRequest(BaseModel):
-    dish_id: str = Field(max_length=60, examples=["pad_thai"], description="A dish id (one of the 101 Food-101 dishes).")
-    lang: Literal["en", "kh"] = "en"
-    location: Location | None = None
-    photo_id: str | None = Field(None, max_length=40, description="The photo this dish is a correction for "
-                                                                  "(dish.photo_id of the photo reply): the app learns it.")
 
 
 class DemoAskRequest(BaseModel):
@@ -446,7 +423,6 @@ chat_router = APIRouter(prefix="/api", tags=["chat"])
 @chat_router.get("/config", summary="What the UI can offer")
 async def config():
     return {"photo_search": dishes.available() or image_search_available(), "dish_model": dishes.model_label(),
-            "learned_photos": dishes.memory_size(),
             "places": int(len(search.df)),
             "hybrid_weight": HYBRID_WEIGHT,
             "models": [{"id": m["id"], "label": m["label"]} for m in MODELS], "default_model": DEFAULT_MODEL_ID,
@@ -470,23 +446,6 @@ def go_map(request: Request, name: str = "", lat: float = 0.0, lng: float = 0.0,
         if pid:
             return RedirectResponse(place_ids.place_link(name, pid), status_code=302)
     return RedirectResponse(fallback, status_code=302)
-
-
-@chat_router.post("/chat", summary="Ask a question (search + AI answer)")
-async def chat(body: ChatRequest, request: Request):
-    query = body.query.strip()[:400]
-    arg = dishes.correction_command(query)
-    if arg is not None:                          # "/correction amok", "/correction this place is closed"
-        lang = detect_lang(arg or body.last_question or "")
-        if not allow_request(client_key(request)):
-            return too_many(lang)
-        return await asyncio.to_thread(command_correction, arg, body, feedback_user(request), lang)
-    resp = await answer_chat(body, request)
-    if isinstance(resp, dict) and resp.get("kind") in ("search", "chat", "followup", "recipe"):
-        notes = dishes.correction_notes(query[:200], feedback_user(request), resp.get("lang", "en"))
-        if notes:                                # this question was answered wrongly before: say what users said
-            resp["corrections"] = notes
-    return resp
 
 
 MORE_TEXT = {
@@ -521,33 +480,7 @@ def more_reply(body, query, lang, user_loc) -> dict:
                                                                   parse_query_filters(body.last_query)[1])}
 
 
-def command_correction(arg, body, user, lang) -> dict:
-    """/correction <the right answer>: after a photo it corrects the dish (as "no, it's amok" does); after a text
-    answer it saves the correction with the question and the answer (see dishes.save_text_correction).
-    /correction alone asks for the right answer ("awaiting": the app sends the next message as /correction <it>)."""
-    t = dishes.TEXT.get(lang, dishes.TEXT["en"])
-    base = {"kind": "chat", "query": arg, "lang": lang, "provider": "correction", "model": None, "model_label": None,
-            "results": [], "filters": {}}
-    question = body.last_question or next((turn.text for turn in reversed(body.history) if turn.role == "user"), "")
-    answer = next((turn.text for turn in reversed(body.history) if turn.role == "assistant"), "")
-    if arg and dishes.is_cancel(arg):            # "cancel" typed after a bare /correction
-        return {**base, "answer": t["cmd_cancelled"]}
-    if body.photo_id:
-        if not arg:                              # "What is it?", with the photo's guesses to tap
-            return {**base, "answer": t["cmd_ask_photo"], "awaiting": "correction", "photo_id": body.photo_id,
-                    "hint": t["cmd_hint_photo"], "pick_dishes": dishes.photo_guesses(body.photo_id)}
-        fix = dishes.photo_fix(arg)
-        return correction_reply(fix, body.photo_id, user, lang, body.dish_id)
-    if not question:
-        return {**base, "answer": t["cmd_nothing"]}
-    if not arg:
-        return {**base, "answer": t["cmd_ask_text"].format(q=question[:80]), "awaiting": "correction",
-                "hint": t["cmd_hint_text"]}
-    STATS["corrections"] += 1
-    dishes.save_text_correction(question, answer, arg, user, "web")
-    return {**base, "answer": t["text_saved"].format(q=question[:80])}
-
-
+@chat_router.post("/chat", summary="Ask a question (search + AI answer)")
 async def answer_chat(body: ChatRequest, request: Request):
     query = body.query.strip()[:200]
     if not query:
@@ -565,9 +498,6 @@ async def answer_chat(body: ChatRequest, request: Request):
     focus = body.dish_id if body.dish_id in dishes.DISHES else None
     if is_more_request(query):                   # "more", "continue", "next": the next places of the last list
         return await asyncio.to_thread(more_reply, body, query, lang, user_loc)
-    fix = dishes.correction(query, focus) if body.photo_id else None
-    if fix is not None:                          # "no, it's amok" after a photo: learn it, then show that dish
-        return await asyncio.to_thread(correction_reply, fix, body.photo_id, feedback_user(request), lang, focus)
     named = dishes.find_dish(query)
     kind = dishes.recipe_intent(query, has_dish=bool(named or focus))
     if kind:                                     # "how do I make it?", "how long does pad thai take?": the recipe
@@ -644,7 +574,7 @@ async def answer_chat(body: ChatRequest, request: Request):
 
 
 def dish_reply(dish, lang, question="", user_loc=None, model=None, no_location=False) -> dict:
-    """A dish (recognised from a photo, or picked) and, when the photo came with one, the answer to its question.
+    """A dish recognised from a photo and, when the photo came with one, the answer to its question.
     No question: what the dish is and the follow-up questions to tap (recipe, cooking time, places), nothing fetched
     before it is asked. A recipe question ("how do I make this?"): the recipe answer + card. Any other question
     ("where can I eat this near me?"): a place search for the dish (the UI first asks for the location if needed)."""
@@ -655,8 +585,8 @@ def dish_reply(dish, lang, question="", user_loc=None, model=None, no_location=F
             "results": [], "filters": {}, "provider": "photo", "model": None, "model_label": dish.get("model"),
             "origin": None, "no_match": None}
     kind = dishes.question_kind(question) if question else "about"
-    if dish.get("low"):                          # under LOW_AT: the guesses to tap first, no page, recipe or places for
-        return {**base, "answer": lead, "suggestions": []}   # a likely wrong dish (the question is asked again after)
+    if dish.get("low"):
+        return {**base, "answer": lead, "suggestions": []}
     if kind == "about":                          # no question, or "what is this called?": the dish, nothing fetched
         about = dishes.about_text(dish["id"], lang)
         return {**base, "answer": f"{lead}\n\n{about}" if about else lead,
@@ -682,28 +612,6 @@ def dish_reply(dish, lang, question="", user_loc=None, model=None, no_location=F
             "suggestions": dishes.suggestions(dish["id"], lang, skip=("places",))}
 
 
-def correction_reply(fix, photo_id, user, lang, shown_id=None) -> dict:
-    """The user said the dish of their photo was wrong. fix = dishes.correction(...): {"dish"} a dish the app knows
-    (learned, then shown like a picked dish), {"name"} one it does not know (photo saved for the next training),
-    {} just "no" (asks what it is, with the other guesses to tap)."""
-    base = {"kind": "chat", "lang": lang, "provider": "photo", "model": None, "model_label": None, "results": [],
-            "filters": {}, "photo_id": photo_id}
-    t = dishes.TEXT.get(lang, dishes.TEXT["en"])
-    if fix.get("dish"):
-        STATS["corrections"] += 1
-        status = dishes.learn(photo_id, fix["dish"], user, "web")
-        return dish_reply(dishes.dish_json(fix["dish"], photo_id=photo_id,
-                                           corrected="expired" if status == "expired" else "saved"), lang)
-    if fix.get("name"):
-        STATS["corrections"] += 1
-        status = dishes.learn(photo_id, None, user, "web", name=fix["name"])
-        text = t["corrected_new"].format(name=fix["name"]) if status != "expired" else \
-            t["corrected_expired"].format(dish=fix["name"])
-        return {**base, "query": fix["name"], "answer": text}
-    return {**base, "query": "", "answer": t["ask_what"], "pick_dishes": dishes.photo_guesses(photo_id),
-            "awaiting": "correction", "hint": t["cmd_hint_photo"]}       # the next message is its name
-
-
 @chat_router.post("/photo", summary="Search with a food photo")
 async def photo(request: Request, photo: UploadFile = File(...), lang: Literal["en", "kh"] = Form("en"),
                 lat: float | None = Form(None, ge=-90, le=90), lng: float | None = Form(None, ge=-180, le=180),
@@ -722,14 +630,14 @@ async def photo(request: Request, photo: UploadFile = File(...), lang: Literal["
         with os.fdopen(fd, "wb") as f:
             f.write(data)
         if dishes.available():
-            seen = await asyncio.to_thread(dishes.recognise, tmp_path, feedback_user(request), 3)
+            seen = await asyncio.to_thread(dishes.recognise, tmp_path, 3)
         else:
             matches = await asyncio.to_thread(search_images_by_image, tmp_path, 10)
     except Exception as e:                        # not an image, unreadable file, ...
         log.warning("photo search failed (%s)", safe_error(e))
         return error(400, "bad_photo", "That file could not be read as a photo.")
     finally:
-        Path(tmp_path).unlink(missing_ok=True)    # the file is deleted; a copy waits in memory in case of a correction
+        Path(tmp_path).unlink(missing_ok=True)
     if dishes.available() and seen.get("not_food"):          # a selfie, a pet, a street: not a dish
         log.info("photo: not food (%s)", seen["not_food"])
         return {"kind": "chat", "query": "", "lang": lang, "provider": "photo", "model": None, "model_label": None,
@@ -737,8 +645,8 @@ async def photo(request: Request, photo: UploadFile = File(...), lang: Literal["
     if dishes.available():
         guesses = seen["guesses"]
         best = guesses[0]
-        log.info("photo: %s (%.0f%%)%s", best["id"], best["confidence"] * 100, " [learned]" if seen["learned"] else "")
-        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:], seen["photo_id"], seen["learned"])
+        log.info("photo: %s (%.0f%%)", best["id"], best["confidence"] * 100)
+        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:])
         user_loc = (lat, lng) if lat is not None and lng is not None else None
         return await asyncio.to_thread(dish_reply, dish, lang, query, user_loc, valid_model_id(model), no_location)
     results = get_rows([m["restaurant_id"] for m in matches])
@@ -797,22 +705,6 @@ async def voice_speak(body: SpeakRequest, request: Request):
     if not audio:
         return error(502, "tts_failed", t["tts"])
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
-
-
-@chat_router.post("/dish", summary="A dish chosen by the user (another guess for their photo): the app learns it")
-async def dish(body: DishRequest, request: Request):
-    if body.dish_id not in dishes.DISHES:
-        return error(400, "unknown_dish", "Unknown dish.")
-    if not allow_request(client_key(request)):
-        return too_many(body.lang)
-    user_loc = (body.location.lat, body.location.lng) if body.location else None
-    corrected = None
-    if body.photo_id:                            # tapped under "Not it?": a correction of that photo's guess
-        STATS["corrections"] += 1
-        status = await asyncio.to_thread(dishes.learn, body.photo_id, body.dish_id, feedback_user(request), "web")
-        corrected = {"saved": "saved", "expired": "expired"}.get(status)
-    return await asyncio.to_thread(dish_reply, dishes.dish_json(body.dish_id, photo_id=body.photo_id, corrected=corrected),
-                                   body.lang, "", user_loc)
 
 
 # ======================= demo routes ("How it works" page, /demo) =======================
@@ -924,7 +816,7 @@ def model_comparison() -> list:
              "train_min": num(r["train_minutes"], 0)} for r in rows]
 
 
-def photo_steps(path, user) -> dict:
+def photo_steps(path) -> dict:
     """Every step from a photo to an answer: what the model sees, its top 5, then the dish's recipe and places."""
     from PIL import Image
     img = Image.open(path).convert("RGB")
@@ -932,7 +824,7 @@ def photo_steps(path, user) -> dict:
     buf = io.BytesIO()
     crop.save(buf, "JPEG", quality=85)
     started = time.perf_counter()
-    seen = dishes.recognise(path, user, 5)
+    seen = dishes.recognise(path, 5)
     classify_ms = (time.perf_counter() - started) * 1000
     rejected = seen.get("not_food")
     guesses = [] if rejected else seen["guesses"]
@@ -941,7 +833,7 @@ def photo_steps(path, user) -> dict:
         lead = dishes.not_food_text(rejected)
     else:
         best = guesses[0]
-        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:], seen["photo_id"], seen["learned"])
+        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:])
         lead = dishes.photo_lead(dish)
         if not dish["low"]:
             recipe = dishes.recipe_json(best["id"])
@@ -958,7 +850,6 @@ def photo_steps(path, user) -> dict:
                   "crop": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()},
         "guesses": [{**g, "name_kh": dishes.DISH_INFO.get(g["id"], {}).get("name_kh") or None,
                      "khmer": g["id"].startswith("kh_")} for g in guesses],
-        "learned": seen["learned"],
         "lead": lead,
         "not_food": rejected,
         "evaluation": dishes.checkpoint_evaluation(),
@@ -986,7 +877,7 @@ async def demo_photo(request: Request, photo: UploadFile = File(...)):
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
-        return await asyncio.to_thread(photo_steps, tmp_path, feedback_user(request))
+        return await asyncio.to_thread(photo_steps, tmp_path)
     except Exception as e:                        # not an image, unreadable file, ...
         log.warning("demo photo failed (%s)", safe_error(e))
         return error(400, "bad_photo", "That file could not be read as a photo.")

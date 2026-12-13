@@ -83,7 +83,7 @@ Run every script from the project root (`./venv/bin/python scripts/<group>/<scri
 |---|---|
 | `collect/` | one scraper per source (Foodpanda, GrabFood, Yellow Pages, Canby, FoodChow, WOWNOW, OSM, Overture, Wikidata), `robots.py` (crawl rules), `run_all.py` |
 | `clean/` | `normalize_and_merge`, `preprocess_and_dedup`, `apply_*` (add platform / Overture details), `remove_*` (bad rows), disabled menu enrichers |
-| `dishes/` | `recipes_foodcom`, `recipes_khmer`, `dish_knowledge`, `add_harvested_dishes`, `feedback_review` |
+| `dishes/` | `recipes_foodcom`, `recipes_khmer`, `dish_knowledge`, `add_harvested_dishes` |
 | `photos/` | Khmer photo collection and checking, `khfood_build`, `train_khmer_finetune` |
 | `eval/` | `eval_build`, `eval_run`, `eval_generation`, `eval_sheet`, `eval_agree` |
 | `sync_notebooks.py` | copies the working backend code into the notebooks |
@@ -101,6 +101,15 @@ Run every script from the project root (`./venv/bin/python scripts/<group>/<scri
 Only the validation photos pick the epoch, the temperature and the confidence thresholds; the test photos are used once,
 to report. Results are in `results/food_classification/phase2/`, the split lists in `results/food_classification/khmer_split/`.
 The live model is never overwritten: copy the new checkpoint over `models/food101_efficientnet_b0.pt` to use it.
+
+**Label audit and retrain of 13 December (the new model was not made live).** All 407 Khmer test photos were checked by eye:
+26 are wrong (drawings, or another dish), listed in `khmer_split/test_label_errors.txt` and scored separately. 192 bad
+train / validation photos are in `khmer_split/excluded.txt`, and the split now drops near-copies of test photos from 0.90
+similarity (it was 0.95). The retrained model was no better: 79.6% top-1 against 80.8% for the live one (83.5% against
+84.3% on correct labels), and no better on kuy teav, bok lhong or borbor. The live model had trained on near-copies of 35
+test photos; on the other 372 it scores 79.6% and the new one 78.2%. Weak dishes have only 5 to 7 usable test photos
+each, so more real photos are needed before a change can be measured. Results are in `phase3/`.
+The unused checkpoint is `models/archive/food101_efficientnet_b0.retrain_2026-12-13.pt`.
 
 ## 🚀 CLI Commands
 

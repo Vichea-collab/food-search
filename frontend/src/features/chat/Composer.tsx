@@ -13,9 +13,8 @@ const HOLD_MS = 300;            // pressed longer than this = "hold to talk": le
 const CANCEL_SLIDE_PX = 100;    // sliding this far left while holding cancels the recording
 
 /** The commands of the "/" menu, as in the Telegram bot's menu. */
-type CommandName = "correction" | "new" | "photo";
+type CommandName = "new" | "photo";
 const COMMANDS: { name: CommandName; label: StringKey; icon: IconName }[] = [
-  { name: "correction", label: "cmdCorrection", icon: "edit" },
   { name: "new", label: "cmdNew", icon: "plus" },
   { name: "photo", label: "cmdPhoto", icon: "camera" },
 ];
@@ -36,8 +35,7 @@ function shortModelName(label?: string | null): string {
 
 /** The message box: grows with the text, Enter sends (Shift+Enter = new line), model switch pill, and a food photo
  *  that waits in a preview until it is sent, with an optional question typed in the box ("where can I eat this?").
- *  "/" (the button, or typed first) opens the command menu: /correction, /new, /photo. While the bot waits for the
- *  right answer of a /correction, a bar above the box says so (the next message is that answer). */
+ *  The slash menu offers a new chat and photo upload. */
 /** What the page can ask of the composer: put a photo (dropped anywhere on the chat) into its preview. */
 export type ComposerHandle = { attach: (file: File) => void };
 
@@ -54,8 +52,6 @@ export function Composer({
   noAi,
   onModel,
   onNewChat,
-  correcting,
-  onCancelCorrection,
 }: {
   ref?: Ref<ComposerHandle>;
   busy: boolean;
@@ -71,8 +67,6 @@ export function Composer({
   noAi?: string;
   onModel?: (id: string) => void;
   onNewChat?: () => void;
-  correcting?: { hint: string | null } | null;
-  onCancelCorrection?: () => void;
 }) {
   const { t } = useI18n();
   const narrow = useMediaQuery("(max-width: 440px)");    // phones: a placeholder that fits
@@ -187,7 +181,6 @@ export function Composer({
     if (p.sendOnUp || Date.now() - p.at >= HOLD_MS) void finishRecording();   // a hold: let go = send
     // a quick tap: keep recording; the next tap sends (if the microphone is still opening, it starts that way)
   };
-  useEffect(() => { if (correcting) box.current?.focus(); }, [correcting]);   // ready for the right answer
   useEffect(() => { setActive(0); }, [typed, menuOpen]);
   useEffect(() => {                                    // a tap outside closes the menu
     if (!menuShown) return;
@@ -209,8 +202,7 @@ export function Composer({
   const runCommand = (name: CommandName) => {
     setMenuOpen(false);
     clearText();
-    if (name === "correction") onSend("/correction");          // the bot asks what the right answer is
-    else if (name === "new") onNewChat?.();
+    if (name === "new") onNewChat?.();
     else fileInput.current?.click();
     if (name !== "photo") requestAnimationFrame(() => box.current?.focus());
   };
@@ -267,11 +259,6 @@ export function Composer({
         return;
       }
     }
-    if (e.key === "Escape" && correcting) {
-      e.preventDefault();
-      onCancelCorrection?.();
-      return;
-    }
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
   };
 
@@ -302,15 +289,8 @@ export function Composer({
           ))}
         </ul>
       )}
-      {correcting && !photo && (
-        <div className="composer-correcting" role="status">
-          <Icon name="edit" />
-          <p>{t("correcting")}</p>
-          <button type="button" onClick={onCancelCorrection}>{t("cancel")}</button>
-        </div>
-      )}
       {rec && (
-        <div className={`composer-correcting composer-recording${holding ? " holding" : ""}`} role="status">
+        <div className={`composer-status composer-recording${holding ? " holding" : ""}`} role="status">
           <span className="rec-dot" style={{ transform: `scale(${1 + rec.level * 0.8})` }} aria-hidden="true" />
           <p className="rec-time">{Math.floor(rec.seconds / 60)}:{String(rec.seconds % 60).padStart(2, "0")}</p>
           {holding ? (                                  /* the hint follows the finger and fades as it nears "cancel" */
@@ -326,7 +306,7 @@ export function Composer({
         </div>
       )}
       {micError && !rec && (
-        <div className="composer-correcting" role="alert">
+        <div className="composer-status" role="alert">
           <Icon name="mic" />
           <p>{t("micDenied")}</p>
           <button type="button" onClick={() => setMicError(false)}>{t("close")}</button>
@@ -367,8 +347,7 @@ export function Composer({
           rows={1}
           maxLength={200}
           enterKeyHint="send"
-          placeholder={correcting?.hint && !photo ? correcting.hint
-            : t(photo ? (narrow ? "placeholderPhotoShort" : "placeholderPhoto") : narrow ? "placeholderShort" : "placeholder")}
+          placeholder={t(photo ? (narrow ? "placeholderPhotoShort" : "placeholderPhoto") : narrow ? "placeholderShort" : "placeholder")}
           value={text}
           aria-controls={menuShown ? "cmd-menu" : undefined}
           aria-activedescendant={menuShown ? `cmd-${shown[Math.min(active, shown.length - 1)].name}` : undefined}

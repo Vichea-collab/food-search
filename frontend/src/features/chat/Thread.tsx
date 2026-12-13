@@ -14,7 +14,6 @@ export function Thread({
   busy,
   scroll,
   onSuggestion,
-  onPickDish,
   onChooseVoice,
   onShown,
 }: {
@@ -22,7 +21,6 @@ export function Thread({
   busy: boolean;
   scroll: ScrollRequest | null;
   onSuggestion: (q: string) => void;
-  onPickDish: (id: string, name: string, photoId?: string | null) => void;
   onChooseVoice: (id: number, text: string, mode: "text" | "voice") => void;
   onShown?: (id: number, n: number) => void;
 }) {
@@ -72,7 +70,6 @@ export function Thread({
                 message={m}
                 isLatest={idx === messages.length - 1}
                 onSuggestion={onSuggestion}
-                onPickDish={onPickDish}
                 onChooseVoice={onChooseVoice}
                 onShown={onShown}
               />

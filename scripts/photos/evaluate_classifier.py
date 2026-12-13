@@ -20,6 +20,7 @@ import torch
 import torch.nn as nn
 import torchvision
 
+from split_khfood import listed
 from train_classifier import food101_train_val, mean_recall, predict
 from train_khmer_finetune import DEVICE, ROOT, build_transforms, food101_list, khmer_list, loader_for
 
@@ -130,14 +131,22 @@ def run(path, sets):
     return ckpt, {name: predict(net, loader_for(samples, index, transform, False, 6)) for name, samples in sets.items()}
 
 
-def test_report(out, temperature, classes):
-    """Scores of one model on the two test sets, with its own temperature."""
+def checked_mask(samples):
+    """True for the Khmer test photos whose label survived the check by eye (khmer_split/test_label_errors.txt)."""
+    wrong = listed(ROOT / "results/food_classification/khmer_split/test_label_errors.txt")
+    return torch.tensor([f"{dish}/{path.stem}" not in wrong for path, dish in samples])
+
+
+def test_report(out, temperature, classes, checked):
+    """Scores of one model on the two test sets, with its own temperature. `checked`: the mask of checked_mask."""
     k_logits, k_targets = out["khmer_test"]
     f_logits, f_targets = out["food101_test"]
     logits, targets = torch.cat([f_logits, k_logits]), torch.cat([f_targets, k_targets])
     rows = per_dish(logits, targets, classes)
     khmer_rows = [r for r in rows if r["dish"].startswith("kh_")]
     return {"khmer": scores(k_logits, k_targets) | {"mean_recall": round(mean_recall(k_logits, k_targets), 4)},
+            "khmer_checked_labels": scores(k_logits[checked], k_targets[checked])
+            | {"mean_recall": round(mean_recall(k_logits[checked], k_targets[checked]), 4)},
             "food101": scores(f_logits, f_targets),
             "macro_f1_all": round(sum(r["f1"] for r in rows) / len(rows), 4),
             "macro_f1_khmer": round(sum(r["f1"] for r in khmer_rows) / len(khmer_rows), 4),
@@ -169,7 +178,8 @@ def main():
     val_probs = (val_logits / temperature).softmax(1)
     sure, low = threshold_for(val_probs, val_targets, 0.90), threshold_for(val_probs, val_targets, 0.75)
 
-    report, rows = test_report(out, temperature, ckpt["classes"])
+    checked = checked_mask(tests["khmer_test"])
+    report, rows = test_report(out, temperature, ckpt["classes"], checked)
     k_logits, k_targets = out["khmer_test"]
     probs = (k_logits / temperature).softmax(1)
     summary = {"checkpoint": str(a.checkpoint), "temperature": round(temperature, 4),
@@ -183,7 +193,7 @@ def main():
     confusion_plot(k_logits, k_targets, ckpt["classes"], a.out / "confusion_khmer.png")
     if a.compare:
         old_ckpt, old_out = run(a.compare, tests)
-        old_report, old_rows = test_report(old_out, old_ckpt.get("temperature", 1.0), old_ckpt["classes"])
+        old_report, old_rows = test_report(old_out, old_ckpt.get("temperature", 1.0), old_ckpt["classes"], checked)
         summary["compared_with"] = {"checkpoint": str(a.compare), "test": old_report}
         write_rows(old_rows, a.out / "per_dish_compare.csv")
     (a.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

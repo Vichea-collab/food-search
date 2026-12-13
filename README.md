@@ -64,7 +64,7 @@ food-search/
 ├── scripts/                   command-line tools, grouped by job (see scripts/README.md); run from the project root
 │   ├── collect/               scrapers (Foodpanda, GrabFood, OSM, Overture, ...) + run_all.py
 │   ├── clean/                 merge, deduplicate, normalise, remove bad rows
-│   ├── dishes/                recipes, dish knowledge, feedback review
+│   ├── dishes/                recipes and dish knowledge
 │   ├── photos/                collect Khmer food photos, build the training set, fine-tune the model
 │   ├── eval/                  evaluation: retrieval metrics, generation grading, labelling sheets
 │   └── sync_notebooks.py
@@ -117,19 +117,6 @@ Upload a photo to identify a dish, then ask for its recipe, cooking time, ingred
    Thai letters, English words and left-out sentences, and marked as translated in the app; a person should read it
    through. Questions like "is it spicy?" or "where does amok come from?" are answered by the AI from this text and
    the recipe only.
-3. **Learning from users**: when an answer is wrong, the user taps **`/correction`** (Telegram menu, or the `/`
-   command menu in the web chat) and then just types the right answer: the next message is the correction, no second
-   `/correction` needed (“cancel” skips it). In one go also works: `/correction amok`. Or tap the right dish under
-   “Not it?”, or type “no, it's amok”.
-   * After a photo: the app remembers that photo's fingerprint at once (that photo sent again gets the right dish
-     from then on; someone else's correction only counts for a near-identical photo) and saves the photo in
-     `data/feedback/` (git-ignored, no user names). `notebook/food_classification.ipynb` trains on these photos next time
-     (`use_feedback`); its section 9 measures the effect. A dish the app does not know yet is saved for training only.
-   * After a text answer (“/correction this place closed last year”): saved with the question and the answer, shown
-     to that user when they ask again, and to everyone once approved.
-
-   Review with `python scripts/dishes/feedback_review.py` (`--list`, `--approve ID`, `--remove ID`); `/deleteme` in the bot
-   removes a user's own corrections.
 
 ## Run
 

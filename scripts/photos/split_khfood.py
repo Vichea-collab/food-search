@@ -8,7 +8,8 @@ Split the Khmer dish photos into train, validation and test, for scripts/photos/
   train  the rest.
 
 Near-copies would make the scores look better than they are, so photos whose CLIP vectors are >= --dup-sim alike
-stay on the same side, and a train/val photo that is a near-copy of a test photo is left out.
+stay on the same side, and a train/val photo that is a near-copy of a test photo (>= --leak-sim: flipped and cropped
+copies score 0.92-0.94) is left out. So are the photos found to be wrong by eye (khmer_split/excluded.txt).
 
     venv/bin/python scripts/photos/split_khfood.py [--extra verify_report_new.csv ...]
 
@@ -68,6 +69,13 @@ def split_groups(entries, groups, fraction, seed):
     return sorted(train), sorted(val)
 
 
+def listed(path):
+    """The dish/name entries of an audit list (one per line, a reason after a tab, # for comments)."""
+    if not path.exists():
+        return set()
+    return {line.split("\t")[0] for line in path.read_text().splitlines() if line and not line.startswith("#")}
+
+
 def read(name):
     return [line.strip() for line in open(META / f"{name}.txt") if line.strip()]
 
@@ -81,6 +89,7 @@ def main():
     ap.add_argument("--extra", type=Path, nargs="*", default=[], help="verify reports of new harvests: KEEP rows are added")
     ap.add_argument("--fraction", type=float, default=0.17, help="share of the non-test photos that goes to val")
     ap.add_argument("--dup-sim", type=float, default=0.95)
+    ap.add_argument("--leak-sim", type=float, default=0.90)
     ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()
 
@@ -120,12 +129,14 @@ def main():
         return torch.cat(out)
 
     pv, tv = embed(pool), embed(test)
-    leaked = (pv @ tv.T).max(1).values >= a.dup_sim
-    pool = [e for e, bad in zip(pool, leaked.tolist()) if not bad]
-    pv = pv[~leaked]
+    closest_test = dict(zip(pool, (pv @ tv.T).max(1).values.tolist()))
     sim = (pv @ pv.T).triu(diagonal=1)
     groups = groups_of(len(pool), (sim >= a.dup_sim).nonzero().tolist())
     train, val = split_groups(pool, groups, a.fraction, a.seed)
+    # removed after splitting, so that finding one more bad photo does not move every other photo to another side
+    wrong = listed(COPY_DIR / "excluded.txt")
+    leaked = {e for e, s in closest_test.items() if s >= a.leak_sim}
+    train, val = ([e for e in side if e not in wrong and e not in leaked] for side in (train, val))
 
     COPY_DIR.mkdir(parents=True, exist_ok=True)
     for name, entries in (("train", train), ("val", val), ("test", sorted(test))):
@@ -133,7 +144,7 @@ def main():
         (META / f"split_{name}.txt").write_text(text)
         (COPY_DIR / f"{name}.txt").write_text(text)
     print(f"train {len(train)} | val {len(val)} | test {len(test)} | left out as near-copies of a test photo: "
-          f"{int(leaked.sum())} | largest near-copy group {max(groups.count(g) for g in set(groups))}")
+          f"{len(leaked)} | left out as wrong by eye: {len(wrong)} | largest near-copy group {max(groups.count(g) for g in set(groups))}")
 
 
 if __name__ == "__main__":

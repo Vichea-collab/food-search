@@ -152,11 +152,11 @@ Nine answers failed the first automatic check but are correct on closer reading:
 
 ### 3.2 Telegram bot: 46 checks
 
-The bot's real handlers were run with stand-in Telegram objects that record every reply. Feedback went to a temporary folder, never to `data/feedback`.
+The bot's real handlers were run with stand-in Telegram objects that record every reply.
 
 | Feature | Checks | Result |
 |---|---|---|
-| `/start`, `/app`, `/privacy`, `/voice`, `/model`, `/new`, `/setlocation`, `/stats` (as a non-admin), `/correction` (nothing to correct yet) | 9 | ✅ 9. Texts are bilingual and the Mini App button is shown; `/stats` is refused ("Admins only") |
+| `/start`, `/app`, `/privacy`, `/voice`, `/model`, `/new`, `/setlocation`, `/stats` (as a non-admin) | 8 | ✅ 8. Texts are bilingual and the Mini App button is shown; `/stats` is refused ("Admins only") |
 | Dish card for "kuy teav", "គុយទាវ", "what is amok?" | 3 | ✅ 3. Text in the asker's language, plus 3 buttons: How to make it · Cooking time · Where to eat it |
 | Buttons: recipe, cooking time, where to eat it, ➕ More results | 4 | ✅ 4. Steps and times are correct (kuy teav: 6 steps, 2 h 20 min); "More" shows places 6–10 |
 | Typed searches, recipes and follow-ups in English and Khmer | 11 | ✅ 8, ❌ 3: B1 (twice), B8. "which one is the cheapest?" correctly says no prices are known |
@@ -178,7 +178,7 @@ The bot's real handlers were run with stand-in Telegram objects that record ever
 | Switching to Khmer: labels, buttons, placeholder and follow-up buttons all in Khmer | ✅ |
 | "តើអាម៉ុកជាអ្វី?" → Khmer dish card marked "(បកប្រែដោយ AI)" | ✅ |
 | Dark mode | ✅ Readable, good contrast |
-| `/` command menu (/correction, /new, /photo) with Khmer descriptions | ✅ |
+| `/` command menu (/new, /photo) with Khmer descriptions | ✅ |
 | Phone size (390 × 780): no sideways scrolling, buttons wrap, the input stays at the bottom | ✅ No element is wider than the screen |
 | A Khmer search at phone size: the cards fit | ✅ |
 | Photo in chat: preview before sending, then "Pizza (95%)" in Khmer with buttons | ✅ |
@@ -283,7 +283,7 @@ Fixed since then:
 ## 7. How the testing was done
 
 1. **Automated tests:** `venv/bin/python -m pytest tests/test_chatbot.py` (138 tests). The results are also saved in `tests/last_run.json`.
-2. **Question set:** 74 questions and follow-ups were sent to the app's real code and today's data, in process, with the rate limit off and feedback written to a temporary folder. Every answer was checked automatically, then each failure was read by hand.
+2. **Question set:** 74 questions and follow-ups were sent to the app's real code and today's data, in process, with the rate limit off. Every answer was checked automatically, then each failure was read by hand.
 3. **Telegram bot:** the bot's real handlers (`backend/food_search/bot_handlers.py`) were driven with stand-in Telegram messages, button taps, a location, two photos and four voice notes made with the app's own voices. Nothing was sent to Telegram.
 4. **Web app:** the live site in Chrome. This covered typed questions in both languages, buttons, settings, a photo upload, the voice preview and all four "How it works" tabs. A 390-pixel phone-size frame was checked for sideways overflow.
 

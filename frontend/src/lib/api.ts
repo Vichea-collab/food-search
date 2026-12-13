@@ -10,27 +10,9 @@ export class ApiError extends Error {
   }
 }
 
-/** A random id for this browser, so the app knows that a correction ("/correction …") came from the same person who
- *  asks again. Nothing else is linked to it; without storage it lasts until the page is closed. */
-let clientId: string | null = null;
-function getClientId(): string {
-  if (clientId) return clientId;
-  try {
-    clientId = localStorage.getItem("kn-client-id");
-    if (!clientId) {
-      clientId = crypto.randomUUID();
-      localStorage.setItem("kn-client-id", clientId);
-    }
-  } catch {
-    clientId = clientId ?? (crypto.randomUUID?.() ?? String(Math.random()).slice(2));
-  }
-  return clientId;
-}
-
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (inTelegram && tg) headers.set("X-Telegram-Init-Data", tg.initData); // verified on the server with the bot token
-  headers.set("X-Client-Id", getClientId());
   let res: Response;
   try {
     res = await fetch(path, { ...init, headers });
@@ -54,7 +36,6 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 async function requestBlob(path: string, init: RequestInit): Promise<Blob> {
   const headers = new Headers(init.headers);
   if (inTelegram && tg) headers.set("X-Telegram-Init-Data", tg.initData);
-  headers.set("X-Client-Id", getClientId());
   let res: Response;
   try {
     res = await fetch(path, { ...init, headers });
@@ -86,10 +67,7 @@ export interface ChatRequest {
   direct?: boolean;
   /** the dish shown last (from a photo), so "how long does it take?" is about it */
   dish_id?: string | null;
-  /** the last photo: "no, it's amok" corrects its dish (and the app learns it) */
-  photo_id?: string | null;
-  /** the question the last answer was for (the search actually run): what "/correction …" corrects */
-  last_question?: string | null;
+
 }
 
 export const api = {
@@ -122,9 +100,6 @@ export const api = {
     }
     return request<ChatResponse>("/api/photo", { method: "POST", body: form });
   },
-  /** A dish the user picked (another guess for their photo). With photoId it corrects that photo: the app learns it. */
-  dish: (dishId: string, lang: string, location?: Coords | null, photoId?: string | null) =>
-    postJson<ChatResponse>("/api/dish", { dish_id: dishId, lang, location: location ?? null, photo_id: photoId ?? null }),
   demoAsk: (query: string, model: string | null) => postJson<DemoAskResponse>("/api/demo/ask", { query, model }),
   demoCompare: (query: string, weight: number) => postJson<CompareResponse>("/api/demo/compare", { query, weight }),
   demoBoolean: (query: string) => postJson<BooleanResponse>("/api/demo/boolean", { query }),

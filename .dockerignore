@@ -12,6 +12,7 @@ frontend/node_modules/
 frontend/dist/
 .backups/
 data/food101/
+data/feedback/
 data/khfood/
 data/raw/
 data/scraped/

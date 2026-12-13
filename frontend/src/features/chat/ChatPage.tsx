@@ -122,7 +122,7 @@ export function ChatPage() {
       <section className="chat" aria-label="Chat" {...photoDrop.bind}>
         <ChatHeader status={status} profileOpen={profileOpen} onOpenProfile={() => setProfileOpen(true)} />
         <Thread messages={chat.messages} busy={chat.busy} scroll={chat.scroll} onSuggestion={chat.send}
-                onPickDish={chat.pickDish} onChooseVoice={chat.chooseVoice} onShown={chat.setShown} />
+                onChooseVoice={chat.chooseVoice} onShown={chat.setShown} />
         <Composer
           ref={composer}
           busy={chat.busy}
@@ -136,8 +136,6 @@ export function ChatPage() {
           noAi={config?.no_llm}
           onModel={chooseModel}
           onNewChat={chat.newChat}
-          correcting={chat.correcting}
-          onCancelCorrection={chat.cancelCorrection}
         />
         {photoDrop.dragging && (
           <div className="drop-overlay" aria-hidden="true">

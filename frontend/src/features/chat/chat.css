@@ -113,7 +113,6 @@
 
 .note { margin: 6px 4px 0; font-size: var(--t-sm); color: var(--muted); }
 .note.warn { color: var(--warn); }
-.note.correction-note { padding-left: 8px; border-left: 2px solid var(--muted); }
 
 .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .suggest button {
@@ -684,7 +683,15 @@
 /* ---------- dish from a photo + recipe card ---------- */
 
 .dish-lead .dish-model { margin: 4px 0 0; font-size: var(--t-xs); color: var(--muted); }
-.dish-others { margin-top: 6px; }
+.dish-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+}
 .dish-others .pct { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
 .dish-places { margin-top: 12px; }
 
@@ -762,7 +769,7 @@
   .recipe-stats dd { font-size: var(--t-sm); }
 }
 
-/* ---------- "/" command menu (as the Telegram bot's menu) and the "correcting" bar ---------- */
+/* ---------- "/" command menu (as the Telegram bot's menu) ---------- */
 .cmd-btn { flex: none; min-width: 36px; width: 36px; height: 36px; padding: 0; margin-bottom: 3px; color: var(--muted); }
 .cmd-btn:hover:not(:disabled), .cmd-btn[aria-expanded="true"] { color: var(--tarp); }
 .cmd-btn:disabled { opacity: .4; }
@@ -786,22 +793,22 @@
 .cmd-menu .ico { width: 18px; height: 18px; flex: none; color: var(--tarp); }
 .cmd-name { font-weight: 600; color: var(--tarp); }
 .cmd-label { min-width: 0; color: var(--muted); font-size: var(--t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.composer-correcting {
+.composer-status {
   display: flex; align-items: center; gap: 8px;
   max-width: var(--thread-max); margin: 0 auto 8px;
   padding: 6px 6px 6px 12px;
   border-left: 3px solid var(--tarp); border-radius: 10px;
   background: var(--tarp-soft);
 }
-.composer-correcting .ico { width: 16px; height: 16px; flex: none; color: var(--tarp); }
-.composer-correcting p { flex: 1; min-width: 0; margin: 0; font-size: var(--t-sm); }
-.composer-correcting button {
+.composer-status .ico { width: 16px; height: 16px; flex: none; color: var(--tarp); }
+.composer-status p { flex: 1; min-width: 0; margin: 0; font-size: var(--t-sm); }
+.composer-status button {
   flex: none; min-height: 32px; padding: 0 12px;
   border: 0; border-radius: 999px;
   background: none; color: var(--tarp); font-weight: 600; font-size: var(--t-sm);
   cursor: pointer;
 }
-.composer-correcting button:hover { background: var(--surface); }
+.composer-status button:hover { background: var(--surface); }
 @media (max-width: 440px) {
   .cmd-menu { left: 8px; right: 8px; }
   .cmd-btn { min-width: 32px; width: 32px; }

@@ -10,6 +10,7 @@ Adds what the delivery platforms really say about each place to the main dataset
    - Grab (its sitemap has no coordinates): the same name in the same city.
 
   python scripts/clean/apply_platform_details.py            # writes data/scraped/restaurants_enriched.csv (nothing else changes)
+  python scripts/clean/apply_platform_details.py --fill-only --apply    # only fills empty cells (the safe one)
   python scripts/clean/apply_platform_details.py --apply    # also replaces data/restaurants.csv (the old file is kept in data/raw/backups/)
 """
 import argparse
@@ -83,9 +84,28 @@ def apply_foodpanda(row: dict, det: dict) -> None:
     row["description"] = " ".join(bits)
 
 
+MIN_REVIEWS = 5         # --fill-only adds a rating only with this many reviews: one 5.0 review is not "highly rated"
+
+
+def fill_only(row: dict, new: dict, reviews: int) -> dict:
+    """Copy facts from the merged row `new` into empty cells of `row`. Never changes or removes what is there."""
+    for group in (("open_hour", "close_hour"), ("lat", "lng"), ("rating",), ("menu",), ("delivery",), ("dish_en",)):
+        if any(str(row.get(c, "")).strip() for c in group) or not all(str(new.get(c, "")).strip() for c in group):
+            continue
+        if group == ("rating",) and reviews < MIN_REVIEWS:
+            continue
+        for c in group:
+            row[c] = new[c]
+        if group == ("menu",):
+            row["menu_source"] = "foodpanda"
+    return row
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="also replace data/restaurants.csv (backup kept in data/raw/backups/)")
+    ap.add_argument("--fill-only", action="store_true",
+                    help="only fill empty cells: keeps every existing value, delivery link and description")
     args = ap.parse_args()
 
     df = pd.read_csv(MAIN, dtype=str, keep_default_na=False)
@@ -146,6 +166,13 @@ def main():
 
     for i, r in enumerate(rows):
         r["delivery"] = json.dumps(platforms[i], ensure_ascii=False) if platforms.get(i) else ""
+    if args.fill_only:
+        def reviews(fid):
+            try:
+                return int(float(details.get(fid, {}).get("reviews") or 0))
+            except ValueError:
+                return 0
+        rows = [fill_only(old, new, reviews(old["id"])) for old, new in zip(df.to_dict("records"), rows)]
     out = pd.DataFrame(rows, columns=list(df.columns))
     out.to_csv(OUT, index=False)
     n = (out["delivery"] != "").sum()

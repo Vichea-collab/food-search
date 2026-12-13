@@ -1,5 +1,4 @@
 """Shared set-up for the chatbot tests: the real app (data, search, photo model) in this process, with
-  * corrections written to a temporary folder (data/feedback is never touched),
   * no rate limit (the tests send many requests in a minute).
 Every test's outcome and time is written to tests/last_run.json (used by docs/reports/testing-report.md).
 
@@ -9,7 +8,6 @@ Run (from the project folder; loading the data takes ~30-60 s):
 """
 import json
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -26,12 +24,7 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def client():
-    from food_search import api, dishes, search
-    tmp = Path(tempfile.mkdtemp(prefix="kn-tests-"))
-    dishes.FEEDBACK_DIR = tmp
-    dishes.CORRECTIONS_PATH = tmp / "corrections.jsonl"
-    dishes.VECTORS_PATH = tmp / "vectors.pt"
-    dishes.TEXT_CORRECTIONS_PATH = tmp / "text_corrections.jsonl"
+    from food_search import api, search
     search.init()
     api.allow_request = lambda key: True
     from fastapi.testclient import TestClient
@@ -51,7 +44,7 @@ def chat(client):
 @pytest.fixture(scope="session")
 def conversation(client):
     """conversation([q1, q2, ...]) -> the answers, sent the way the web app sends them (history, shown places,
-    last search, dish in focus, last photo)."""
+    last search, dish in focus)."""
     def run(turns, model=None):
         hist, ctx, last, dish, answers = [], [], None, None, []
         for q in turns:

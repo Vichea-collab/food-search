@@ -1,0 +1,194 @@
+# Photos whose label is wrong, found by looking at them on 2026-12-13. scripts/photos/split_khfood.py leaves them out.
+# dish/name<TAB>why
+kh_kuy_teav/bg_4a5b4c6478	drawing, not a photo
+kh_kuy_teav/bg_619f35c8ac	drawing, not a photo
+kh_kuy_teav/bg_7e13733496	drawing, not a photo
+kh_kuy_teav/bg_84c8ed56db	drawing, not a photo
+kh_kuy_teav/bg_8fa11410d3	drawing, not a photo
+kh_kuy_teav/bg_b60595f190	drawing, not a photo
+kh_kuy_teav/bg_b968a4946f	drawing, not a photo
+kh_kuy_teav/bg_c46f27ef7a	drawing, not a photo
+kh_kuy_teav/bg_c5651f694e	drawing, not a photo
+kh_kuy_teav/bg_c8ebdb84ca	drawing, not a photo
+kh_kuy_teav/bg_ca3793326e	drawing, not a photo
+kh_kuy_teav/bg_ce43165928	drawing, not a photo
+kh_kuy_teav/bg_dfb7353e75	drawing, not a photo
+kh_kuy_teav/bg_e725345052	drawing, not a photo
+kh_kuy_teav/0015	another dish or not food
+kh_kuy_teav/0018	another dish or not food
+kh_kuy_teav/0023	another dish or not food
+kh_kuy_teav/0028	another dish or not food
+kh_kuy_teav/bg_2d37d25af5	another dish or not food
+kh_kuy_teav/bg_08c575527c	mostly a person or screen, food tiny
+kh_kuy_teav/bg_533ac83c80	mostly a person or screen, food tiny
+kh_kuy_teav/bg_72e02b3c3a	mostly a person or screen, food tiny
+kh_kuy_teav/bg_86629ee40b	mostly a person or screen, food tiny
+kh_borbor/0011	another dish (pumpkin sago dessert)
+kh_borbor/0015	another dish (pumpkin sago dessert)
+kh_borbor/0016	another dish (pumpkin sago dessert)
+kh_borbor/0018	another dish (pumpkin sago dessert)
+kh_borbor/0019	another dish or not food
+kh_borbor/bg_18ffdc4e46	another dish or not food
+kh_borbor/bg_abb405b2c3	another dish or not food
+kh_borbor/0012	scene, text card or people
+kh_borbor/0013	scene, text card or people
+kh_borbor/0024	scene, text card or people
+kh_borbor/ov_dea4a61a	scene, text card or people
+kh_bok_lhong/0024	stall, people or ingredients, no dish to see
+kh_bok_lhong/0025	stall, people or ingredients, no dish to see
+kh_bok_lhong/0028	stall, people or ingredients, no dish to see
+kh_bok_lhong/0031	stall, people or ingredients, no dish to see
+kh_bok_lhong/0033	stall, people or ingredients, no dish to see
+kh_bok_lhong/bg_44b30e849f	stall, people or ingredients, no dish to see
+kh_bok_lhong/bg_684321110a	stall, people or ingredients, no dish to see
+kh_bok_lhong/bg_750565f3b0	stall, people or ingredients, no dish to see
+kh_bok_lhong/bg_fca3eb96dc	stall, people or ingredients, no dish to see
+kh_bok_lhong/bg_0d5e84f44a	mostly a person, food tiny
+kh_bok_lhong/bg_0ec5898a9e	mostly a person, food tiny
+kh_bok_lhong/0030	another dish
+kh_bok_lhong/bg_b49f441447	another dish
+kh_bok_lhong/0032	no dish to see
+kh_bok_lhong/bg_7ecdb0a6b4	no dish to see
+kh_bok_lhong/bg_f4e82b937f	no dish to see
+kh_borbor/bg_cf211e6e39	another dish (coconut chicken soup)
+kh_kuy_teav/bg_32a55598c4	drawing, not a photo
+kh_kuy_teav/bg_59e110647f	drawing, not a photo
+kh_kuy_teav/bg_baa0dfb804	drawing, not a photo
+kh_kuy_teav/0027	packet, people or another dish
+kh_kuy_teav/bg_23cd4fabf3	packet, people or another dish
+kh_kuy_teav/bg_e09bd74194	packet, people or another dish
+kh_amok_trey/bg_6e570960b2	drawing, render or poster, not a photo
+kh_amok_trey/bg_a505b0ed13	drawing, render or poster, not a photo
+kh_amok_trey/bg_bcfa9851f7	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0017	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0021	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0026	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0027	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0029	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0030	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0031	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0033	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0034	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0041	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0042	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0045	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0047	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/bg_8a05a86699	drawing, render or poster, not a photo
+kh_fried_spider/bg_091a17e1e8	drawing, render or poster, not a photo
+kh_fried_spider/bg_6ae322e9c3	drawing, render or poster, not a photo
+kh_num_ansorm_chek/bg_3678ca898b	drawing, render or poster, not a photo
+kh_num_ansorm_chek/bg_3bea9e1dad	drawing, render or poster, not a photo
+kh_num_ansorm_chek/bg_6141e48021	drawing, render or poster, not a photo
+kh_num_ansorm_chek/bg_8dff0cedd9	drawing, render or poster, not a photo
+kh_num_ansorm_chek/bg_def7ca03fa	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_0fc789663f	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_3b24d5beed	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_49e0d6614c	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_725c0d7112	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_8c37935249	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_c74351088e	drawing, render or poster, not a photo
+kh_num_banh_chok/bg_f11db28019	drawing, render or poster, not a photo
+kh_num_pang/0027	drawing, render or poster, not a photo
+kh_num_pang/0028	drawing, render or poster, not a photo
+kh_num_pang/0029	drawing, render or poster, not a photo
+kh_num_pang/0030	drawing, render or poster, not a photo
+kh_num_pang/0032	drawing, render or poster, not a photo
+kh_num_pang/0033	drawing, render or poster, not a photo
+kh_num_pang/0035	drawing, render or poster, not a photo
+kh_num_pang/0036	drawing, render or poster, not a photo
+kh_samlor_korko/bg_2bca3b53da	drawing, render or poster, not a photo
+kh_samlor_korko/bg_2db167cd43	drawing, render or poster, not a photo
+kh_samlor_korko/bg_68f7e36b43	drawing, render or poster, not a photo
+kh_samlor_machu/bg_ba1042ce59	drawing, render or poster, not a photo
+kh_sankhya_lapov/bg_07336b7a8b	drawing, render or poster, not a photo
+kh_sankhya_lapov/bg_18f0393891	drawing, render or poster, not a photo
+kh_amok_trey/bg_305cf049e4	drawing, render or poster, not a photo
+kh_bai_sach_chrouk/0025	drawing, render or poster, not a photo
+kh_chha_kdao/0017	drawing, render or poster, not a photo
+kh_num_pang/0031	drawing, render or poster, not a photo
+kh_samlor_machu/bg_1caa1cde2d	drawing, render or poster, not a photo
+kh_samlor_machu/bg_8e631ad36d	drawing, render or poster, not a photo
+kh_amok_trey/bg_89268de014	no prepared dish: ingredients, objects or a text card
+kh_amok_trey/bg_9b87d8664a	no prepared dish: ingredients, objects or a text card
+kh_beef_salad/bg_1db81d8498	no prepared dish: ingredients, objects or a text card
+kh_chha_kdao/bg_bd62f1cba8	no prepared dish: ingredients, objects or a text card
+kh_kari/bg_7e30c2a688	no prepared dish: ingredients, objects or a text card
+kh_kari/bg_a1de5271e3	no prepared dish: ingredients, objects or a text card
+kh_kari/bg_cba1af799b	no prepared dish: ingredients, objects or a text card
+kh_khor/bg_dceeacaae8	no prepared dish: ingredients, objects or a text card
+kh_num_pang/bg_232b724f80	no prepared dish: ingredients, objects or a text card
+kh_num_pang/bg_ec6e7ca009	no prepared dish: ingredients, objects or a text card
+kh_prahok_ktiss/bg_7e0c53389e	no prepared dish: ingredients, objects or a text card
+kh_samlor_proher/bg_29d5bd6ea1	no prepared dish: ingredients, objects or a text card
+kh_sankhya_lapov/bg_58bb4e9e0e	no prepared dish: ingredients, objects or a text card
+kh_sngao_ngam_ngov/bg_a04b3fba25	no prepared dish: ingredients, objects or a text card
+kh_sngao_ngam_ngov/bg_abb834bd16	no prepared dish: ingredients, objects or a text card
+kh_teuk_kroeung/bg_89959bb69c	no prepared dish: ingredients, objects or a text card
+kh_cha_kdam_kampot/bg_13314b8f94	no prepared dish: ingredients, objects or a text card
+kh_sach_ko_ang/bg_ecc302c03b	no prepared dish: ingredients, objects or a text card
+kh_samlor_proher/bg_1f19b1ccea	no prepared dish: ingredients, objects or a text card
+kh_amok_trey/bg_bdb9c3cf34	people, stall, shop or scenery; the dish is missing or tiny
+kh_bai_sach_chrouk/bg_ad3997eed5	people, stall, shop or scenery; the dish is missing or tiny
+kh_banh_chhev/0028	people, stall, shop or scenery; the dish is missing or tiny
+kh_banh_chhev/0033	people, stall, shop or scenery; the dish is missing or tiny
+kh_banh_chhev/0039	people, stall, shop or scenery; the dish is missing or tiny
+kh_banh_chhev/0041	people, stall, shop or scenery; the dish is missing or tiny
+kh_beef_stew/bg_bfc8cad295	people, stall, shop or scenery; the dish is missing or tiny
+kh_bok_lhong/bg_cf5a31f4b8	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_052479db90	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_076984a4e5	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_0d71c5bfb6	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_22cf906d40	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_52aeffc37d	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_538095b062	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_6c054ffdd1	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_779ac2c57a	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_821d49dc9d	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_9f89fbeb59	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_b2977ad115	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_b5191206e3	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_dae02dc38d	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/bg_f62854dff2	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/cm_1582933	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/ov_24cedbce	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/ov_56a7dadd	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/ov_db3b6aef	people, stall, shop or scenery; the dish is missing or tiny
+kh_lok_lak/bg_aff4c9e4a0	people, stall, shop or scenery; the dish is missing or tiny
+kh_lort_cha/0014	people, stall, shop or scenery; the dish is missing or tiny
+kh_lort_cha/0040	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_2226e73c10	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_3be433021c	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_857ed7a72a	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_8e85f53a9a	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_b1bd3c10ea	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_e207a051f5	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/0024	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/0026	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/bg_5e738895c6	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/cm_68234050	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/ov_5aaaadf3	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_pang/ov_ec2c9984	people, stall, shop or scenery; the dish is missing or tiny
+kh_prahok_ktiss/bg_128ef07e63	people, stall, shop or scenery; the dish is missing or tiny
+kh_prahok_ktiss/bg_4fc151da52	people, stall, shop or scenery; the dish is missing or tiny
+kh_prahok_ktiss/bg_a5c86f0a48	people, stall, shop or scenery; the dish is missing or tiny
+kh_prahok_ktiss/bg_ee0282a6d5	people, stall, shop or scenery; the dish is missing or tiny
+kh_sach_ko_ang/bg_c07a10b107	people, stall, shop or scenery; the dish is missing or tiny
+kh_samlor_korko/bg_0012098bdd	people, stall, shop or scenery; the dish is missing or tiny
+kh_samlor_korko/bg_6440dbc2ce	people, stall, shop or scenery; the dish is missing or tiny
+kh_samlor_korko/bg_7ad7c7ef0d	people, stall, shop or scenery; the dish is missing or tiny
+kh_teuk_kroeung/bg_67d1eab58c	people, stall, shop or scenery; the dish is missing or tiny
+kh_teuk_kroeung/bg_b2740f681a	people, stall, shop or scenery; the dish is missing or tiny
+kh_bai_sach_chrouk/bg_c0cdffa51c	people, stall, shop or scenery; the dish is missing or tiny
+kh_fried_spider/ov_41213bb4	people, stall, shop or scenery; the dish is missing or tiny
+kh_num_banh_chok/bg_1354a7f598	people, stall, shop or scenery; the dish is missing or tiny
+kh_samlor_proher/bg_70fbb5a866	people, stall, shop or scenery; the dish is missing or tiny
+kh_teuk_kroeung/bg_372231e94d	people, stall, shop or scenery; the dish is missing or tiny
+kh_banh_chhev/bg_37f403e5b7	another dish
+kh_fried_spider/bg_2e5728736f	another dish
+kh_fried_spider/bg_c6285c6d27	another dish
+kh_fried_spider/ov_2dbc93cb	another dish
+kh_khor/bg_e8e10e3201	another dish
+kh_khor/bg_f35ca1c620	another dish
+kh_nhoam_svay/bg_4cbd66cee8	another dish
+kh_nhoam_svay/bg_e8d76119c8	another dish
+kh_num_banh_chok/bg_0115761d29	another dish

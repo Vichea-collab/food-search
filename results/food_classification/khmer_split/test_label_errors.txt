@@ -1,0 +1,29 @@
+# Test photos whose label is clearly wrong, judged from the photo alone on 2026-12-13 (all 407 looked at).
+# split_test.txt is NOT changed: evaluate_classifier.py reports scores with and without these.
+# dish/name<TAB>why
+kh_bai_sach_chrouk/0022	drawing, not a photo
+kh_bai_sach_chrouk/0023	drawing, not a photo
+kh_bai_sach_chrouk/0028	drawing, not a photo
+kh_bai_sach_chrouk/0037	drawing, not a photo
+kh_bai_sach_chrouk/0039	drawing, not a photo
+kh_bai_sach_chrouk/0043	drawing, not a photo
+kh_bai_sach_chrouk/0044	drawing, not a photo
+kh_kuy_teav/0020	drawing, not a photo
+kh_num_pang/0034	drawing, not a photo
+kh_bok_lhong/0019	another dish, or no dish to see
+kh_bok_lhong/0021	another dish, or no dish to see
+kh_bok_lhong/0022	another dish, or no dish to see
+kh_bok_lhong/0029	another dish, or no dish to see
+kh_borbor/0026	another dish, or no dish to see
+kh_chha_kdao/0010	another dish, or no dish to see
+kh_chha_kdao/0026	another dish, or no dish to see
+kh_chha_kdao/0027	another dish, or no dish to see
+kh_kuy_teav/0016	another dish, or no dish to see
+kh_lort_cha/0036	another dish, or no dish to see
+kh_lort_cha/0042	another dish, or no dish to see
+kh_sach_ko_ang/0014	another dish, or no dish to see
+kh_sach_ko_ang/0021	another dish, or no dish to see
+kh_sach_ko_ang/0024	another dish, or no dish to see
+kh_sngao_ngam_ngov/0053	another dish, or no dish to see
+kh_teuk_kroeung/bg_ba22a06393	another dish, or no dish to see
+kh_banh_chhev/0030	person, dish tiny

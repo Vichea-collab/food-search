@@ -95,18 +95,8 @@ export function useChat({
   const historyRef = useRef<Turn[]>([]);
   const contextIdsRef = useRef<string[]>([]);
   const lastQueryRef = useRef<string | null>(null);
-  const dishRef = useRef<string | null>(null);     // the dish of the last photo: "how long does it take?" is about it
-  const photoRef = useRef<string | null>(null);    // the last photo: "no, it's amok" corrects it
-  const answeredRef = useRef<string | null>(null); // the question the last answer was for: "/correction …" corrects it
-  // the bot asked "what is the right answer?" (a bare /correction, or "no" after a photo): the next message is it
-  const awaitingRef = useRef(false);
+  const dishRef = useRef<string | null>(null);     // the dish in focus: "how long does it take?" is about it
   const aheadRef = useRef(new Map<number, Ahead>());   // voice-choice id -> the answer being found meanwhile
-  const [correcting, setCorrecting] = useState<{ hint: string | null } | null>(null);
-  const stopCorrecting = useCallback(() => {
-    awaitingRef.current = false;
-    setCorrecting(null);
-  }, []);
-
   const rememberTurn = useCallback((question: string, data: ChatResponse, searched: string) => {
     historyRef.current = [...historyRef.current, { role: "user" as const, text: question },
                           { role: "assistant" as const, text: summary(data) }].slice(-HISTORY_MAX);
@@ -114,12 +104,8 @@ export function useChat({
       contextIdsRef.current = data.results.slice(0, CONTEXT_MAX).map((p) => p.id);
       lastQueryRef.current = searched;
     }
-    if (data.dish) dishRef.current = data.dish.id;                       // a photo, a picked dish, a recipe answer
-    else if (data.kind === "search" && data.results?.length) dishRef.current = null;   // moved on to other food
-    // the photo a correction ("no, it's amok", "/correction amok") refers to: only while the last answer is about it;
-    // after any other answer, /correction corrects that answer instead
-    photoRef.current = data.dish?.photo_id ?? data.photo_id ?? null;
-    if (data.provider !== "correction") answeredRef.current = searched || question;
+    if (data.dish) dishRef.current = data.dish.low ? null : data.dish.id;
+    else if (data.provider === "photo" || (data.kind === "search" && data.results?.length)) dishRef.current = null;
   }, []);
 
   const setLocation = useCallback((coords: Coords | null) => {
@@ -180,7 +166,6 @@ export function useChat({
   const chatBody = useCallback((query: string) => ({
     query, location: locationRef.current, model: modelRef.current, history: historyRef.current,
     context_ids: contextIdsRef.current, last_query: lastQueryRef.current, dish_id: dishRef.current,
-    photo_id: photoRef.current, last_question: answeredRef.current,
   }), [modelRef]);
 
   const ask = useCallback(
@@ -199,12 +184,6 @@ export function useChat({
         if (searched !== query) data = { ...data, search_query: searched };       // show what was searched
       } else if (data.search_query) {
         searched = data.search_query;
-      }
-      if (data.awaiting === "correction") {
-        awaitingRef.current = true;
-        setCorrecting({ hint: data.hint ?? null });
-        // only a question from the bot: the conversation stays as it was, so the answer corrects the right thing
-        if (data.provider === "correction") return data;
       }
       rememberTurn(query, data, searched);
       return data;
@@ -230,7 +209,7 @@ export function useChat({
     const lang: "en" | "kh" = /[\u1780-\u17ff]/.test(query) ? "kh" : "en";
     const searched = lastQueryRef.current || source.data.search_query || source.data.query;
     haptic("tap");
-    stopCorrecting();
+
     const reply: ChatResponse = taken >= all.length
       ? { kind: "chat", query, lang, provider: "facts", results: [], filters: {}, answer: lineIn(lang, "noMore", { q: searched }) }
       : { kind: "search", query, lang, provider: "facts", filters: {}, suggestions: source.data.suggestions,
@@ -249,27 +228,22 @@ export function useChat({
                           { role: "assistant" as const, text: summary(reply) }].slice(-HISTORY_MAX);
     setScroll({ id, mode: "start" });
     return true;
-  }, [stopCorrecting]);
+  }, []);
 
   const send = useCallback(
-    (text: string, isRetry = false, asCorrection = false, speak = false,
+    (text: string, isRetry = false, speak = false,
      ahead?: { first: Promise<ChatResponse>; audio?: Promise<string | null> }) => {
       const query = text.trim().slice(0, 200);
       if (!query || busyRef.current) return;
-      // the answer to "what is the right answer?": sent as "/correction <it>", shown as typed
-      const correction = asCorrection || (awaitingRef.current && !query.startsWith("/"));
-      if (!isRetry && !correction && !asCorrection && isMoreRequest(query) && showMore(query)) return;
-      stopCorrecting();
+      if (!isRetry && isMoreRequest(query) && showMore(query)) return;
       haptic("tap");
       if (!isRetry) {
         setMessages((list) => [...list, { id: nextId(), kind: "user-text", text: query, at: new Date() }]);
         setRecent((list) => [query, ...list.filter((q) => q !== query)].slice(0, RECENT_MAX));
       }
-      const asked = correction ? `/correction ${query}` : query;
-      void run(() => ask(asked, correction ? undefined : ahead?.first), () => send(query, true, correction, speak), speak,
-               ahead?.audio);
+      void run(() => ask(query, ahead?.first), () => send(query, true, speak), speak, ahead?.audio);
     },
-    [ask, run, stopCorrecting, showMore],
+    [ask, run, showMore],
   );
 
   /** A food photo, with an optional question. "… near me" without a location: the location sheet first, then the
@@ -277,7 +251,7 @@ export function useChat({
   const sendPhoto = useCallback(
     (file: File, question = "", isRetry = false) => {
       if (busyRef.current) return;
-      stopCorrecting();                                  // a new photo, not the answer
+
       haptic("tap");
       if (!isRetry) {
         setMessages((list) => [...list, { id: nextId(), kind: "user-photo", url: URL.createObjectURL(file),
@@ -301,12 +275,11 @@ export function useChat({
         return data;
       }, () => sendPhoto(file, question, true));
     },
-    [run, rememberTurn, langRef, modelRef, askLocation, stopCorrecting],
+    [run, rememberTurn, langRef, modelRef, askLocation],
   );
 
   /** A recorded question: shown at once as the user's voice message, turned into text behind the scenes, then
-   *  "reply as text or as voice?". While the bot waits for the right answer of a /correction, the words are that
-   *  answer and there is nothing to choose. */
+   *  "reply as text or as voice?". */
   const sendVoice = useCallback(
     async (wav: Blob) => {
       if (busyRef.current) return;
@@ -329,15 +302,15 @@ export function useChat({
         // the words stay hidden under the user's voice message ("Aa" shows them)
         setMessages((list) => list.map((m) => (m.id === mine && m.kind === "user-voice" ? { ...m, text: heard } : m)));
         const mode = voiceReplyRef.current;
-        if (awaitingRef.current || mode !== "ask") {      // the right answer to "what is it?", or no choice to make
+        if (mode !== "ask") {
           setMessages((list) => list.filter((m) => m.id !== id));
-          send(heard, true, false, !awaitingRef.current && mode === "voice");
+          send(heard, true, mode === "voice");
           setRecent((list) => [heard, ...list.filter((q) => q !== heard)].slice(0, RECENT_MAX));
         } else {
           // answer it (and make its voice) while the user chooses: the tap then shows it at once
           const first = api.chat(chatBody(heard));
           first.catch(() => undefined);
-          const audio = first.then((d) => (d.answer && !d.need_location && d.awaiting !== "correction"
+          const audio = first.then((d) => (d.answer && !d.need_location
             ? api.speak(d.answer, d.lang ?? langRef.current, voiceRef.current, (d.results ?? []).slice(0, 3).map((p) => p.name))
             : null)).catch(() => null);
           aheadRef.current.set(id, { first, audio, turns: historyRef.current.length });
@@ -366,27 +339,11 @@ export function useChat({
       const fresh = ahead && ahead.turns === historyRef.current.length ? ahead : undefined;
       if (ahead && (!fresh || mode === "text")) void ahead.audio.then((url) => url && URL.revokeObjectURL(url));
       setMessages((list) => list.filter((m) => m.id !== id));
-      send(text, true, false, mode === "voice",
+      send(text, true, mode === "voice",
            fresh && { first: fresh.first, audio: mode === "voice" ? fresh.audio : undefined });
       setRecent((list) => [text, ...list.filter((q) => q !== text)].slice(0, RECENT_MAX));
     },
     [send],
-  );
-
-  /** The user tapped another guess for their photo (photoId: that photo, so the app learns the correction). */
-  const pickDish = useCallback(
-    (id: string, name: string, photoId?: string | null) => {
-      if (busyRef.current) return;
-      stopCorrecting();                                  // tapping a guess answers "What is it?"
-      haptic("tap");
-      setMessages((list) => [...list, { id: nextId(), kind: "user-text", text: name, at: new Date() }]);
-      void run(async () => {
-        const data = await api.dish(id, langRef.current, locationRef.current, photoId);
-        rememberTurn(name, data, name);
-        return data;
-      }, () => pickDish(id, name, photoId));
-    },
-    [run, rememberTurn, langRef, stopCorrecting],
   );
 
   const newChat = useCallback(() => {
@@ -395,11 +352,9 @@ export function useChat({
     contextIdsRef.current = [];
     lastQueryRef.current = null;
     dishRef.current = null;
-    photoRef.current = null;
-    answeredRef.current = null;
     aheadRef.current.forEach((a) => void a.audio.then((url) => url && URL.revokeObjectURL(url)));
     aheadRef.current.clear();
-    stopCorrecting();
+
     setMessages((list) => {
       list.forEach((m) => {
         if (m.kind === "user-photo" || m.kind === "user-voice") URL.revokeObjectURL(m.url);
@@ -407,8 +362,7 @@ export function useChat({
       });
       return [greeting()];
     });
-  }, [stopCorrecting]);
+  }, []);
 
-  return { messages, status, busy, recent, location, setLocation, send, sendPhoto, sendVoice, chooseVoice, pickDish, newChat, scroll, setShown,
-           correcting, cancelCorrection: stopCorrecting };
+  return { messages, status, busy, recent, location, setLocation, send, sendPhoto, sendVoice, chooseVoice, newChat, scroll, setShown };
 }

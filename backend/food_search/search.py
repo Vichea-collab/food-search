@@ -1038,6 +1038,12 @@ def menu_price_usd(item):
     return np.nan
 
 
+# menu sections that hold add-ons and condiments, not dishes: $0.10 of soy sauce is not "sushi under $1".
+# A section that only mentions a sauce or topping ("Instant Noodles with Toppings") is still a dish section.
+EXTRA_SECTION = re.compile(r"\badd[\s-]?ons?\b|condiment|seasoning|type\s+of\s+sauce|/\s*extra\s*$"
+                           r"|^\W*(?:sauces?|dipping sauces?|(?:choice of )?toppings?|extras?|free|ទឹកជ្រលក់)\W*$", re.I)
+
+
 def matching_dishes(items, keys, k=2, max_price=None) -> list:
     """The menu items (dicts with name_en / name_kh / name, price_usd) that are the dish asked for, best first:
     why a place was found ("lok lak" -> "Beef Lok Lak $3.50")."""
@@ -1045,6 +1051,8 @@ def matching_dishes(items, keys, k=2, max_price=None) -> list:
         return []
     found = []
     for it in items:
+        if EXTRA_SECTION.search(str(it.get("category") or "")):
+            continue
         if max_price is not None:
             price = menu_price_usd(it)
             if it.get("sold_out") or not 0 < price <= max_price:

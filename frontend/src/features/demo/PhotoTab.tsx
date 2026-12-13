@@ -74,12 +74,6 @@ export function PhotoTab() {
         {res && (
           <div className="demo-bubble photo-lead" aria-live="polite">
             <Markdown text={res.lead} />
-            {res.learned && (
-              <p className="demo-note">
-                Answered from a user correction ({res.learned.by_you ? "yours" : "someone else's"}, fingerprint
-                similarity {res.learned.similarity.toFixed(2)}), not from the model's own top guess.
-              </p>
-            )}
           </div>
         )}
       </div>

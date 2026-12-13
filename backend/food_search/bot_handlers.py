@@ -16,7 +16,7 @@ from urllib.parse import quote, quote_plus, urlencode
 
 import numpy as np
 import pandas as pd
-from telegram import (BotCommand, BotCommandScopeChat, ForceReply, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, LinkPreviewOptions,
+from telegram import (BotCommand, BotCommandScopeChat, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, LinkPreviewOptions,
                       MenuButtonWebApp, ReplyKeyboardMarkup, ReplyKeyboardRemove, WebAppInfo)
 from telegram.constants import ChatAction, ParseMode
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, MessageHandler
@@ -202,8 +202,6 @@ HELP_EN = (
     "/voice – voice settings · /language – English or Khmer · /privacy – how your data is used · "
     "/deleteme – forget my location\n"
     "🎤 Or send a voice message (Khmer or English), then choose a text or a voice answer.\n"
-    "✏️ A wrong answer? Tap /correction, then just type the right one (e.g. 'amok' after a photo, or 'this place "
-    "closed' after a search). Or in one go: '/correction amok'. I learn from it.\n"
     "Place data: © OpenStreetMap contributors (ODbL); data from Meta, via the Overture Maps Foundation (CDLA Permissive 2.0)"
 )
 HELP_KH = (
@@ -217,16 +215,12 @@ HELP_KH = (
 )
 HELP_TEXT = HELP_EN + "\n\n" + HELP_KH
 PRIVACY_TEXT = (
-    "🔒 No account needed. Your location and photos are used only to answer your request "
-    "and are not stored: your location stays in memory until /deleteme or a bot restart, "
-    "photos are deleted right after the search. Only when you correct an answer (\"Not it?\", \"no, it's amok\" or "
-    "/correction) is that photo, or your question and correction, kept without your name, so the bot learns from it; "
-    "/deleteme removes your corrections too. A place name after 'near' (e.g. CADT) is sent to OpenStreetMap's "
+    "🔒 No account needed. "
+    "Your location stays in memory until /deleteme or a bot restart. Uploaded photos are deleted after processing. A place name after 'near' (e.g. CADT) is sent to OpenStreetMap's "
     "map search to find its coordinates; your own coordinates are never sent there. Distances (not coordinates) can "
     "be part of the question sent to the AI model that writes the short summary. A voice message is sent to Google "
     "(Gemini) to be turned into text, and is not stored.\n\n"
     "🔒 មិនចាំបាច់មានគណនីទេ។ ទីតាំង និងរូបថតរបស់អ្នក ប្រើតែដើម្បីឆ្លើយតបប៉ុណ្ណោះ ហើយមិនត្រូវបានរក្សាទុកទេ។ "
-    "លើកលែងតែពេលអ្នកកែម្ហូបដែលខុស៖ រូបថតនោះត្រូវបានរក្សាទុក (គ្មានឈ្មោះអ្នក) ដើម្បីឱ្យបូតរៀន។"
 )
 RATE_LIMIT_TEXT = "⏳ Too many requests – please wait a minute. / សូមរង់ចាំមួយនាទី។"
 
@@ -234,7 +228,7 @@ RATE_LIMIT_TEXT = "⏳ Too many requests – please wait a minute. / សូម�
 
 UI = {   # the bot's own words, in both languages
     "en": {"know": "What would you like to know?", "recipe": "🍳 How to make it", "time": "⏱ Cooking time",
-           "where": "📍 Where to eat it", "notit": "🤔 Not it?", "back": "‹ Back", "type": "✏️ Type it",
+           "other_guesses": "Other possible dishes", "where": "📍 Where to eat it",
            "more": "➕ More results", "no_more": "No more results.", "more_first": "Tell me what you would like to eat first, for example “kuy teav in Toul Kork”. Then say “more” and I show the next places.", "share": "📍 Share my location",
            "ask_loc": "📍 Where are you? Tap the closest landmark below, or just type a place (e.g. CADT, Toul Kork, "
                       "Aeon Mall 1). It is kept in memory only, for this chat.",
@@ -252,7 +246,7 @@ UI = {   # the bot's own words, in both languages
            "photo_off": "📷 Photo search is not set up yet. Please type the dish name instead.",
            "similar": "📷 Places with similar-looking food:"},
     "kh": {"know": "តើអ្នកចង់ដឹងអ្វី?", "recipe": "🍳 របៀបធ្វើ", "time": "⏱ រយៈពេលចម្អិន", "where": "📍 ញ៉ាំនៅណា",
-           "notit": "🤔 មិនមែនទេ?", "back": "‹ ត្រឡប់", "type": "✏️ វាយឈ្មោះ", "more": "➕ លទ្ធផលបន្ថែម",
+           "other_guesses": "ម្ហូបផ្សេងទៀតដែលអាចជាទៅរួច", "more": "➕ លទ្ធផលបន្ថែម",
            "no_more": "មិនមានលទ្ធផលទៀតទេ។", "more_first": "សូមប្រាប់ខ្ញុំជាមុនសិនថាចង់ញ៉ាំអ្វី ឧ. “គុយទាវ ទួលគោក” រួចនិយាយថា “បន្ថែម” ខ្ញុំនឹងបង្ហាញកន្លែងបន្ទាប់។", "share": "📍 ចែករំលែកទីតាំងរបស់ខ្ញុំ",
            "ask_loc": "📍 តើអ្នកនៅឯណា? សូមជ្រើសរើសទីតាំងខាងក្រោម ឬវាយឈ្មោះទីកន្លែង (ឧ. CADT, ទួលគោក)។ "
                       "វារក្សាទុកតែក្នុងអង្គចងចាំ សម្រាប់ការសន្ទនានេះ។",
@@ -408,7 +402,7 @@ BOT_PROFILE = {   # (keys are Telegram language codes: "km" is the ISO code for 
            "commands": [("start", "How to use the bot"), ("new", "Start a new conversation"), ("model", "Choose the AI model"),
                         ("voice", "Voice: who reads, text or voice"), ("language", "Language: English or Khmer"),
                         ("setlocation", "Tell me where you are"),
-                        ("correction", "Correct my last answer"),
+
                         ("privacy", "How your data is used"), ("deleteme", "Forget my location")]},
     "km": {"description": "ឃ្លានញ៉ាំ (Klean Nham)៖ ស្វែងរកម្ហូបក្នុងរាជធានីភ្នំពេញ។ ផ្ញើឈ្មោះម្ហូប ទីកន្លែង ឬម៉ោង ជាភាសាខ្មែរ ឬអង់គ្លេស ឧ. “គុយទាវ” "
                           "“កាហ្វេ ជិតខ្ញុំ”។ ចម្លើយមកពីបញ្ជីហាងពិតប្រាកដរបស់យើងតែប៉ុណ្ណោះ។",
@@ -416,7 +410,7 @@ BOT_PROFILE = {   # (keys are Telegram language codes: "km" is the ISO code for 
            "commands": [("start", "របៀបប្រើបូត"), ("new", "ចាប់ផ្តើមការសន្ទនាថ្មី"), ("model", "ជ្រើសរើសម៉ូដែល AI"),
                         ("voice", "សំឡេង៖ ស្រី/ប្រុស អក្សរ ឬសំឡេង"), ("language", "ភាសា៖ ខ្មែរ ឬអង់គ្លេស"),
                         ("setlocation", "ប្រាប់ទីតាំងរបស់អ្នក"),
-                        ("correction", "កែចម្លើយចុងក្រោយរបស់ខ្ញុំ"),
+
                         ("privacy", "របៀបប្រើទិន្នន័យរបស់អ្នក"), ("deleteme", "លុបទីតាំងរបស់ខ្ញុំ")]},
 }
 
@@ -487,9 +481,7 @@ async def privacy_cmd(update, context):
 
 async def deleteme_cmd(update, context):
     context.user_data.clear()                # location + last results
-    removed = await asyncio.to_thread(dishes.forget_user, update.effective_user.id) if dishes.available() else 0
-    extra = f" Your {removed} correction{'s' if removed != 1 else ''} too." if removed else ""
-    await update.message.reply_text(f"🗑️ Your saved location was deleted.{extra} / ទីតាំងរបស់អ្នកត្រូវបានលុប។")
+    await update.message.reply_text("🗑️ Your saved location was deleted. / ទីតាំងរបស់អ្នកត្រូវបានលុប។")
 
 
 @follows_language
@@ -567,7 +559,7 @@ async def run_query(message, context, query, user_loc=None, rewritten=False):
     # a named place and "menu" / "what does it have": its dishes under the card
     with_menu = bool(results.attrs.get("filters", {}).get("named_place")) and "menu" in asked_fields(query)
     await send_results(message, context, results, lang, intro, warning, origin, with_menu)
-    context.user_data.update(last_query=query, last_question=query, last_kind="text")   # the search that was answered
+    context.user_data["last_query"] = query
     remember(context, "assistant", lead + " Places shown: " + places_summary(results.head(5)))
 
 
@@ -595,8 +587,7 @@ def shown_places(context):
 
 @follows_language
 async def new_cmd(update, context):
-    for key in ("history", "last_results", "last_query", "offset", "last_origin", "pending_query", "photo", "dish",
-                "awaiting_correction"):
+    for key in ("history", "last_results", "last_query", "offset", "last_origin", "pending_query", "dish"):
         context.user_data.pop(key, None)                     # keeps the location and the chosen model
     await update.message.reply_text(ui(context, "new"))
 
@@ -645,39 +636,24 @@ class Speaker:
 async def text_handler(update, context):
     if not await _guard(update, "text_queries"):
         return
-    await handle_text(update.message, context, update.message.text.strip()[:200], update.effective_user.id)
+    await handle_text(update.message, context, update.message.text.strip()[:200])
 
 
-async def handle_text(message, context, query, user_id, speak=False):
+async def handle_text(message, context, query, speak=False):
     """A typed question, or a spoken one after it was turned into text (speak=True: the answer is read aloud)."""
     if speak and voice.available():
         message = Speaker(message, context)
     log.info("text query (lang=%s, %d chars)", detect_lang(query), len(query))   # never log text together with ids
-    if awaiting_correction(context):             # "/correction" alone, then "amok": that is the right answer
-        if dishes.is_cancel(query):
-            await message.reply_text(dishes.TEXT[detect_lang(query)]["cmd_cancelled"])
-        else:
-            await apply_correction(message, context, query, user_id)
-        return
     if context.user_data.get("pending_query") and await answer_where(message, context, query):
         return                                   # "CADT" typed after "Where are you?": the search runs from there
     await context.bot.send_chat_action(message.chat_id, ChatAction.TYPING)
     history = list(context.user_data.get("history", []))
     shown, model = shown_places(context), context.user_data.get("model")
     focus, named = context.user_data.get("dish"), dishes.find_dish(query)
-    photo_id = context.user_data.get("photo")
-    after_photo = photo_id and context.user_data.get("last_kind") == "photo"   # the last answer was about the photo
-    fix = dishes.correction(query, context.user_data.get("photo_dish")) if after_photo else None
-    if fix is not None:                          # "no, it's amok" after a photo: learn it
-        await correct_photo(message, context, photo_id, fix, user_id)
-        return
     if is_more_request(query):                   # "more", "continue", "next": the next places, as the button does
         remember(context, "user", query)
         await send_more(message, context)
         return
-    context.user_data.update(last_kind="text", last_question=query)     # what /correction refers to
-    for note in dishes.correction_notes(query, user_id):   # this question was answered wrongly before
-        await message.reply_text(note)
     if dishes.recipe_intent(query, has_dish=bool(named or focus)):      # "how do I make it?", "how long?"
         remember(context, "user", query)
         await send_recipe_answer(message, context, query, named or focus)
@@ -807,7 +783,6 @@ async def location_handler(update, context):
     if not await _guard(update, "locations"):
         return
     log.info("location received (pending search: %s)", bool(context.user_data.get("pending_query")))
-    context.user_data.pop("awaiting_correction", None)
     loc = update.message.location
     context.user_data["location"] = (loc.latitude, loc.longitude)   # memory only
     pending = context.user_data.pop("pending_query", None)
@@ -823,7 +798,6 @@ async def location_handler(update, context):
 async def photo_handler(update, context):
     if not await _guard(update, "photo_queries"):
         return
-    context.user_data.pop("awaiting_correction", None)      # a new photo, not the answer to "What is it?"
     if not (dishes.available() or image_search_available()):
         await update.message.reply_text(UI[reply_lang(context)]["photo_off"])
         return
@@ -839,19 +813,19 @@ async def photo_handler(update, context):
     try:
         await tg_file.download_to_drive(tmp_path)
         if dishes.available():
-            seen = await asyncio.to_thread(dishes.recognise, tmp_path, update.effective_user.id, 3)
+            seen = await asyncio.to_thread(dishes.recognise, tmp_path, 3)
         else:
             matches = await asyncio.to_thread(search_images_by_image, tmp_path, 10)
     finally:
-        Path(tmp_path).unlink(missing_ok=True)   # the file is deleted; a copy waits in memory in case of a correction
-    if dishes.available() and seen.get("not_food"):          # a selfie, a pet, a street: not a dish
+        Path(tmp_path).unlink(missing_ok=True)
+    if dishes.available() and seen.get("not_food"):
+        context.user_data.pop("dish", None)
         await update.message.reply_text(dishes.not_food_text(seen["not_food"], reply_lang(context, update.message.caption or "")))
         return
     if dishes.available():
         guesses = seen["guesses"]
         best = guesses[0]
-        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:], seen["photo_id"], seen["learned"])
-        context.user_data.update(photo=seen["photo_id"], photo_dish=best["id"], last_kind="photo")   # "no, it's amok"
+        dish = dishes.dish_json(best["id"], best["confidence"], guesses[1:])
         caption = (update.message.caption or "").strip()[:200]
         about = bool(caption) and dishes.question_kind(caption) == "about"     # "what is this called?"
         await send_dish(update.message, context, dish, with_buttons=not caption or about, lang=reply_lang(context, caption))
@@ -867,7 +841,7 @@ TG_MAX_CHARS = 4000          # Telegram allows 4096 characters per message
 
 
 async def send_dish(message, context, dish, with_buttons=True, lead=None, lang=None):
-    """The recognised (or picked) dish: what it is, and buttons for what people ask next (recipe, cooking time,
+    """The recognised dish: what it is, and buttons for what people ask next (recipe, cooking time,
     places to eat it, other guesses). Nothing else is fetched until it is asked for."""
     lang = lang or reply_lang(context)
     t = UI[lang]
@@ -876,15 +850,9 @@ async def send_dish(message, context, dish, with_buttons=True, lead=None, lang=N
         context.user_data["dish"] = dish["id"]           # a too-unsure guess is not what "how do I make it?" refers to
     # lead: a text question's answer ("Yes, I know Amok! ..."), which already says what the dish is
     lines = [llm_to_telegram_html(lead or dishes.photo_lead(dish, lang))]
-    # a tap on another guess corrects this photo (fix:<photo>:<dish>), so the bot learns it
-    target = lambda a: f"fix:{dish['photo_id']}:{a['id']}" if dish.get("photo_id") else f"dish:{a['id']}"
-    pick = lambda a: InlineKeyboardButton(f"{a['name']} ({min(99, round(a['confidence'] * 100))}%)", callback_data=target(a))
-    pairs = lambda btns: [btns[k:k + 2] for k in range(0, len(btns), 2)]       # two per row: longer labels are not cut
     buttons = []
     if dish.get("low"):
-        # too unsure to act on: no recipe / places buttons for a probably wrong dish; let the user pick what it is
-        guesses = [{"id": dish["id"], "name": dish["name"], "confidence": dish["confidence"]}, *dish["alternatives"][:3]]
-        buttons = pairs([pick(a) for a in guesses])
+        context.user_data.pop("dish", None)
     else:
         about = "" if lead else dishes.about_text(dish["id"], lang)
         if about:
@@ -895,20 +863,15 @@ async def send_dish(message, context, dish, with_buttons=True, lead=None, lang=N
                 buttons.append([InlineKeyboardButton(t["recipe"], callback_data=f"recipe:{dish['id']}"),
                                 InlineKeyboardButton(t["time"], callback_data=f"time:{dish['id']}")])
             buttons.append([InlineKeyboardButton(t["where"], callback_data=f"where:{dish['id']}")])
-        others = [a for a in dish["alternatives"]                              # "Not it?": unless very sure
-                  if (dish["confidence"] if dish["confidence"] is not None else 1) < 0.9 or a["confidence"] >= 0.05]
-        if others:
-            # one "Not it?" button; tapping it swaps the keyboard for the other guesses (and back), so the answer stays short
-            alts = pairs([pick(a) for a in others[:4]]) + [[InlineKeyboardButton(t["back"], callback_data="notit:back"),
-                                                            InlineKeyboardButton(t["type"], callback_data="notit:type")]]
-            buttons.append([InlineKeyboardButton(t["notit"], callback_data="notit:open")])
-    sent = await message.reply_text("\n\n".join(lines), parse_mode=ParseMode.HTML,
-                                    reply_markup=InlineKeyboardMarkup(buttons) if buttons else None)
-    if not dish.get("low") and others:
-        kbs = context.user_data.setdefault("keyboards", {})
-        kbs[sent.message_id] = {"main": buttons, "alts": alts}
-        for old_id in list(kbs)[:-20]:                      # only the latest answers keep their nested buttons
-            del kbs[old_id]
+    confidence = dish.get("confidence")
+    others = [a for a in dish["alternatives"] if confidence is not None and
+              (confidence < 0.9 or a["confidence"] >= 0.05)]
+    if others:
+        guesses = " · ".join(f"{html.escape(a['name'], quote=False)} ({min(99, round(a['confidence'] * 100))}%)"
+                             for a in others)
+        lines.append(f"{t['other_guesses']}\n{guesses}")
+    await message.reply_text("\n\n".join(lines), parse_mode=ParseMode.HTML,
+                             reply_markup=InlineKeyboardMarkup(buttons) if buttons else None)
     if not dish.get("low"):
         remember(context, "assistant", lead or f"This photo looks like {dish['name']}.")
 
@@ -952,150 +915,18 @@ async def send_recipe_answer(message, context, question, dish_id, lang=None):
 @follows_language
 async def dish_callback(update, context):
     """Buttons under a recognised dish: recipe:<id> / ingr:<id> / time:<id> (answers from the recipe),
-    where:<id> (places that serve it), dish:<id> (another guess)."""
+    where:<id> (places that serve it)."""
     q = update.callback_query
     await q.answer()
     action, _, dish_id = q.data.partition(":")
     if dish_id not in dishes.DISHES or not await _guard(update, "dish_buttons"):
         return
-    if action == "dish":
-        await send_dish(q.message, context, dishes.dish_json(dish_id), lang=reply_lang(context))
-    elif action == "where":
+    if action == "where":
         context.user_data["dish"] = dish_id
         await run_query(q.message, context, dishes.search_words(dish_id), context.user_data.get("location"))
     else:
         question = {"ingr": "ingredients", "time": "how long does it take"}.get(action, "how to make it")
         await send_recipe_answer(q.message, context, question, dish_id, lang=reply_lang(context))
-
-
-async def correct_photo(message, context, photo_id, fix, user_id=None):
-    """The user says the dish of their last photo was wrong (fix: see dishes.correction)."""
-    user_id = user_id or message.chat.id
-    context.user_data.pop("awaiting_correction", None)      # answered (also by tapping a guess)
-    t = dishes.TEXT["en"]
-    if fix.get("dish"):
-        STATS["corrections"] += 1
-        status = await asyncio.to_thread(dishes.learn, photo_id, fix["dish"], user_id, "telegram")
-        context.user_data["photo_dish"] = fix["dish"]
-        corrected = {"saved": "saved", "expired": "expired"}.get(status)
-        await send_dish(message, context, dishes.dish_json(fix["dish"], corrected=corrected))
-    elif fix.get("name"):
-        STATS["corrections"] += 1
-        status = await asyncio.to_thread(dishes.learn, photo_id, None, user_id, "telegram", fix["name"])
-        text = t["corrected_new"].format(name=fix["name"]) if status != "expired" else t["corrected_expired"].format(dish=fix["name"])
-        await message.reply_text(llm_to_telegram_html(text), parse_mode=ParseMode.HTML)
-    else:                                         # just "no" / "wrong": ask, with the guesses to tap
-        context.user_data["awaiting_correction"] = time.time()    # the next message is its name
-        guesses = dishes.photo_guesses(photo_id)
-        buttons = [InlineKeyboardButton(f"{g['name']} ({min(99, round(g['confidence'] * 100))}%)",
-                                        callback_data=f"fix:{photo_id}:{g['id']}") for g in guesses]
-        await message.reply_text(llm_to_telegram_html(t["ask_what"]), parse_mode=ParseMode.HTML,
-                                 reply_markup=InlineKeyboardMarkup([buttons[k:k + 2] for k in range(0, len(buttons), 2)])
-                                 if buttons else None)
-
-
-CORRECTION_WAIT_S = 600       # after a bare /correction, the next message (within 10 minutes) is the right answer
-
-
-def awaiting_correction(context) -> bool:
-    """True once if the last thing the bot asked was "What is the right answer?" (a bare /correction)."""
-    asked = context.user_data.pop("awaiting_correction", None)
-    return bool(asked) and time.time() - asked < CORRECTION_WAIT_S
-
-
-def last_answer(context):
-    """(question, answer) of the last text answer: what a /correction refers to."""
-    history = context.user_data.get("history", [])
-    question = context.user_data.get("last_question") or next((h["text"] for h in reversed(history) if h["role"] == "user"), "")
-    answer = next((h["text"] for h in reversed(history) if h["role"] == "assistant"), "")
-    return question, answer
-
-
-@follows_language
-async def correction_cmd(update, context):
-    """/correction <the right answer>: after a photo it corrects the dish (and the bot learns it); after a text answer
-    the correction is saved with the question and answer, shown when this user asks again, and to everyone once
-    approved (scripts/dishes/feedback_review.py --approve). /correction alone asks for the right answer, and the next
-    message is taken as it, without typing /correction again."""
-    if not await _guard(update, "corrections"):
-        return
-    arg = " ".join(context.args or []).strip()[:300]
-    if arg:
-        await apply_correction(update.message, context, arg, update.effective_user.id)
-    else:
-        await ask_correction(update.message, context)
-
-
-async def ask_correction(message, context):
-    """A bare /correction: ask what the right answer is (with the photo's guesses to tap, after a photo)."""
-    photo_id = context.user_data.get("photo")
-    question, _ = last_answer(context)
-    t = dishes.TEXT["kh" if question and detect_lang(question) == "kh" else "en"]
-    if photo_id and context.user_data.get("last_kind") == "photo":
-        context.user_data["awaiting_correction"] = time.time()
-        buttons = [InlineKeyboardButton(f"{g['name']} ({min(99, round(g['confidence'] * 100))}%)",
-                                        callback_data=f"fix:{photo_id}:{g['id']}") for g in dishes.photo_guesses(photo_id)]
-        markup = (InlineKeyboardMarkup([buttons[k:k + 2] for k in range(0, len(buttons), 2)]) if buttons else
-                  ForceReply(selective=True, input_field_placeholder=t["cmd_hint_photo"]))
-        await message.reply_text(t["cmd_ask_photo"], reply_markup=markup)
-        return
-    if not question:
-        await message.reply_text(t["cmd_nothing"])
-        return
-    context.user_data["awaiting_correction"] = time.time()
-    await message.reply_text(t["cmd_ask_text"].format(q=question[:80]),
-                             reply_markup=ForceReply(selective=True, input_field_placeholder=t["cmd_hint_text"]))
-
-
-async def apply_correction(message, context, arg, user_id):
-    """The right answer, typed after /correction (in the same message or the next one)."""
-    arg = arg.strip()[:300]
-    photo_id = context.user_data.get("photo")
-    if photo_id and context.user_data.get("last_kind") == "photo":
-        await correct_photo(message, context, photo_id, dishes.photo_fix(arg), user_id)
-        return
-    t = dishes.TEXT["kh" if detect_lang(arg) == "kh" else "en"]
-    question, answer = last_answer(context)
-    if not question:
-        await message.reply_text(t["cmd_nothing"])
-        return
-    STATS["corrections"] += 1
-    await asyncio.to_thread(dishes.save_text_correction, question, answer, arg, user_id, "telegram")
-    await message.reply_text(t["text_saved"].format(q=question[:80]))
-
-
-@follows_language
-async def notit_callback(update, context):
-    """notit:open / back / type: the nested "Not it?" button under a photo answer."""
-    q = update.callback_query
-    action = q.data.partition(":")[2]
-    kb = context.user_data.get("keyboards", {}).get(q.message.message_id)
-    if action == "type":
-        await q.answer()
-        if not await _guard(update, "corrections"):
-            return
-        context.user_data["awaiting_correction"] = time.time()
-        t = dishes.TEXT["en"]
-        await q.message.reply_text(t["cmd_ask_photo"].split(", or tap")[0].rstrip(".") + ".",
-                                   reply_markup=ForceReply(selective=True, input_field_placeholder=t["cmd_hint_photo"]))
-        return
-    if not kb:                                              # the bot restarted, or the answer is old
-        await q.answer("Send /correction and the right name.", show_alert=True)
-        return
-    await q.answer()
-    rows = kb["alts"] if action == "open" else kb["main"]
-    await q.edit_message_reply_markup(InlineKeyboardMarkup(rows))
-
-
-@follows_language
-async def fix_callback(update, context):
-    """fix:<photo id>:<dish id>: a guess tapped under a photo: that is the dish, learn it."""
-    q = update.callback_query
-    await q.answer()
-    _, photo_id, dish_id = (q.data.split(":", 2) + ["", ""])[:3]
-    if dish_id not in dishes.DISHES or not await _guard(update, "dish_buttons"):
-        return
-    await correct_photo(q.message, context, photo_id, {"dish": dish_id}, update.effective_user.id)
 
 
 # ---------- voice: a spoken question -> text, then the user chooses a text or a voice answer ----------
@@ -1155,11 +986,11 @@ def reply_mode(context) -> str:
     return mode if mode in REPLY_MODES else "ask"
 
 
-async def answer_ahead(message, context, text, user_id):
+async def answer_ahead(message, context, text):
     """Works out the answer to a spoken question while the user decides how to hear it, and makes the voice for it
     too (free, and it saves the wait if they pick voice). Returns the Recorder with the replies to send."""
     rec = Recorder(message)
-    await handle_text(rec, context, text, user_id)
+    await handle_text(rec, context, text)
     spoken = rec.spoken()
     if spoken:
         await asyncio.to_thread(voice.speak, spoken, None, voice.valid_gender(context.user_data.get("voice_gender")))
@@ -1194,15 +1025,11 @@ async def voice_handler(update, context):
         await update.message.reply_text(VOICE_TEXT["en"]["unclear"])
         return
     t = VOICE_TEXT[detect_lang(text)]
-    user_id = update.effective_user.id
-    asked = context.user_data.get("awaiting_correction")
     mode = reply_mode(context)
-    if (asked and time.time() - asked < CORRECTION_WAIT_S) or mode != "ask":   # nothing to choose
-        await handle_text(update.message, context, text, user_id, speak=mode == "voice")
+    if mode != "ask":
+        await handle_text(update.message, context, text, speak=mode == "voice")
         return
-    task = None
-    if context.user_data.get("last_kind") != "photo":       # after a photo, "no, it's amok" must not run before the tap
-        task = asyncio.create_task(answer_ahead(update.message, context, text, user_id))
+    task = asyncio.create_task(answer_ahead(update.message, context, text))
     context.user_data["voice_pending"] = {"text": text, "task": task}
     keyboard = InlineKeyboardMarkup([[InlineKeyboardButton(t["text"], callback_data="vreply:text"),
                                       InlineKeyboardButton(t["voice"], callback_data="vreply:voice")],
@@ -1245,7 +1072,7 @@ async def voice_callback(update, context):
         except Exception as e:
             log.warning("answering ahead failed (%s)", safe_error(e))
     if rec is None:                                              # not answered ahead: answer now
-        await handle_text(q.message, context, pending["text"], update.effective_user.id, speak=speak)
+        await handle_text(q.message, context, pending["text"], speak=speak)
         return
     await rec.send_to(Speaker(q.message, context) if speak and voice.available() else q.message)
 
@@ -1348,10 +1175,7 @@ def build_bot_app(token):
     app.add_handler(CommandHandler("setlocation", setlocation_cmd))
     app.add_handler(CallbackQueryHandler(more_callback, pattern="^more$"))
     app.add_handler(CallbackQueryHandler(spot_callback, pattern="^spot:"))
-    app.add_handler(CallbackQueryHandler(dish_callback, pattern="^(recipe|ingr|time|where|dish):"))
-    app.add_handler(CallbackQueryHandler(fix_callback, pattern="^fix:"))
-    app.add_handler(CallbackQueryHandler(notit_callback, pattern="^notit:"))
-    app.add_handler(CommandHandler(["correction", "correct"], correction_cmd))
+    app.add_handler(CallbackQueryHandler(dish_callback, pattern="^(recipe|ingr|time|where):"))
     app.add_handler(MessageHandler(tg_filters.LOCATION, location_handler))
     app.add_handler(MessageHandler(tg_filters.PHOTO | tg_filters.Document.IMAGE, photo_handler))
     app.add_handler(MessageHandler(tg_filters.VOICE | tg_filters.AUDIO, voice_handler))

@@ -46,18 +46,6 @@ function AiBadge() {
 }
 
 /** Follow-up questions as buttons ("How do I make it?", "Where can I eat it near me?"): sent as normal messages. */
-/** Earlier corrections of this answer, sent by users with /correction. */
-function Corrections({ items }: { items?: string[] }) {
-  if (!items?.length) return null;
-  return (
-    <>
-      {items.map((c) => (
-        <p key={c} className="note correction-note">{c}</p>
-      ))}
-    </>
-  );
-}
-
 function AskNext({ items, onAsk }: { items?: string[]; onAsk: (q: string) => void }) {
   const { t } = useI18n();
   if (!items?.length) return null;
@@ -73,20 +61,17 @@ function AskNext({ items, onAsk }: { items?: string[]; onAsk: (q: string) => voi
   );
 }
 
-/** The dish in a photo: what it is (and how sure), other guesses to tap, then only what was asked
+/** The dish in a photo: what it is (and how sure), other possible dishes, then only what was asked
  *  (the recipe, or places that serve it) and the follow-up questions. */
-function DishReply({ data, at, emotion, onPickDish, onAsk, shown, onShown }: {
+function DishReply({ data, at, emotion, onAsk, shown, onShown }: {
   shown?: number; onShown?: (n: number) => void;
-  data: ChatResponse; at: Date; emotion?: BotEmotion; onPickDish: (id: string, name: string, photoId?: string | null) => void; onAsk: (q: string) => void;
+  data: ChatResponse; at: Date; emotion?: BotEmotion; onAsk: (q: string) => void;
 }) {
   const { t } = useI18n();
   const dish = data.dish!;
   const results = data.results ?? [];
   const byAi = data.provider === "gemini" || data.provider === "ollama";
-  // other guesses ("Not it? Maybe:"): always, unless the model is very sure (90%+) and they are near 0%
   const others = dish.alternatives.filter((a) => (dish.confidence ?? 1) < 0.9 || a.confidence >= 0.05);
-  // very unsure (under 25%): the reply only asks "Is it one of these?", so the best guess is a button too
-  if (dish.low && dish.confidence != null) others.unshift({ id: dish.id, name: dish.name, confidence: dish.confidence });
   return (
     <BotRow emotion={emotion}>
       <div className="bubble answer dish-lead">
@@ -97,13 +82,13 @@ function DishReply({ data, at, emotion, onPickDish, onAsk, shown, onShown }: {
       {others.length > 0 && (
         <>
           <p className="note">{t("dishOthers")}</p>
-          <div className="suggest dish-others">
+          <ul className="dish-others">
             {others.map((a) => (
-              <button key={a.id} type="button" onClick={() => onPickDish(a.id, a.name, dish.photo_id)}>
+              <li key={a.id}>
                 {a.name} <span className="pct">{Math.min(99, Math.round(a.confidence * 100))}%</span>
-              </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </>
       )}
       {data.recipe && <RecipeCard recipe={data.recipe} focus={data.focus} />}
@@ -124,7 +109,6 @@ function RecipeReply({ data, at, emotion, onAsk }: { data: ChatResponse; at: Dat
         {byAi && <AiBadge />}
         <Markdown text={data.answer ?? ""} />
       </div>
-      <Corrections items={data.corrections} />
       {data.recipe && <RecipeCard recipe={data.recipe} focus={data.focus} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />
       <Time at={at} model={byAi ? data.model_label : null} />
@@ -132,32 +116,13 @@ function RecipeReply({ data, at, emotion, onAsk }: { data: ChatResponse; at: Dat
   );
 }
 
-function Reply({ data, at, emotion, onPickDish, onAsk, shown, onShown }: {
+function Reply({ data, at, emotion, onAsk, shown, onShown }: {
   shown?: number; onShown?: (n: number) => void;
-  data: ChatResponse; at: Date; emotion?: BotEmotion; onPickDish: (id: string, name: string, photoId?: string | null) => void; onAsk: (q: string) => void;
+  data: ChatResponse; at: Date; emotion?: BotEmotion; onAsk: (q: string) => void;
 }) {
   const { t } = useI18n();
-  if (data.kind === "dish" && data.dish) return <DishReply data={data} at={at} emotion={emotion} onPickDish={onPickDish} onAsk={onAsk} shown={shown} onShown={onShown} />;
+  if (data.kind === "dish" && data.dish) return <DishReply data={data} at={at} emotion={emotion} onAsk={onAsk} shown={shown} onShown={onShown} />;
   if (data.kind === "recipe") return <RecipeReply data={data} at={at} emotion={emotion} onAsk={onAsk} />;
-  if (data.pick_dishes) {                       // "no, that's wrong": which dish is it?
-    return (
-      <BotRow emotion={emotion}>
-        <div className="bubble answer">
-          <Markdown text={data.answer ?? ""} />
-        </div>
-        {data.pick_dishes.length > 0 && (
-          <div className="suggest dish-others">
-            {data.pick_dishes.map((a) => (
-              <button key={a.id} type="button" onClick={() => onPickDish(a.id, a.name, data.photo_id)}>
-                {a.name} <span className="pct">{Math.min(99, Math.round(a.confidence * 100))}%</span>
-              </button>
-            ))}
-          </div>
-        )}
-        <Time at={at} model={null} />
-      </BotRow>
-    );
-  }
   const results = data.results ?? [];
   const o = data.origin;
   const note =
@@ -180,7 +145,6 @@ function Reply({ data, at, emotion, onPickDish, onAsk, shown, onShown }: {
           )}
           <Markdown text={data.answer ?? ""} />
         </div>
-        <Corrections items={data.corrections} />
         {results.length > 0 && !tabular && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
         <AskNext items={data.suggestions} onAsk={onAsk} />
         <Time at={at} model={byAi ? data.model_label : null} />
@@ -208,7 +172,6 @@ function Reply({ data, at, emotion, onPickDish, onAsk, shown, onShown }: {
       ) : null}
       {note && <p className={`note${o?.kind === "not_found" ? " warn" : ""}`}>{note}</p>}
       {data.unverified_note && <p className="note">{data.unverified_note}</p>}
-      <Corrections items={data.corrections} />
       {results.length > 0 && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />
       <Time at={at} model={byAi ? data.model_label : null} />
@@ -248,7 +211,6 @@ export function MessageView({
   message: m,
   isLatest = false,
   onSuggestion,
-  onPickDish,
   onChooseVoice,
   onShown,
 }: {
@@ -257,7 +219,6 @@ export function MessageView({
   /** a reply's list shows this many places now (the "Show more" button, or "more" typed in the box) */
   onShown?: (id: number, n: number) => void;
   onSuggestion: (q: string) => void;
-  onPickDish: (id: string, name: string, photoId?: string | null) => void;
   onChooseVoice: (id: number, text: string, mode: "text" | "voice") => void;
 }) {
   const { t, list } = useI18n();
@@ -319,7 +280,7 @@ export function MessageView({
         <>
           {m.audio && <SpokenAnswer audio={m.audio} />}
           <LangScope lang={m.data.lang}>
-            <Reply data={isLatest ? m.data : { ...m.data, suggestions: [] }} at={m.at} emotion={isLatest ? "done" : "idle"} onPickDish={onPickDish} onAsk={onSuggestion}
+            <Reply data={isLatest ? m.data : { ...m.data, suggestions: [] }} at={m.at} emotion={isLatest ? "done" : "idle"} onAsk={onSuggestion}
                    shown={m.shown} onShown={onShown && ((n) => onShown(m.id, n))} />
           </LangScope>
         </>
