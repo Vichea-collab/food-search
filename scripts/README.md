@@ -88,6 +88,20 @@ Run every script from the project root (`./venv/bin/python scripts/<group>/<scri
 | `eval/` | `eval_build`, `eval_run`, `eval_generation`, `eval_sheet`, `eval_agree` |
 | `sync_notebooks.py` | copies the working backend code into the notebooks |
 
+## 🧠 Training the dish photo model (train / validation / test)
+
+```bash
+./venv/bin/python scripts/photos/split_khfood.py          # Khmer photos -> train, val, test (near-copies kept together)
+./venv/bin/python scripts/photos/train_classifier.py --out models/food101_efficientnet_b0.v3.pt     # ~70 min on an M-series Mac
+./venv/bin/python scripts/photos/evaluate_classifier.py models/food101_efficientnet_b0.v3.pt \
+    --compare models/food101_efficientnet_b0.pt --write   # F1 per dish, confusion matrix, calibration, thresholds
+./venv/bin/python scripts/photos/gradcam.py models/food101_efficientnet_b0.v3.pt                    # where the model looked
+```
+
+Only the validation photos pick the epoch, the temperature and the confidence thresholds; the test photos are used once,
+to report. Results are in `results/food_classification/phase2/`, the split lists in `results/food_classification/khmer_split/`.
+The live model is never overwritten: copy the new checkpoint over `models/food101_efficientnet_b0.pt` to use it.
+
 ## 🚀 CLI Commands
 
 ### 1. Run all scrapers nationwide & update the dataset

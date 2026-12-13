@@ -89,10 +89,18 @@ The frontend is a separate app: edit `frontend/src/` directly.
 
 ## Dish photos and recipes (ML part)
 
-The current EfficientNet-B0 recognizes 134 dishes, including 33 Khmer dishes. On the 407 Khmer photos used for
-checkpoint selection, it identified 330 on its first guess (81.1%) and 388 in its top five (95.3%).
-The Food-101 top-1 score was 85.2% on a sample of ten photos per class. These are model-selection scores.
-The earlier three-model benchmark in the demo used a different checkpoint and 233 Khmer photos.
+The current EfficientNet-B0 recognizes 134 dishes, including 33 Khmer dishes. It was trained with separate training,
+validation and test photos: validation picked the epoch, the temperature and the "sure" threshold, and the test photos
+were used once, to report.
+
+| Test set | Top-1 | Top-5 |
+|---|---:|---:|
+| 407 Khmer photos | 80.8% | 93.9% |
+| Food-101 official test (25,250 photos) | 84.5% | 96.8% |
+
+Per-dish F1, the confusion matrix, calibration and Grad-CAM images are in `results/food_classification/phase2/`; the
+commands are in `scripts/README.md`. The earlier three-model benchmark in the demo used a different checkpoint and 233
+Khmer photos.
 
 Upload a photo to identify a dish, then ask for its recipe, cooking time, ingredients or nearby places.
 

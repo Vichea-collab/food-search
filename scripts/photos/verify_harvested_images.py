@@ -159,6 +159,8 @@ def main():
     ap.add_argument("--bing-top-k", type=int, default=10)
     ap.add_argument("--bing-max-distractor", type=float, default=0.25)
     ap.add_argument("--per-dish", type=int, default=25, help="calibration: photos per dish")
+    ap.add_argument("--only", type=Path, help="check only the files listed here (one path per line), e.g. a new harvest")
+    ap.add_argument("--report", type=Path, default=REPORT, help="where to write the report (default: verify_report.csv)")
     a = ap.parse_args()
     clip = Clip()
     print(f"CLIP on {DEVICE}: {clip.n_dish} dishes, {len(DISTRACTORS)} distractors")
@@ -168,6 +170,7 @@ def main():
 
     # the photos we already keep (training and test) come first: a harvested copy of one of them is a duplicate
     existing = images(COMBINED / "images")
+    only = {str((ROOT / line.strip()).resolve()) for line in a.only.read_text().splitlines() if line.strip()} if a.only else None
     ev, _, _ = clip.embed(existing)
     kept_vecs = [ev[~torch.isnan(ev).any(1)]]
     # only the photos the harvester added (listed in harvest_sources.csv): the older harvested photos were cleaned
@@ -177,6 +180,10 @@ def main():
     # harvested photos that are in combined already (the first harvest was merged there) are not duplicates of themselves
     names = {p.name for p in existing}
     rows, moved, stats = [], 0, Counter()
+    if only is not None:
+        todo = [p for p in todo if str(p.resolve()) in only]
+        if not todo:
+            sys.exit("nothing to check: none of the listed files are harvested photos")
     by_dish = defaultdict(list)
     for p in todo:
         by_dish[p.parent.name].append(p)
@@ -207,7 +214,7 @@ def main():
                 dst.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(p), str(dst / p.name))
                 moved += 1
-    with REPORT.open("w", encoding="utf-8", newline="") as f:
+    with a.report.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)
     total = Counter(r["reason"] for r in rows)
@@ -215,7 +222,7 @@ def main():
     for dish in sorted(by_dish):
         c = {k[1]: v for k, v in stats.items() if k[0] == dish}
         print(f"  {dish:26} keep {c.get('keep', 0):3} | " + ", ".join(f"{k} {v}" for k, v in c.items() if k != "keep"))
-    print(f"report: {REPORT}" + (f"; moved {moved} files to {REJECTED}" if a.apply else "  (dry run: nothing moved)"))
+    print(f"report: {a.report}" + (f"; moved {moved} files to {REJECTED}" if a.apply else "  (dry run: nothing moved)"))
 
 
 if __name__ == "__main__":

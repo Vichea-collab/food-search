@@ -46,7 +46,7 @@ MODEL_PATH = MODELS_DIR / "food101_efficientnet_b0.pt"
 CLASSES_PATH = MODELS_DIR / "food101_classes.json"
 RECIPES_PATH = DATA_DIR / "recipes.csv"
 KNOWLEDGE_PATH = DATA_DIR / "dish_knowledge.csv"   # what each dish is (Wikipedia or our own text), EN + KH
-SURE_AT = 0.50            # below this the app says "it might be ..." and offers the other guesses
+SURE_AT = 0.58            # below this: "it might be ..." + other guesses. From validation: right 90% of the time above it
 LOW_AT = 0.35             # below this it does not act on the guess: "I can't tell", the guesses to tap, a photo tip. Measured 16 Nov
                           # on 4,377 test photos: right 43% at 25-30%, 53% at 30-35%, 65% at 35-50%, 81% at 50-70%, 97% above 70%
 CLIP_TEMPLATES = ["a photo of {}, a type of food.", "a close-up photo of {}.", "a photo of a plate of {}.",
@@ -199,7 +199,7 @@ def _load_model():
                                                T.Normalize(ckpt["mean"], ckpt["std"])]),
                           label="EfficientNet-B0 (Food-101" + (" + Khmer dishes" if any(c.startswith("kh_") for c in ckpt["classes"]) else "")
                                 + ")" + (" · quick run" if ckpt.get("quick_run") else ""),
-                          top1=ckpt.get("test_top1"),
+                          top1=ckpt.get("test_top1"), temperature=float(ckpt.get("temperature") or 1.0),
                           evaluation={key: ckpt.get(key) for key in ("test_top1_food101", "test_top1_khmer",
                                       "test_top5_khmer", "food101_test_sample", "trained")})
         else:
@@ -283,7 +283,7 @@ def _run_model(img):
     else:
         net = _model["model"]
         v = net.avgpool(net.features(x)).flatten(1)          # the 1,280 numbers before the last layer
-        logits = net.classifier(v).float()
+        logits = net.classifier(v).float() / _model.get("temperature", 1.0)
         v = v.float() / v.float().norm(dim=-1, keepdim=True)
     return logits.softmax(dim=1)[0].cpu(), v[0].cpu()
 
