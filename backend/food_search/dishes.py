@@ -35,7 +35,7 @@ MODEL_PATH = MODELS_DIR / "food101_efficientnet_b0.pt"
 CLASSES_PATH = MODELS_DIR / "food101_classes.json"
 RECIPES_PATH = DATA_DIR / "recipes.csv"
 KNOWLEDGE_PATH = DATA_DIR / "dish_knowledge.csv"   # what each dish is (Wikipedia or our own text), EN + KH
-SURE_AT = 0.58            # below this: "it might be ..." + other guesses. From validation: right 90% of the time above it
+SURE_AT = 0.59            # below this: "it might be ..." + other guesses. From validation: right 90% of the time above it
 LOW_AT = 0.35             # below this it does not act on the guess: "I can't tell", the other guesses and a photo tip. Measured 16 Nov
                           # on 4,377 test photos: right 43% at 25-30%, 53% at 30-35%, 65% at 35-50%, 81% at 50-70%, 97% above 70%
 CLIP_TEMPLATES = ["a photo of {}, a type of food.", "a close-up photo of {}.", "a photo of a plate of {}.",

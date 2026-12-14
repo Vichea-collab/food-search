@@ -95,10 +95,11 @@ were used once, to report.
 
 | Test set | Top-1 | Top-5 |
 |---|---:|---:|
-| 407 Khmer photos | 80.8% | 93.9% |
-| Food-101 official test (25,250 photos) | 84.5% | 96.8% |
+| 407 Khmer photos | 80.3% | 94.1% |
+| Food-101 official test (25,250 photos) | 85.5% | 97.1% |
+| 60 newer kuy teav, bok lhong and borbor photos | 86.7% | 100% |
 
-Per-dish F1, the confusion matrix, calibration and Grad-CAM images are in `results/food_classification/phase2/`; the
+Per-dish F1, the confusion matrix, calibration and Grad-CAM images are in `results/food_classification/phase4/`; the
 commands are in `scripts/README.md`. The earlier three-model benchmark in the demo used a different checkpoint and 233
 Khmer photos.
 

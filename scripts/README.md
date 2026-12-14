@@ -120,9 +120,10 @@ the rest train. Pass the report to the split, or the new photos drop out of trai
 ./venv/bin/python scripts/photos/split_khfood.py --extra results/food_classification/khmer_split/harvest_2026-12-14.csv
 ```
 
-On the 60 held-out photos the retrained model (`food101_efficientnet_b0.v5.pt`) got 52 right and the live one 43 (kuy
+**This retrained model is now the live one** (`models/food101_efficientnet_b0.pt`; the one before it is
+`models/archive/food101_efficientnet_b0.live_2026-12-13.pt`). On the 60 held-out photos it got 52 right and the one before 43 (kuy
 teav 17 vs 12, bok lhong 17 vs 13, borbor 18 vs 18). On the old test set the two are level (80.3% vs 80.8% Khmer
-top-1; 84.8% vs 84.3% on correct labels). The retrained one calls other dishes by these three names a little more often
+top-1; 84.8% vs 84.3% on correct labels). It calls other dishes by these three names a little more often
 (22 wrong guesses vs 11 in 25,657 photos, several of them pho as kuy teav). The held-out photos come from the same web
 searches as the new training photos, which favours the new model. Results are in `phase4/`.
 
