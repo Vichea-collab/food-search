@@ -6,17 +6,17 @@
 <marker id="flow-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#284b6d"/></marker>
 <marker id="data-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#4d7364"/></marker>
 <style>
-text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
+text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 .title { font-size: 38px; font-weight: 750; letter-spacing: -.8px; }
 .subtitle { font-size: 18px; fill: #425567; }
 .brand { font-size: 14px; letter-spacing: 2px; font-weight: 750; fill: #335980; }
 .column { font-size: 20px; font-weight: 750; }
 .lane { font-size: 17px; font-weight: 750; letter-spacing: .15px; }
 .node { font-size: 16.5px; font-weight: 750; letter-spacing: -.1px; }
-.detail { font-size: 13.8px; fill: #40556a; }
+.detail { font-size: 14.5px; fill: #40556a; }
 .tech { font-size: 15px; font-weight: 750; }
-.tech-detail { font-size: 13px; fill: #486070; }
-.key { font-size: 13px; fill: #425669; }
+.tech-detail { font-size: 14px; fill: #486070; }
+.key { font-size: 14px; fill: #425669; }
 .rule { stroke: #9eb0c1; stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
 .link { stroke: #284b6d; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
 .data { stroke: #4d7364; stroke-dasharray: 4 4; }
@@ -35,12 +35,12 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 </defs>
 <rect x="0" y="0" width="1440" height="1168" rx="0" fill="#ffffff"/>
 <text x="34" y="36" class="brand">KLEAN NHAM</text>
-<text x="32" y="82" class="title">Machine Learning architecture</text>
-<text x="34" y="112" class="subtitle">Food-101 and Khmer dish photo classification</text>
+<text x="32" y="82" class="title">Food classification architecture</text>
+<text x="34" y="112" class="subtitle">From labeled photos to dish predictions in the web app and Telegram</text>
 <path d="M1092 62h39" class="link" marker-end="url(#flow-arrow)"/>
 <text x="1141" y="66" class="key">Process or request</text>
 <path d="M1092 91h39" class="link data" marker-end="url(#data-arrow)"/>
-<text x="1141" y="95" class="key">Data, weights, or evaluation input</text>
+<text x="1141" y="95" class="key">Data or model weights</text>
 <rect x="32" y="138" width="52" height="43" rx="0" fill="#f4f7fa"/>
 <rect x="1066" y="138" width="342" height="43" rx="0" fill="#e3d8ee"/>
 <text x="575" y="166" class="column" text-anchor="middle">Flow</text>
@@ -89,9 +89,9 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <path d="M562 999h308v23" class="link" marker-end="url(#flow-arrow)"/>
 <rect x="119" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <g transform="translate(138.5 240.5)" fill="none" stroke="#88531a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 4-4 4 4"/></g>
-<text x="181" y="248" class="node">Labeled photo sources</text>
-<text x="181" y="269" class="detail">Food-101 and Khmer</text>
-<text x="181" y="286" class="detail">dish photos</text>
+<text x="181" y="248" class="node">Labeled photos</text>
+<text x="181" y="269" class="detail">Food-101 (101 dishes)</text>
+<text x="181" y="286" class="detail">Khmer food (33 dishes)</text>
 <rect x="427" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-laion" xlink:href="#mark-laion" transform="translate(444.5 238.5) scale(0.28)"/>
 <text x="489" y="248" class="node">Audit the images</text>
@@ -99,34 +99,34 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <text x="489" y="286" class="detail">near-duplicate photos</text>
 <rect x="735" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(752.5 238.5) scale(0.28)"/>
-<text x="797" y="248" class="node">Split manifests</text>
-<text x="797" y="269" class="detail">Keep related photos together</text>
-<text x="797" y="286" class="detail">Train, validation and test lists</text>
+<text x="797" y="248" class="node">Split the dataset</text>
+<text x="797" y="269" class="detail">Keep similar photos in</text>
+<text x="797" y="286" class="detail">the same split</text>
 <rect x="119" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(136.5 408.5) scale(0.28)"/>
 <text x="181" y="418" class="node">Training set</text>
-<text x="181" y="439" class="detail">Balanced dish sampling</text>
-<text x="181" y="456" class="detail">Crop, flip and color jitter</text>
+<text x="181" y="439" class="detail">Balance dish classes</text>
+<text x="181" y="456" class="detail">Crop, flip and RandAugment</text>
 <rect x="427" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <g transform="translate(446.5 410.5)" fill="none" stroke="#1f538d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16m-10-15v6m6 0v6m-8 0v6"/></g>
 <text x="489" y="418" class="node">Validation set</text>
-<text x="489" y="439" class="detail">Select the epoch and</text>
-<text x="489" y="456" class="detail">tune confidence</text>
+<text x="489" y="439" class="detail">Choose the best epoch</text>
+<text x="489" y="456" class="detail">and calibrate confidence</text>
 <rect x="735" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <g transform="translate(754.5 410.5)" fill="none" stroke="#1f538d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Zm8 0v5h4M9 12h6m-6 4h6"/></g>
 <text x="797" y="418" class="node">Held-out test set</text>
-<text x="797" y="439" class="detail">Official Food-101 test split</text>
+<text x="797" y="439" class="detail">Official Food-101 test set</text>
 <text x="797" y="456" class="detail">and Khmer test photos</text>
 <rect x="119" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(136.5 577.5) scale(0.28)"/>
 <text x="181" y="587" class="node">Train EfficientNet-B0</text>
-<text x="181" y="608" class="detail">ImageNet initialization</text>
-<text x="181" y="625" class="detail">134 dishes · 33 Khmer</text>
+<text x="181" y="608" class="detail">Start with ImageNet weights</text>
+<text x="181" y="625" class="detail">Fine-tune on dish photos</text>
 <rect x="427" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(444.5 577.5) scale(0.28)"/>
-<text x="489" y="587" class="node">Calibrate the checkpoint</text>
-<text x="489" y="608" class="detail">Temperature scaling and</text>
-<text x="489" y="625" class="detail">confidence thresholds</text>
+<text x="489" y="587" class="node">Calibrate confidence</text>
+<text x="489" y="608" class="detail">Fit a temperature and</text>
+<text x="489" y="625" class="detail">estimate thresholds</text>
 <rect x="735" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-matplotlib" xlink:href="#mark-matplotlib" transform="translate(752.5 577.5) scale(0.28)"/>
 <text x="797" y="587" class="node">Evaluate the model</text>
@@ -134,49 +134,49 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <text x="797" y="625" class="detail">and confusion matrix</text>
 <rect x="119" y="744" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-klean" xlink:href="#mark-klean" transform="translate(129 767.5) scale(0.2)"/><use href="#mark-telegram" xlink:href="#mark-telegram" transform="translate(152 767.5) scale(0.2)"/>
-<text x="181" y="773" class="node">Photo upload</text>
-<text x="181" y="794" class="detail">Web or Telegram</text>
-<text x="181" y="811" class="detail">Photo of a dish</text>
+<text x="181" y="773" class="node">Upload a photo</text>
+<text x="181" y="794" class="detail">Web chat, Mini App</text>
+<text x="181" y="811" class="detail">or Telegram bot</text>
 <rect x="427" y="744" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
-<use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(437 767.5) scale(0.2)"/><use href="#mark-pillow" xlink:href="#mark-pillow" transform="translate(460 767.5) scale(0.2)"/>
-<text x="489" y="773" class="node">Preprocess the image</text>
-<text x="489" y="794" class="detail">Resize, center crop,</text>
-<text x="489" y="811" class="detail">then normalize</text>
+<use href="#mark-laion" xlink:href="#mark-laion" transform="translate(444.5 763.5) scale(0.28)"/>
+<text x="489" y="773" class="node">Is it food?</text>
+<text x="489" y="794" class="detail">OpenCLIP checks the</text>
+<text x="489" y="811" class="detail">image before prediction</text>
 <rect x="735" y="744" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
-<use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(752.5 763.5) scale(0.28)"/>
+<use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(745 767.5) scale(0.2)"/><use href="#mark-pillow" xlink:href="#mark-pillow" transform="translate(768 767.5) scale(0.2)"/>
 <text x="797" y="773" class="node">Run the classifier</text>
-<text x="797" y="794" class="detail">Score the dish classes</text>
-<text x="797" y="811" class="detail">with the loaded weights</text>
+<text x="797" y="794" class="detail">Resize, crop, normalize,</text>
+<text x="797" y="811" class="detail">then score 134 dishes</text>
 <rect x="735" y="860" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
-<use href="#mark-laion" xlink:href="#mark-laion" transform="translate(752.5 879.5) scale(0.28)"/>
-<text x="797" y="889" class="node">Check the prediction</text>
-<text x="797" y="910" class="detail">CLIP food check and</text>
-<text x="797" y="927" class="detail">confidence thresholds</text>
+<use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(752.5 879.5) scale(0.28)"/>
+<text x="797" y="889" class="node">Rank the dishes</text>
+<text x="797" y="910" class="detail">Calibrated softmax</text>
+<text x="797" y="927" class="detail">ranks the top 3 dishes</text>
 <rect x="427" y="860" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-react" xlink:href="#mark-react" transform="translate(444.5 879.5) scale(0.28)"/>
-<text x="489" y="889" class="node">Show dish guesses</text>
-<text x="489" y="910" class="detail">Dish labels and confidence</text>
-<text x="489" y="927" class="detail">with alternatives</text>
+<text x="489" y="889" class="node">Show the prediction</text>
+<text x="489" y="910" class="detail">Dish, confidence and</text>
+<text x="489" y="927" class="detail">two other guesses</text>
 <rect x="119" y="1022" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <g transform="translate(138.5 1043.5)" fill="none" stroke="#235e61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Zm8 0v5h4M9 12h6m-6 4h6"/></g>
-<text x="181" y="1051" class="node">Dish facts and recipe</text>
-<text x="181" y="1072" class="detail">Look up the recognized</text>
-<text x="181" y="1089" class="detail">dish when asked</text>
+<text x="181" y="1051" class="node">Dish information</text>
+<text x="181" y="1072" class="detail">Show facts or a recipe</text>
+<text x="181" y="1089" class="detail">on request</text>
 <rect x="735" y="1022" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <use href="#mark-klean" xlink:href="#mark-klean" transform="translate(752.5 1041.5) scale(0.28)"/>
-<text x="797" y="1051" class="node">Find places that serve it</text>
-<text x="797" y="1072" class="detail">Send the dish name to the</text>
-<text x="797" y="1089" class="detail">IR course’s search engine</text>
+<text x="797" y="1051" class="node">Restaurant search</text>
+<text x="797" y="1072" class="detail">Use the dish name to</text>
+<text x="797" y="1089" class="detail">find nearby restaurants</text>
 <rect x="1090" y="224" width="33" height="33" rx="8" fill="#f8ebcc"/>
 <g transform="translate(1094.5 228.5)" fill="none" stroke="#88531a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 4-4 4 4"/></g>
-<text x="1163" y="238" class="tech">Food-101 and Khmer datasets</text>
+<text x="1163" y="238" class="tech">Food-101 and Khmer photos</text>
 <text x="1163" y="257" class="tech-detail">Image labels and class IDs</text>
 <use href="#mark-laion" xlink:href="#mark-laion" transform="translate(1103.5 282) scale(0.33)"/>
-<text x="1163" y="296" class="tech">OpenCLIP and LAION</text>
-<text x="1163" y="315" class="tech-detail">Detect near-copies across splits</text>
+<text x="1163" y="296" class="tech">OpenCLIP · LAION weights</text>
+<text x="1163" y="315" class="tech-detail">Identify near-duplicate photos</text>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(1103.5 378) scale(0.33)"/>
-<text x="1163" y="392" class="tech">Python split scripts</text>
-<text x="1163" y="411" class="tech-detail">Reproducible train, val and test lists</text>
+<text x="1163" y="392" class="tech">Python</text>
+<text x="1163" y="411" class="tech-detail">Reproducible dataset splits</text>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(1087.5 438.5) scale(0.3)"/><use href="#mark-pillow" xlink:href="#mark-pillow" transform="translate(1122.5 438.5) scale(0.3)"/>
 <text x="1163" y="451" class="tech">torchvision and Pillow</text>
 <text x="1163" y="470" class="tech-detail">Image loading and transforms</text>
@@ -184,8 +184,8 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <text x="1163" y="564" class="tech">PyTorch and EfficientNet-B0</text>
 <text x="1163" y="583" class="tech-detail">Transfer learning and inference</text>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(1087.5 609.5) scale(0.3)"/><use href="#mark-laion" xlink:href="#mark-laion" transform="translate(1122.5 609.5) scale(0.3)"/>
-<text x="1163" y="622" class="tech">Small CNN and CLIP zero-shot</text>
-<text x="1163" y="641" class="tech-detail">Earlier comparison baselines</text>
+<text x="1163" y="622" class="tech">Small CNN and zero-shot CLIP</text>
+<text x="1163" y="641" class="tech-detail">Baseline models for comparison</text>
 <use href="#mark-matplotlib" xlink:href="#mark-matplotlib" transform="translate(1103.5 666) scale(0.33)"/>
 <text x="1163" y="680" class="tech">Matplotlib and Grad-CAM</text>
 <text x="1163" y="699" class="tech-detail">Evaluation plots and heatmaps</text>
@@ -194,8 +194,16 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <text x="1163" y="807" class="tech-detail">Photo entry points</text>
 <use href="#mark-laion" xlink:href="#mark-laion" transform="translate(1103.5 845) scale(0.33)"/>
 <text x="1163" y="859" class="tech">OpenCLIP food check</text>
-<text x="1163" y="878" class="tech-detail">Detects screenshots and other images</text>
+<text x="1163" y="878" class="tech-detail">Filters out non-food images</text>
 <use href="#mark-pandas" xlink:href="#mark-pandas" transform="translate(1087.5 1014.5) scale(0.3)"/><use href="#mark-chroma" xlink:href="#mark-chroma" transform="translate(1122.5 1014.5) scale(0.3)"/>
-<text x="1163" y="1027" class="tech">Recipe CSVs and hybrid search</text>
-<text x="1163" y="1046" class="tech-detail">Context and places for the dish</text>
+<text x="1163" y="1027" class="tech">Recipe data and hybrid search</text>
+<text x="1163" y="1046" class="tech-detail">Dish facts and restaurant results</text>
+<path d="M458 829V844H254V860" class="link" marker-end="url(#flow-arrow)"/>
+<text x="716" y="776" class="key" text-anchor="middle" style="font-weight:700">Yes</text>
+<text x="411" y="837" class="key" text-anchor="middle" style="font-weight:700">No</text>
+<rect x="119" y="860" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
+<use href="#mark-klean" xlink:href="#mark-klean" transform="translate(136.5 887) scale(0.28)"/>
+<text x="181" y="889" class="node">Ask for a food photo</text>
+<text x="181" y="910" class="detail">Return a message and</text>
+<text x="181" y="927" class="detail">skip the classifier</text>
 </svg>

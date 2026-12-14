@@ -24,3 +24,6 @@ data/raw/backups/restaurants_backup_before_template_removal.csv
 data/raw/backups/restaurants_backup_before_foodpanda_merge.csv
 data/raw/backups/restaurants_backup_before_city_filter.csv
 data/scraped/overture_contacts.csv
+
+# models a notebook run writes (food_classification.ipynb): never the app's own model
+models/archive/notebook_run/
