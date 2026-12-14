@@ -31,7 +31,7 @@ def grad_cam(net, x, target=None):
     heat = (weights * features).sum(1, keepdim=True).relu()
     heat = torch.nn.functional.interpolate(heat, size=x.shape[2:], mode="bilinear", align_corners=False)[0, 0]
     heat = (heat - heat.min()) / (heat.max() - heat.min() + 1e-8)
-    return heat.detach().cpu(), guess, float(logits.softmax(1)[0, guess])
+    return heat.detach().cpu(), guess, logits.detach().softmax(1)[0, guess].item()
 
 
 def main():

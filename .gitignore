@@ -27,3 +27,6 @@ data/scraped/overture_contacts.csv
 
 # models a notebook run writes (food_classification.ipynb): never the app's own model
 models/archive/notebook_run/
+
+# documents, reports and slides (local only)
+docs/
