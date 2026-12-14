@@ -848,6 +848,23 @@ class TestNoRepeats:
         assert not same_search("kuy teav in Toul Kork", "kuy teav in BKK1")
         assert not same_search("kuy teav open now", "kuy teav")
 
+    @pytest.mark.parametrize("wording", ["kuy teav near CADT cheaper", "cheap kuy teav near CADT"])
+    def test_any_cheaper_ones_searches_again_however_the_model_words_it(self, monkeypatch, wording):
+        from food_search import llm
+        from food_search.search import CHEAP_MAX_USD, parse_query_filters
+        monkeypatch.setattr(llm, "_plan", lambda *a, **k: {"action": "search", "query": wording, "places": []})
+        plan = llm.plan_turn("any cheaper ones?", [], None, last_query="kuy teav near CADT")
+        dish, filters = parse_query_filters(plan["query"])
+        assert plan["action"] == "search"
+        assert dish == "kuy teav" and filters == {"near": "cadt", "max_price": CHEAP_MAX_USD}, plan["query"]
+
+    def test_cheaper_than_a_price_keeps_the_price(self):
+        from food_search.llm import carry_context
+        from food_search.search import parse_query_filters
+        query = carry_context("kuy teav cheaper than $2", "kuy teav near CADT", "any cheaper than $2?")
+        filters = parse_query_filters(query)[1]
+        assert filters["max_price"] == 2.0 and filters["near"] == "cadt", query
+
     def test_a_link_every_place_shares_is_one_sentence(self, conversation):
         a = conversation(["do you know Brown Coffee?", "can it deliver?"], model="none")
         text = a[1]["answer"]

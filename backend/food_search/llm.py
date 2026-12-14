@@ -655,6 +655,9 @@ def carry_context(query, last_query, message=None) -> str:
     cheaper ones?") is not the user's, so the previous search's place is kept instead."""
     if not last_query:
         return query
+    # "cheap" is a filter the search understands. Before reading the places: in "... near CADT cheaper" the word
+    # would be read as part of the place. "cheaper than $2" keeps its price.
+    query = re.sub(r"\bcheaper\b(?!\s+than\b)", "cheap", query, flags=re.I)
     _, said = parse_query_filters(message) if message else (None, None)
     _, wrote = parse_query_filters(query)
     if said is not None and not (said.get("near") or said.get("area") or said.get("city")):
@@ -662,7 +665,6 @@ def carry_context(query, last_query, message=None) -> str:
             if name:                                   # invented by the model: drop it ("in Phnom Penh")
                 query = re.sub(rf"\b(?:in|near|at|around)?\s*{re.escape(name)}\b", " ", query, flags=re.I)
         query = " ".join(query.split())
-    query = re.sub(r"\bcheaper\b", "cheap", query, flags=re.I)        # "cheap" is a filter the search understands
     text, _ = parse_query_filters(query)
     if not [w for w in text.split() if w.strip("?.!,") not in GENERIC_WORDS]:     # no dish of its own
         words = [w for w in query.split() if w.lower().strip("?.!,") not in GENERIC_WORDS]
