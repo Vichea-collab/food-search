@@ -179,3 +179,23 @@
   fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
   fp-agwt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
 5 network errors in a row. Stopping; run again later to resume.
+1689 done, 878 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-agwt: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/agwt/mak-meije-foods-house-chom-chao-agwt
+  403 (15:48, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  1/878 Mak MeiJe Foods House (Chom Chao) - 15 items, rating None
+  2/878 Kampu Coffee (Kompong Thom) - 89 items, rating 4.6
+  3/878 Hannibal Restaurant (Boeng Reang) - 25 items, rating 5.0
+  fp-js5c: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-js5c: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/js5c/the-half-coffee-shop-st-sola-js5c (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-js5c: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/js5c/the-half-coffee-shop-st-sola-js5c (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-js5c: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/js5c/the-half-coffee-shop-st-sola-js5c (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-js5c: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/js5c/the-half-coffee-shop-st-sola-js5c (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1704 done, 863 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-js5c: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/js5c/the-half-coffee-shop-st-sola-js5c
+  403 (19:57, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  1/863 The Half Coffee Shop (St. Sola) - 18 items, rating 5.0
+  2/863 Once Coffee (Connexion Koh Pich) - 50 items, rating None
+  3/863 Coffee Circle (Pur Senchey) - 22 items, rating 5.0

@@ -22,7 +22,7 @@ import torchvision
 
 from split_khfood import listed
 from train_classifier import food101_train_val, mean_recall, predict
-from train_khmer_finetune import DEVICE, ROOT, build_transforms, food101_list, khmer_list, loader_for
+from train_khmer_finetune import COMBINED_DIR, DEVICE, ROOT, build_transforms, food101_list, khmer_list, loader_for
 
 OUT = ROOT / "results" / "food_classification" / "phase2"
 
@@ -144,7 +144,12 @@ def test_report(out, temperature, classes, checked):
     logits, targets = torch.cat([f_logits, k_logits]), torch.cat([f_targets, k_targets])
     rows = per_dish(logits, targets, classes)
     khmer_rows = [r for r in rows if r["dish"].startswith("kh_")]
-    return {"khmer": scores(k_logits, k_targets) | {"mean_recall": round(mean_recall(k_logits, k_targets), 4)},
+    fresh = {}
+    if "khmer_fresh" in out:                        # newer photos held out from training (khmer_split/fresh_test.txt)
+        logits_new, targets_new = out["khmer_fresh"]
+        fresh = {"khmer_fresh": scores(logits_new, targets_new) | {"correct_per_dish": {
+            r["dish"]: f"{r['correct']}/{r['photos']}" for r in per_dish(logits_new, targets_new, classes) if r["photos"]}}}
+    return fresh | {"khmer": scores(k_logits, k_targets) | {"mean_recall": round(mean_recall(k_logits, k_targets), 4)},
             "khmer_checked_labels": scores(k_logits[checked], k_targets[checked])
             | {"mean_recall": round(mean_recall(k_logits[checked], k_targets[checked]), 4)},
             "food101": scores(f_logits, f_targets),
@@ -171,6 +176,8 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
 
     tests = {"khmer_test": khmer_list("split_test"), "food101_test": food101_list("test")}
+    if (COMBINED_DIR / "meta/split_fresh_test.txt").exists():
+        tests["khmer_fresh"] = khmer_list("split_fresh_test")
     ckpt, out = run(a.checkpoint, {"khmer_val": khmer_list("split_val"), "food101_val": food101_train_val()[1], **tests})
     val_logits = torch.cat([out["khmer_val"][0], out["food101_val"][0]])
     val_targets = torch.cat([out["khmer_val"][1], out["food101_val"][1]])

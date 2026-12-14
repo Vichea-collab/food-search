@@ -1,0 +1,99 @@
+{
+  "checkpoint": "models/food101_efficientnet_b0.v5.pt",
+  "temperature": 0.7979,
+  "validation": {
+    "calibration_error_before": 0.085,
+    "calibration_error_after": 0.017,
+    "sure_at": 0.59,
+    "low_at": 0.2
+  },
+  "test": {
+    "khmer_fresh": {
+      "top1": 0.8667,
+      "top3": 0.9833,
+      "top5": 1.0,
+      "photos": 60,
+      "correct_per_dish": {
+        "kh_kuy_teav": "17/20",
+        "kh_bok_lhong": "17/20",
+        "kh_borbor": "18/20"
+      }
+    },
+    "khmer": {
+      "top1": 0.8034,
+      "top3": 0.8993,
+      "top5": 0.941,
+      "photos": 407,
+      "mean_recall": 0.7878
+    },
+    "khmer_checked_labels": {
+      "top1": 0.8478,
+      "top3": 0.9344,
+      "top5": 0.9685,
+      "photos": 381,
+      "mean_recall": 0.831
+    },
+    "food101": {
+      "top1": 0.8552,
+      "top3": 0.9495,
+      "top5": 0.971,
+      "photos": 25250
+    },
+    "macro_f1_all": 0.8268,
+    "macro_f1_khmer": 0.7386,
+    "calibration_error_khmer": 0.0417,
+    "calibration_error_food101": 0.0178
+  },
+  "khmer_test_at_thresholds": {
+    "sure": {
+      "threshold": 0.59,
+      "answered": 0.8133,
+      "right_when_answered": 0.9033
+    },
+    "low": {
+      "threshold": 0.2,
+      "answered": 0.9779,
+      "right_when_answered": 0.8191
+    }
+  },
+  "compared_with": {
+    "checkpoint": "models/food101_efficientnet_b0.pt",
+    "test": {
+      "khmer_fresh": {
+        "top1": 0.7167,
+        "top3": 0.9667,
+        "top5": 1.0,
+        "photos": 60,
+        "correct_per_dish": {
+          "kh_kuy_teav": "12/20",
+          "kh_bok_lhong": "13/20",
+          "kh_borbor": "18/20"
+        }
+      },
+      "khmer": {
+        "top1": 0.8084,
+        "top3": 0.9066,
+        "top5": 0.9386,
+        "photos": 407,
+        "mean_recall": 0.7919
+      },
+      "khmer_checked_labels": {
+        "top1": 0.8425,
+        "top3": 0.9396,
+        "top5": 0.9633,
+        "photos": 381,
+        "mean_recall": 0.8254
+      },
+      "food101": {
+        "top1": 0.8448,
+        "top3": 0.9458,
+        "top5": 0.9678,
+        "photos": 25250
+      },
+      "macro_f1_all": 0.8242,
+      "macro_f1_khmer": 0.7609,
+      "calibration_error_khmer": 0.0467,
+      "calibration_error_food101": 0.0203
+    }
+  }
+}

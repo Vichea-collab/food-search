@@ -112,7 +112,9 @@ def main():
                 shutil.copy2(src, path_of(entry))
             pool.add(entry)
     test = [e for e in read("test_plus") if e not in NOT_FOOD and path_of(e).exists()]
-    pool = sorted(e for e in pool - set(test) - NOT_FOOD if path_of(e).exists())
+    # newer photos held out as a second test set (an audit list, like excluded.txt): never trained or validated on
+    fresh = sorted(e for e in listed(COPY_DIR / "fresh_test.txt") if path_of(e).exists())
+    pool = sorted(e for e in pool - set(test) - set(fresh) - NOT_FOOD if path_of(e).exists())
 
     model, preprocess, _ = load_clip()
 
@@ -128,7 +130,7 @@ def main():
             out.append((v / v.norm(dim=-1, keepdim=True)).cpu())
         return torch.cat(out)
 
-    pv, tv = embed(pool), embed(test)
+    pv, tv = embed(pool), embed(test + fresh)
     closest_test = dict(zip(pool, (pv @ tv.T).max(1).values.tolist()))
     sim = (pv @ pv.T).triu(diagonal=1)
     groups = groups_of(len(pool), (sim >= a.dup_sim).nonzero().tolist())
@@ -139,11 +141,12 @@ def main():
     train, val = ([e for e in side if e not in wrong and e not in leaked] for side in (train, val))
 
     COPY_DIR.mkdir(parents=True, exist_ok=True)
-    for name, entries in (("train", train), ("val", val), ("test", sorted(test))):
+    for name, entries in (("train", train), ("val", val), ("test", sorted(test)), ("fresh_test", fresh)):
         text = "\n".join(entries) + "\n"
         (META / f"split_{name}.txt").write_text(text)
-        (COPY_DIR / f"{name}.txt").write_text(text)
-    print(f"train {len(train)} | val {len(val)} | test {len(test)} | left out as near-copies of a test photo: "
+        if name != "fresh_test":                 # the list in results/ is the hand-kept original, comments included
+            (COPY_DIR / f"{name}.txt").write_text(text)
+    print(f"train {len(train)} | val {len(val)} | test {len(test)} | held-out new photos {len(fresh)} | left out as near-copies of a test photo: "
           f"{len(leaked)} | left out as wrong by eye: {len(wrong)} | largest near-copy group {max(groups.count(g) for g in set(groups))}")
 
 

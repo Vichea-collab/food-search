@@ -1,0 +1,857 @@
+dish_id,file,decision,reason,dish_rank,distractor_mass,max_dup_sim
+kh_bok_lhong,kh_bok_lhong/bg_0706f03ef8.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_077abe8b96.jpg,KEEP,ok,1,0.0,0.781
+kh_bok_lhong,kh_bok_lhong/bg_0988ac1be0.jpg,REJECT,wrong_dish,46,0.147,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0b07deff45.jpg,REJECT,wrong_dish,20,0.212,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0b7bc0ac38.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0bcaa7fe52.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",10,0.015,0.736
+kh_bok_lhong,kh_bok_lhong/bg_0c47adf0c9.jpg,KEEP,ok,2,0.0,0.893
+kh_bok_lhong,kh_bok_lhong/bg_0ccffca190.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",4,0.017,0.733
+kh_bok_lhong,kh_bok_lhong/bg_0d18bc1df9.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",5,0.0,0.589
+kh_bok_lhong,kh_bok_lhong/bg_0d2e761f34.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.002,0.766
+kh_bok_lhong,kh_bok_lhong/bg_0e1f896a67.jpg,REJECT,not_dish,5,0.311,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0e41434980.jpg,REJECT,wrong_dish,26,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0ec4a9714c.jpg,REJECT,wrong_dish,41,0.171,0.0
+kh_bok_lhong,kh_bok_lhong/bg_0f950ea37e.jpg,REJECT,wrong_dish,18,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_103427be6d.jpg,REJECT,wrong_dish,21,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_11df1d0b90.jpg,REJECT,wrong_dish,19,0.004,0.0
+kh_bok_lhong,kh_bok_lhong/bg_146b551050.jpg,REJECT,wrong_dish,63,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_147a698a55.jpg,KEEP,ok,4,0.0,0.826
+kh_bok_lhong,kh_bok_lhong/bg_154c326498.jpg,KEEP,ok,1,0.0,0.911
+kh_bok_lhong,kh_bok_lhong/bg_15da9c3fa7.jpg,REJECT,not_dish,51,0.948,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1708b566ca.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_174dc31833.jpg,REJECT,wrong_dish,24,0.023,0.0
+kh_bok_lhong,kh_bok_lhong/bg_199e33d9cc.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1a56ef95bc.jpg,KEEP,ok,2,0.0,0.736
+kh_bok_lhong,kh_bok_lhong/bg_1b097b17e5.jpg,REJECT,not_dish,65,0.571,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1b783a9555.jpg,REJECT,wrong_dish,17,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1bd95751ca.jpg,KEEP,ok,1,0.0,0.798
+kh_bok_lhong,kh_bok_lhong/bg_1c57c39b3d.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1cf1301d88.jpg,REJECT,wrong_dish,40,0.005,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1d1d32b573.jpg,KEEP,ok,1,0.0,0.819
+kh_bok_lhong,kh_bok_lhong/bg_1e739957d4.jpg,REJECT,wrong_dish,68,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1e9cb11747.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_1ed54e9b4b.jpg,REJECT,wrong_dish,11,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_2290a34266.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",9,0.005,0.737
+kh_bok_lhong,kh_bok_lhong/bg_22c4fc1290.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.048,0.765
+kh_bok_lhong,kh_bok_lhong/bg_243f600686.jpg,KEEP,ok,1,0.0,0.811
+kh_bok_lhong,kh_bok_lhong/bg_24cd01e74c.jpg,REJECT,wrong_dish,32,0.007,0.0
+kh_bok_lhong,kh_bok_lhong/bg_27d1f4b6a2.jpg,REJECT,wrong_dish,51,0.146,0.0
+kh_bok_lhong,kh_bok_lhong/bg_28d6b429b9.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.21,0.721
+kh_bok_lhong,kh_bok_lhong/bg_2905b847b5.jpg,REJECT,wrong_dish,27,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_290b7815b0.jpg,REJECT,wrong_dish,36,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_2c770be881.jpg,REJECT,not_dish,34,1.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_2d85021fe1.jpg,REJECT,wrong_dish,20,0.002,0.0
+kh_bok_lhong,kh_bok_lhong/bg_2dcb81596f.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.722
+kh_bok_lhong,kh_bok_lhong/bg_2f0fe060ff.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",5,0.0,0.844
+kh_bok_lhong,kh_bok_lhong/bg_30491e359e.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.054,0.601
+kh_bok_lhong,kh_bok_lhong/bg_31253814cd.jpg,KEEP,ok,1,0.0,0.848
+kh_bok_lhong,kh_bok_lhong/bg_32eea39ce7.jpg,KEEP,ok,2,0.0,0.822
+kh_bok_lhong,kh_bok_lhong/bg_337369ab3f.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.025,0.841
+kh_bok_lhong,kh_bok_lhong/bg_33e7cd8754.jpg,REJECT,wrong_dish,16,0.003,0.0
+kh_bok_lhong,kh_bok_lhong/bg_33e89d755e.jpg,KEEP,ok,2,0.0,0.75
+kh_bok_lhong,kh_bok_lhong/bg_3577e09cb6.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.713
+kh_bok_lhong,kh_bok_lhong/bg_36c5526c03.jpg,REJECT,wrong_dish,68,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_36ed49e9bd.jpg,REJECT,wrong_dish,27,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_37e5efbe75.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.803
+kh_bok_lhong,kh_bok_lhong/bg_39867915d5.jpg,REJECT,wrong_dish,65,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_39d6be1315.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.729
+kh_bok_lhong,kh_bok_lhong/bg_3ba1b144ef.jpg,REJECT,wrong_dish,40,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_40382f6fd1.jpg,REJECT,wrong_dish,65,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_406f59faeb.jpg,REJECT,wrong_dish,24,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_43461254be.jpg,KEEP,ok,2,0.0,0.887
+kh_bok_lhong,kh_bok_lhong/bg_43a244cfcd.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.003,0.718
+kh_bok_lhong,kh_bok_lhong/bg_45ca609c0e.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",9,0.0,0.744
+kh_bok_lhong,kh_bok_lhong/bg_466f8cf0dc.jpg,REJECT,wrong_dish,51,0.02,0.0
+kh_bok_lhong,kh_bok_lhong/bg_46bf8d65c7.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_481cbeb837.jpg,REJECT,wrong_dish,28,0.003,0.0
+kh_bok_lhong,kh_bok_lhong/bg_4943f07156.jpg,KEEP,ok,3,0.0,0.851
+kh_bok_lhong,kh_bok_lhong/bg_4a6d31ead8.jpg,REJECT,not_dish,39,0.942,0.0
+kh_bok_lhong,kh_bok_lhong/bg_4b07e86292.jpg,KEEP,ok,1,0.0,0.826
+kh_bok_lhong,kh_bok_lhong/bg_4b8a1ddb67.jpg,KEEP,ok,1,0.0,0.826
+kh_bok_lhong,kh_bok_lhong/bg_4caf789e96.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.0,0.799
+kh_bok_lhong,kh_bok_lhong/bg_4cbd444ce1.jpg,REJECT,wrong_dish,63,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_4ceb666c29.jpg,REJECT,wrong_dish,30,0.003,0.0
+kh_bok_lhong,kh_bok_lhong/bg_50d8d3eb66.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.002,0.7
+kh_bok_lhong,kh_bok_lhong/bg_51f6257c46.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.0,0.701
+kh_bok_lhong,kh_bok_lhong/bg_53fa69e1b7.jpg,KEEP,ok,1,0.0,0.87
+kh_bok_lhong,kh_bok_lhong/bg_5521b74942.jpg,REJECT,wrong_dish,51,0.017,0.0
+kh_bok_lhong,kh_bok_lhong/bg_572f2be86f.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.759
+kh_bok_lhong,kh_bok_lhong/bg_5755447988.jpg,REJECT,wrong_dish,22,0.053,0.0
+kh_bok_lhong,kh_bok_lhong/bg_5796e5e11c.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.0,0.805
+kh_bok_lhong,kh_bok_lhong/bg_57d306b244.jpg,REJECT,wrong_dish,12,0.012,0.0
+kh_bok_lhong,kh_bok_lhong/bg_57de0688e9.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.845
+kh_bok_lhong,kh_bok_lhong/bg_5ae3da60be.jpg,REJECT,not_dish,36,0.521,0.0
+kh_bok_lhong,kh_bok_lhong/bg_5d09918ebd.jpg,REJECT,wrong_dish,32,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_5ef40d66dc.jpg,REJECT,wrong_dish,26,0.178,0.0
+kh_bok_lhong,kh_bok_lhong/bg_5ef60a91ab.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_63a670a49d.jpg,REJECT,wrong_dish,36,0.019,0.0
+kh_bok_lhong,kh_bok_lhong/bg_63d2bba975.jpg,KEEP,ok,4,0.0,0.777
+kh_bok_lhong,kh_bok_lhong/bg_66ae0878bd.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.0,0.745
+kh_bok_lhong,kh_bok_lhong/bg_6802883ee9.jpg,KEEP,ok,9,0.0,0.928
+kh_bok_lhong,kh_bok_lhong/bg_680c571db3.jpg,REJECT,wrong_dish,47,0.032,0.0
+kh_bok_lhong,kh_bok_lhong/bg_6e6e03e724.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",7,0.0,0.788
+kh_bok_lhong,kh_bok_lhong/bg_6f2b0c1f42.jpg,KEEP,ok,1,0.0,0.842
+kh_bok_lhong,kh_bok_lhong/bg_6fec215fd8.jpg,REJECT,wrong_dish,38,0.052,0.0
+kh_bok_lhong,kh_bok_lhong/bg_705c4f1007.jpg,REJECT,near_duplicate,7,0.0,0.946
+kh_bok_lhong,kh_bok_lhong/bg_7078f972b7.jpg,REJECT,wrong_dish,11,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_70d984ab30.jpg,REJECT,wrong_dish,68,0.012,0.0
+kh_bok_lhong,kh_bok_lhong/bg_70fa660180.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.683
+kh_bok_lhong,kh_bok_lhong/bg_729a4e5953.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.677
+kh_bok_lhong,kh_bok_lhong/bg_73beea7e57.jpg,KEEP,ok,1,0.0,0.861
+kh_bok_lhong,kh_bok_lhong/bg_73ce94c1e1.jpg,REJECT,wrong_dish,41,0.002,0.0
+kh_bok_lhong,kh_bok_lhong/bg_73fa8776b0.jpg,KEEP,ok,5,0.001,0.715
+kh_bok_lhong,kh_bok_lhong/bg_745c255f75.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",6,0.0,0.771
+kh_bok_lhong,kh_bok_lhong/bg_74dcffb7db.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.0,0.754
+kh_bok_lhong,kh_bok_lhong/bg_75af6bd64d.jpg,KEEP,ok,6,0.0,0.823
+kh_bok_lhong,kh_bok_lhong/bg_75dca57a78.jpg,KEEP,ok,1,0.0,0.84
+kh_bok_lhong,kh_bok_lhong/bg_76ff56a80d.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_7709aa1876.jpg,KEEP,ok,6,0.0,0.776
+kh_bok_lhong,kh_bok_lhong/bg_790befb109.jpg,KEEP,ok,2,0.0,0.748
+kh_bok_lhong,kh_bok_lhong/bg_790f147a30.jpg,REJECT,wrong_dish,36,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_79874f44d4.jpg,KEEP,ok,1,0.0,0.66
+kh_bok_lhong,kh_bok_lhong/bg_7989b4ffad.jpg,KEEP,ok,1,0.0,0.749
+kh_bok_lhong,kh_bok_lhong/bg_7bb929c513.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.803
+kh_bok_lhong,kh_bok_lhong/bg_7c6d8c3ae8.jpg,REJECT,wrong_dish,53,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_7ee8fd2969.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_801421ff85.jpg,KEEP,ok,2,0.0,0.807
+kh_bok_lhong,kh_bok_lhong/bg_81f0592b32.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.001,0.746
+kh_bok_lhong,kh_bok_lhong/bg_824baf4cbd.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.0,0.707
+kh_bok_lhong,kh_bok_lhong/bg_8262883c97.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.0,0.638
+kh_bok_lhong,kh_bok_lhong/bg_827dd693db.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",7,0.0,0.675
+kh_bok_lhong,kh_bok_lhong/bg_82abe265cf.jpg,REJECT,wrong_dish,26,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_82e995f866.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_835bb484ee.jpg,REJECT,wrong_dish,60,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_84a91bfd7a.jpg,REJECT,not_dish,11,0.989,0.0
+kh_bok_lhong,kh_bok_lhong/bg_851af37f13.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",6,0.029,0.798
+kh_bok_lhong,kh_bok_lhong/bg_8590497e8c.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.766
+kh_bok_lhong,kh_bok_lhong/bg_86265af8cc.jpg,REJECT,wrong_dish,32,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_869f08f401.jpg,REJECT,not_dish,5,0.259,0.0
+kh_bok_lhong,kh_bok_lhong/bg_871f7f31ff.jpg,KEEP,ok,1,0.0,0.899
+kh_bok_lhong,kh_bok_lhong/bg_8958d270a8.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",7,0.001,0.711
+kh_bok_lhong,kh_bok_lhong/bg_8a0cb1ec09.jpg,KEEP,ok,1,0.0,0.841
+kh_bok_lhong,kh_bok_lhong/bg_8a9f48fb8a.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",2,0.0,0.758
+kh_bok_lhong,kh_bok_lhong/bg_8bec22c0ce.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.788
+kh_bok_lhong,kh_bok_lhong/bg_8c9ecd9052.jpg,KEEP,ok,1,0.0,0.641
+kh_bok_lhong,kh_bok_lhong/bg_8ccafe668e.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",3,0.0,0.687
+kh_bok_lhong,kh_bok_lhong/bg_8e20c7cc3c.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.759
+kh_bok_lhong,kh_bok_lhong/bg_8ea01fcdc6.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",3,0.0,0.768
+kh_bok_lhong,kh_bok_lhong/bg_90a629b723.jpg,KEEP,ok,3,0.0,0.808
+kh_bok_lhong,kh_bok_lhong/bg_90dc7adaaf.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.769
+kh_bok_lhong,kh_bok_lhong/bg_91e0537980.jpg,REJECT,wrong_dish,67,0.023,0.0
+kh_bok_lhong,kh_bok_lhong/bg_92546fedfc.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.0,0.556
+kh_bok_lhong,kh_bok_lhong/bg_937599f383.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.006,0.784
+kh_bok_lhong,kh_bok_lhong/bg_9433cfb23a.jpg,KEEP,ok,1,0.0,0.855
+kh_bok_lhong,kh_bok_lhong/bg_96008578ef.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",8,0.0,0.757
+kh_bok_lhong,kh_bok_lhong/bg_963f0bd967.jpg,KEEP,ok,8,0.0,0.772
+kh_bok_lhong,kh_bok_lhong/bg_9749568286.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9a2ff1a324.jpg,REJECT,wrong_dish,32,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9b146c33ec.jpg,REJECT,wrong_dish,43,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9b24ec67fc.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9b45aa725f.jpg,REJECT,wrong_dish,60,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9b497fe594.jpg,REJECT,wrong_dish,18,0.005,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9dde46c02b.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.089,0.7
+kh_bok_lhong,kh_bok_lhong/bg_9e6fc790e1.jpg,KEEP,ok,1,0.0,0.797
+kh_bok_lhong,kh_bok_lhong/bg_9e7b3266a2.jpg,REJECT,wrong_dish,16,0.004,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9f3548019a.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.001,0.771
+kh_bok_lhong,kh_bok_lhong/bg_9f497dbd36.jpg,REJECT,wrong_dish,12,0.06,0.0
+kh_bok_lhong,kh_bok_lhong/bg_9f50a9ad44.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.002,0.784
+kh_bok_lhong,kh_bok_lhong/bg_9f586e13bd.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",7,0.005,0.764
+kh_bok_lhong,kh_bok_lhong/bg_9f8c4e9768.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.545
+kh_bok_lhong,kh_bok_lhong/bg_a10eb47846.jpg,REJECT,wrong_dish,62,0.099,0.0
+kh_bok_lhong,kh_bok_lhong/bg_a18cbf93de.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.699
+kh_bok_lhong,kh_bok_lhong/bg_a4807f6870.jpg,REJECT,not_dish,48,0.922,0.0
+kh_bok_lhong,kh_bok_lhong/bg_a5ea55eede.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.136,0.769
+kh_bok_lhong,kh_bok_lhong/bg_a7cdb4d9d3.jpg,KEEP,ok,5,0.0,0.818
+kh_bok_lhong,kh_bok_lhong/bg_a89f169cfd.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.719
+kh_bok_lhong,kh_bok_lhong/bg_aaee46cd82.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ac7c681533.jpg,REJECT,wrong_dish,56,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ad21b413d7.jpg,REJECT,wrong_dish,53,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ad747413b2.jpg,REJECT,not_dish,66,0.437,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ad859a1ec8.jpg,REJECT,wrong_dish,40,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_adea2752db.jpg,REJECT,wrong_dish,57,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_af0f72c135.jpg,KEEP,ok,1,0.0,0.82
+kh_bok_lhong,kh_bok_lhong/bg_b31726fbca.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.614
+kh_bok_lhong,kh_bok_lhong/bg_b406f1b281.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.005,0.717
+kh_bok_lhong,kh_bok_lhong/bg_b481bc3f3c.jpg,REJECT,wrong_dish,43,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_b4f3fdc41f.jpg,REJECT,wrong_dish,43,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_b6c9b67a77.jpg,REJECT,wrong_dish,64,0.013,0.0
+kh_bok_lhong,kh_bok_lhong/bg_b9835c02e3.jpg,KEEP,ok,1,0.0,0.744
+kh_bok_lhong,kh_bok_lhong/bg_b9d0444151.jpg,REJECT,near_duplicate,4,0.0,0.98
+kh_bok_lhong,kh_bok_lhong/bg_bb01f0af59.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.0,0.748
+kh_bok_lhong,kh_bok_lhong/bg_bb19f714a0.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.744
+kh_bok_lhong,kh_bok_lhong/bg_bba8d055e8.jpg,REJECT,wrong_dish,21,0.244,0.0
+kh_bok_lhong,kh_bok_lhong/bg_bbae73bb6c.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_bca766de04.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_be025468cb.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",4,0.001,0.73
+kh_bok_lhong,kh_bok_lhong/bg_be473f8ab9.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.735
+kh_bok_lhong,kh_bok_lhong/bg_c0bec7565a.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.817
+kh_bok_lhong,kh_bok_lhong/bg_c163b93494.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.001,0.76
+kh_bok_lhong,kh_bok_lhong/bg_c1f2ef6229.jpg,KEEP,ok,2,0.0,0.75
+kh_bok_lhong,kh_bok_lhong/bg_c26906c5eb.jpg,REJECT,wrong_dish,21,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c31a2e1284.jpg,REJECT,wrong_dish,30,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c350ce1a6c.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c3942c2a0f.jpg,REJECT,wrong_dish,58,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c452d1505a.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c4b8725ffc.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.812
+kh_bok_lhong,kh_bok_lhong/bg_c57ab24e13.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.0,0.762
+kh_bok_lhong,kh_bok_lhong/bg_c7d77fb2d0.jpg,REJECT,wrong_dish,67,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c8062559c5.jpg,REJECT,wrong_dish,38,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c9d036c08f.jpg,REJECT,wrong_dish,40,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_c9f34b1787.jpg,REJECT,wrong_dish,28,0.017,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ca43c79c17.jpg,KEEP,ok,4,0.0,0.792
+kh_bok_lhong,kh_bok_lhong/bg_ca6a4f5add.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.74
+kh_bok_lhong,kh_bok_lhong/bg_cd21c7b160.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",10,0.007,0.732
+kh_bok_lhong,kh_bok_lhong/bg_cddbc9e7b2.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.012,0.67
+kh_bok_lhong,kh_bok_lhong/bg_ce264ef5e0.jpg,KEEP,ok,1,0.0,0.835
+kh_bok_lhong,kh_bok_lhong/bg_d032b6a236.jpg,KEEP,ok,1,0.0,0.924
+kh_bok_lhong,kh_bok_lhong/bg_d3042e27c2.jpg,REJECT,not_dish,67,0.987,0.0
+kh_bok_lhong,kh_bok_lhong/bg_d366e407e3.jpg,KEEP,ok,1,0.0,0.828
+kh_bok_lhong,kh_bok_lhong/bg_d380f26528.jpg,REJECT,not_dish,1,0.991,0.0
+kh_bok_lhong,kh_bok_lhong/bg_d425bfef29.jpg,KEEP,ok,1,0.0,0.821
+kh_bok_lhong,kh_bok_lhong/bg_d58ca100d6.jpg,KEEP,ok,2,0.0,0.797
+kh_bok_lhong,kh_bok_lhong/bg_d75d7d26bf.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_d7f485cec6.jpg,REJECT,wrong_dish,57,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_d9267b84ea.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",8,0.006,0.789
+kh_bok_lhong,kh_bok_lhong/bg_d9cc1bdb9a.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.003,0.646
+kh_bok_lhong,kh_bok_lhong/bg_db07478d7a.jpg,REJECT,not_dish,24,0.983,0.0
+kh_bok_lhong,kh_bok_lhong/bg_db89371dbd.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.021,0.626
+kh_bok_lhong,kh_bok_lhong/bg_dc1e2f3535.jpg,REJECT,wrong_dish,67,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_dc36e21246.jpg,KEEP,ok,2,0.0,0.843
+kh_bok_lhong,kh_bok_lhong/bg_dcb38fc1ec.jpg,REJECT,wrong_dish,63,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_dde2d35e57.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.072,0.754
+kh_bok_lhong,kh_bok_lhong/bg_de6773f37a.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.002,0.721
+kh_bok_lhong,kh_bok_lhong/bg_deab146a7f.jpg,REJECT,near_duplicate,1,0.0,0.941
+kh_bok_lhong,kh_bok_lhong/bg_def708b937.jpg,KEEP,ok,1,0.0,0.818
+kh_bok_lhong,kh_bok_lhong/bg_dfcf476de6.jpg,KEEP,ok,5,0.0,0.787
+kh_bok_lhong,kh_bok_lhong/bg_e077fbe838.jpg,KEEP,ok,2,0.0,0.818
+kh_bok_lhong,kh_bok_lhong/bg_e07d3ac231.jpg,REJECT,wrong_dish,57,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_e14d7edb1b.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",5,0.001,0.729
+kh_bok_lhong,kh_bok_lhong/bg_e3c6e709a6.jpg,REJECT,wrong_dish,31,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_e3f20e4d4f.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",1,0.0,0.77
+kh_bok_lhong,kh_bok_lhong/bg_e453d05dcf.jpg,KEEP,ok,3,0.0,0.811
+kh_bok_lhong,kh_bok_lhong/bg_e5b5c5c6ff.jpg,REJECT,wrong_dish,15,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_e8bd56f52e.jpg,KEEP,ok,1,0.0,0.917
+kh_bok_lhong,kh_bok_lhong/bg_e8c9dbfbe6.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.0,0.76
+kh_bok_lhong,kh_bok_lhong/bg_e8fd28262b.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.0,0.674
+kh_bok_lhong,kh_bok_lhong/bg_e9810574e6.jpg,REJECT,wrong_dish,14,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ea60ea578c.jpg,REJECT,wrong_dish,40,0.009,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ea878d325b.jpg,REJECT,near_duplicate,1,0.0,0.991
+kh_bok_lhong,kh_bok_lhong/bg_eae2627cf9.jpg,REJECT,wrong_dish,47,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_eb74addc0c.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.757
+kh_bok_lhong,kh_bok_lhong/bg_eb8933b33e.jpg,KEEP,ok,2,0.0,0.801
+kh_bok_lhong,kh_bok_lhong/bg_ed25c1eb16.jpg,REJECT,near_duplicate,1,0.0,0.952
+kh_bok_lhong,kh_bok_lhong/bg_ed98560ee7.jpg,REJECT,wrong_dish,12,0.038,0.0
+kh_bok_lhong,kh_bok_lhong/bg_f0e3bf2842.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.001,0.767
+kh_bok_lhong,kh_bok_lhong/bg_f3537b3775.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",3,0.0,0.772
+kh_bok_lhong,kh_bok_lhong/bg_f65c993828.jpg,REJECT,wrong_dish,35,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_f6cf7ed5fa.jpg,KEEP,ok,3,0.0,0.779
+kh_bok_lhong,kh_bok_lhong/bg_f771722823.jpg,REJECT,wrong_dish,41,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_f967c75317.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.24,0.662
+kh_bok_lhong,kh_bok_lhong/bg_f9c4fb5b87.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_fa4c49cecb.jpg,KEEP,ok,1,0.0,0.839
+kh_bok_lhong,kh_bok_lhong/bg_fb8602b3b7.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",4,0.0,0.73
+kh_bok_lhong,kh_bok_lhong/bg_fc4ab6878e.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.806
+kh_bok_lhong,kh_bok_lhong/bg_fcad7f69a3.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_fdd8f5e8cf.jpg,REJECT,not_dish,21,0.963,0.0
+kh_bok_lhong,kh_bok_lhong/bg_fde8aa0a01.jpg,REJECT,wrong_dish,25,0.003,0.0
+kh_bok_lhong,kh_bok_lhong/bg_fe3f787959.jpg,REJECT,wrong_dish,22,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/bg_fed92d1883.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_bok_lhong,kh_bok_lhong/bg_ffc9fc00f5.jpg,REJECT,wrong_dish,17,0.001,0.0
+kh_bok_lhong,kh_bok_lhong/ov_e5340325.jpg,KEEP,ok,1,0.0,0.877
+kh_borbor,kh_borbor/bg_0042097e82.jpg,REJECT,not_dish,60,1.0,0.0
+kh_borbor,kh_borbor/bg_037218aae8.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_03a76b82f6.jpg,REJECT,wrong_dish,46,0.0,0.0
+kh_borbor,kh_borbor/bg_03de84d899.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_04735adb42.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_04bb51639d.jpg,REJECT,wrong_dish,55,0.001,0.0
+kh_borbor,kh_borbor/bg_05e472ed0a.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.817
+kh_borbor,kh_borbor/bg_0655d3eef1.jpg,REJECT,wrong_dish,60,0.0,0.0
+kh_borbor,kh_borbor/bg_06e4b6bb10.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_076c0676a8.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_07bb82f76d.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_08245de82f.jpg,REJECT,not_dish,7,1.0,0.0
+kh_borbor,kh_borbor/bg_08e6e28313.jpg,KEEP,ok,3,0.0,0.835
+kh_borbor,kh_borbor/bg_09318e7580.jpg,KEEP,ok,8,0.0,0.78
+kh_borbor,kh_borbor/bg_0947260359.jpg,KEEP,ok,2,0.0,0.782
+kh_borbor,kh_borbor/bg_09c7982877.jpg,KEEP,ok,3,0.0,0.85
+kh_borbor,kh_borbor/bg_0a71c49054.jpg,KEEP,ok,5,0.0,0.788
+kh_borbor,kh_borbor/bg_0ad2107b8d.jpg,REJECT,wrong_dish,42,0.0,0.0
+kh_borbor,kh_borbor/bg_0af40cb2a7.jpg,REJECT,wrong_dish,41,0.114,0.0
+kh_borbor,kh_borbor/bg_0b461c49b0.jpg,REJECT,wrong_dish,21,0.024,0.0
+kh_borbor,kh_borbor/bg_0b66cf0cc2.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.734
+kh_borbor,kh_borbor/bg_0d6db1f3dc.jpg,REJECT,wrong_dish,38,0.0,0.0
+kh_borbor,kh_borbor/bg_0e5839ac6b.jpg,REJECT,wrong_dish,24,0.001,0.0
+kh_borbor,kh_borbor/bg_0fb0dc745c.jpg,KEEP,ok,7,0.0,0.751
+kh_borbor,kh_borbor/bg_109aab4f60.jpg,REJECT,wrong_dish,33,0.001,0.0
+kh_borbor,kh_borbor/bg_1403be323e.jpg,KEEP,ok,10,0.0,0.863
+kh_borbor,kh_borbor/bg_1427a1b3bc.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_14d04f0afd.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_153877011e.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_1548d3c252.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.819
+kh_borbor,kh_borbor/bg_15c4a5589d.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.763
+kh_borbor,kh_borbor/bg_16cebcd476.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_17d19d1daa.jpg,REJECT,wrong_dish,49,0.0,0.0
+kh_borbor,kh_borbor/bg_18185317c2.jpg,REJECT,not_dish,47,1.0,0.0
+kh_borbor,kh_borbor/bg_18acb49bb3.jpg,REJECT,not_dish,22,1.0,0.0
+kh_borbor,kh_borbor/bg_19b0b432fd.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.0,0.737
+kh_borbor,kh_borbor/bg_19d3046af2.jpg,KEEP,ok,1,0.0,0.787
+kh_borbor,kh_borbor/bg_19f2fcf54f.jpg,REJECT,not_dish,24,0.393,0.0
+kh_borbor,kh_borbor/bg_1a3408dea6.jpg,REJECT,wrong_dish,16,0.166,0.0
+kh_borbor,kh_borbor/bg_1b2d01954d.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_borbor,kh_borbor/bg_1be08310b9.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",6,0.02,0.761
+kh_borbor,kh_borbor/bg_1c1c33add7.jpg,KEEP,ok,2,0.0,0.837
+kh_borbor,kh_borbor/bg_1c5b6b8d15.jpg,REJECT,not_dish,16,0.549,0.0
+kh_borbor,kh_borbor/bg_1ccb0e95f9.jpg,KEEP,ok,1,0.0,0.842
+kh_borbor,kh_borbor/bg_1ceaafc053.jpg,REJECT,wrong_dish,32,0.001,0.0
+kh_borbor,kh_borbor/bg_1d24c50ec7.jpg,REJECT,near_duplicate,3,0.0,0.95
+kh_borbor,kh_borbor/bg_1d84bf5436.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_1d887e23ca.jpg,KEEP,ok,2,0.0,0.834
+kh_borbor,kh_borbor/bg_1efc49762b.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_20763787e6.jpg,REJECT,wrong_dish,26,0.0,0.0
+kh_borbor,kh_borbor/bg_20a4b74d9f.jpg,REJECT,wrong_dish,34,0.0,0.0
+kh_borbor,kh_borbor/bg_22375b0a7f.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.773
+kh_borbor,kh_borbor/bg_2262a3ad45.jpg,REJECT,not_dish,44,0.996,0.0
+kh_borbor,kh_borbor/bg_2339213b20.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.0,0.858
+kh_borbor,kh_borbor/bg_23e427bc0b.jpg,REJECT,not_dish,28,0.396,0.0
+kh_borbor,kh_borbor/bg_24d596559d.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.838
+kh_borbor,kh_borbor/bg_24fd656001.jpg,REJECT,wrong_dish,21,0.022,0.0
+kh_borbor,kh_borbor/bg_24fd6b3c23.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.806
+kh_borbor,kh_borbor/bg_250695824f.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_2514c1d170.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_260597ae7a.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_277d2aa7a2.jpg,REJECT,wrong_dish,25,0.0,0.0
+kh_borbor,kh_borbor/bg_27c71da164.jpg,REJECT,not_dish,2,0.428,0.0
+kh_borbor,kh_borbor/bg_27daf3fd26.jpg,KEEP,ok,8,0.0,0.829
+kh_borbor,kh_borbor/bg_2813824d17.jpg,KEEP,ok,1,0.0,0.786
+kh_borbor,kh_borbor/bg_282d84bee1.jpg,KEEP,ok,10,0.0,0.66
+kh_borbor,kh_borbor/bg_297b872463.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_2b3e8414fa.jpg,REJECT,wrong_dish,35,0.0,0.0
+kh_borbor,kh_borbor/bg_2d0165d3aa.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_borbor,kh_borbor/bg_2dd7aa9a73.jpg,REJECT,not_dish,14,0.434,0.0
+kh_borbor,kh_borbor/bg_2e75f51278.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.82
+kh_borbor,kh_borbor/bg_2fba44ad21.jpg,REJECT,wrong_dish,30,0.0,0.0
+kh_borbor,kh_borbor/bg_30b6f749db.jpg,KEEP,ok,6,0.0,0.839
+kh_borbor,kh_borbor/bg_3218004c86.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.148,0.637
+kh_borbor,kh_borbor/bg_332e21da45.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.754
+kh_borbor,kh_borbor/bg_33d7548f58.jpg,REJECT,wrong_dish,44,0.059,0.0
+kh_borbor,kh_borbor/bg_343aa3e844.jpg,REJECT,not_dish,36,1.0,0.0
+kh_borbor,kh_borbor/bg_35fdfd7c45.jpg,KEEP,ok,8,0.0,0.822
+kh_borbor,kh_borbor/bg_3613a02947.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.793
+kh_borbor,kh_borbor/bg_363444fed5.jpg,REJECT,wrong_dish,64,0.0,0.0
+kh_borbor,kh_borbor/bg_365541aae9.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_377921de1b.jpg,REJECT,wrong_dish,54,0.0,0.0
+kh_borbor,kh_borbor/bg_3824219475.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_borbor,kh_borbor/bg_38369ce660.jpg,REJECT,wrong_dish,12,0.002,0.0
+kh_borbor,kh_borbor/bg_383e7d20b5.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.713
+kh_borbor,kh_borbor/bg_38e47cbadf.jpg,REJECT,wrong_dish,46,0.0,0.0
+kh_borbor,kh_borbor/bg_3a442a7f11.jpg,KEEP,ok,1,0.0,0.819
+kh_borbor,kh_borbor/bg_3a7cbd595c.jpg,REJECT,wrong_dish,41,0.0,0.0
+kh_borbor,kh_borbor/bg_3bf9fe3b7b.jpg,REJECT,not_dish,44,0.987,0.0
+kh_borbor,kh_borbor/bg_3bfb01d504.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",3,0.0,0.79
+kh_borbor,kh_borbor/bg_3e89d801c1.jpg,REJECT,not_dish,12,1.0,0.0
+kh_borbor,kh_borbor/bg_3ea38161e8.jpg,REJECT,not_dish,56,0.316,0.0
+kh_borbor,kh_borbor/bg_3f836f6118.jpg,REJECT,not_dish,16,1.0,0.0
+kh_borbor,kh_borbor/bg_403b05c6be.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_40493858da.jpg,KEEP,ok,3,0.0,0.802
+kh_borbor,kh_borbor/bg_4087eb21d8.jpg,REJECT,wrong_dish,62,0.0,0.0
+kh_borbor,kh_borbor/bg_41809ef4c8.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_41c694646f.jpg,REJECT,not_dish,30,0.505,0.0
+kh_borbor,kh_borbor/bg_422b3b1661.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.002,0.761
+kh_borbor,kh_borbor/bg_4262806192.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_borbor,kh_borbor/bg_42761927c3.jpg,REJECT,wrong_dish,39,0.0,0.0
+kh_borbor,kh_borbor/bg_432b6469d0.jpg,REJECT,wrong_dish,28,0.0,0.0
+kh_borbor,kh_borbor/bg_4379c695e2.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_borbor,kh_borbor/bg_44187263d7.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.799
+kh_borbor,kh_borbor/bg_44233707e7.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_4450f43e30.jpg,KEEP,ok,1,0.0,0.804
+kh_borbor,kh_borbor/bg_44f55be3c5.jpg,REJECT,wrong_dish,53,0.0,0.0
+kh_borbor,kh_borbor/bg_463efa5b5e.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_4677e629f1.jpg,KEEP,ok,5,0.0,0.8
+kh_borbor,kh_borbor/bg_4740272f91.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_47a19dcbbc.jpg,REJECT,wrong_dish,49,0.0,0.0
+kh_borbor,kh_borbor/bg_48eb04018d.jpg,REJECT,wrong_dish,49,0.0,0.0
+kh_borbor,kh_borbor/bg_48fae2d77b.jpg,REJECT,wrong_dish,34,0.0,0.0
+kh_borbor,kh_borbor/bg_492266b0d3.jpg,REJECT,wrong_dish,12,0.012,0.0
+kh_borbor,kh_borbor/bg_49b011c583.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_49d25ce269.jpg,KEEP,ok,2,0.0,0.802
+kh_borbor,kh_borbor/bg_4a60afeda5.jpg,REJECT,wrong_dish,31,0.002,0.0
+kh_borbor,kh_borbor/bg_4aa87d986e.jpg,REJECT,not_dish,44,0.977,0.0
+kh_borbor,kh_borbor/bg_4aaf074918.jpg,KEEP,ok,1,0.0,0.803
+kh_borbor,kh_borbor/bg_4ac6137a92.jpg,KEEP,ok,1,0.0,0.887
+kh_borbor,kh_borbor/bg_4acea6d1f5.jpg,REJECT,wrong_dish,32,0.0,0.0
+kh_borbor,kh_borbor/bg_4b2aa6a722.jpg,REJECT,not_dish,43,0.99,0.0
+kh_borbor,kh_borbor/bg_4bb1f379ec.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_4ca1e0939c.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.855
+kh_borbor,kh_borbor/bg_4d31bc4664.jpg,REJECT,near_duplicate,1,0.0,0.952
+kh_borbor,kh_borbor/bg_4dfa817972.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.916
+kh_borbor,kh_borbor/bg_5015e7908d.jpg,KEEP,ok,6,0.0,0.891
+kh_borbor,kh_borbor/bg_516ad6f976.jpg,REJECT,wrong_dish,24,0.0,0.0
+kh_borbor,kh_borbor/bg_52306972df.jpg,REJECT,wrong_dish,49,0.003,0.0
+kh_borbor,kh_borbor/bg_52313e484a.jpg,KEEP,ok,1,0.0,0.824
+kh_borbor,kh_borbor/bg_535197b6ff.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_537d8a59a0.jpg,KEEP,ok,1,0.0,0.799
+kh_borbor,kh_borbor/bg_53eff67d04.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.0,0.824
+kh_borbor,kh_borbor/bg_53f72bed2c.jpg,REJECT,wrong_dish,12,0.002,0.0
+kh_borbor,kh_borbor/bg_5434d8f0c1.jpg,KEEP,ok,4,0.0,0.777
+kh_borbor,kh_borbor/bg_5584871beb.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_56424d4c2a.jpg,REJECT,wrong_dish,16,0.002,0.0
+kh_borbor,kh_borbor/bg_56793cebfb.jpg,REJECT,wrong_dish,50,0.0,0.0
+kh_borbor,kh_borbor/bg_5743d978e7.jpg,REJECT,not_dish,40,0.874,0.0
+kh_borbor,kh_borbor/bg_57bad0a804.jpg,KEEP,ok,4,0.0,0.801
+kh_borbor,kh_borbor/bg_59d8cca0e9.jpg,REJECT,wrong_dish,31,0.0,0.0
+kh_borbor,kh_borbor/bg_5a17263d8e.jpg,KEEP,ok,1,0.0,0.861
+kh_borbor,kh_borbor/bg_5a36102afc.jpg,REJECT,not_dish,38,0.999,0.0
+kh_borbor,kh_borbor/bg_5a3c9e7b84.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_5a9258137e.jpg,KEEP,ok,5,0.0,0.806
+kh_borbor,kh_borbor/bg_5ac8bcf9a9.jpg,REJECT,wrong_dish,34,0.003,0.0
+kh_borbor,kh_borbor/bg_5c6dd7e7ba.jpg,REJECT,wrong_dish,51,0.012,0.0
+kh_borbor,kh_borbor/bg_5ef67fc645.jpg,REJECT,wrong_dish,56,0.0,0.0
+kh_borbor,kh_borbor/bg_5f006ffd34.jpg,REJECT,wrong_dish,34,0.0,0.0
+kh_borbor,kh_borbor/bg_5f4c58dc70.jpg,KEEP,ok,1,0.0,0.802
+kh_borbor,kh_borbor/bg_5f58650bf7.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_borbor,kh_borbor/bg_5ff05e5dc3.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_601183d227.jpg,REJECT,wrong_dish,36,0.007,0.0
+kh_borbor,kh_borbor/bg_605c0b97de.jpg,REJECT,wrong_dish,39,0.0,0.0
+kh_borbor,kh_borbor/bg_6076400ec7.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.0,0.795
+kh_borbor,kh_borbor/bg_621c050aa5.jpg,REJECT,not_dish,1,0.61,0.0
+kh_borbor,kh_borbor/bg_621d66cec4.jpg,REJECT,wrong_dish,36,0.0,0.0
+kh_borbor,kh_borbor/bg_62f6ccd08c.jpg,REJECT,wrong_dish,23,0.001,0.0
+kh_borbor,kh_borbor/bg_6437983bea.jpg,REJECT,wrong_dish,46,0.0,0.0
+kh_borbor,kh_borbor/bg_649a425f35.jpg,KEEP,ok,4,0.0,0.867
+kh_borbor,kh_borbor/bg_6508a5ea62.jpg,KEEP,ok,6,0.0,0.728
+kh_borbor,kh_borbor/bg_6580f4e485.jpg,KEEP,ok,1,0.0,0.811
+kh_borbor,kh_borbor/bg_6625acd219.jpg,KEEP,ok,2,0.0,0.877
+kh_borbor,kh_borbor/bg_662b8a33b8.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.888
+kh_borbor,kh_borbor/bg_67bc11a35f.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_68de5bb8ce.jpg,REJECT,wrong_dish,39,0.005,0.0
+kh_borbor,kh_borbor/bg_68fecfdb7b.jpg,KEEP,ok,2,0.0,0.851
+kh_borbor,kh_borbor/bg_6964937795.jpg,KEEP,ok,8,0.0,0.843
+kh_borbor,kh_borbor/bg_698a15c1f1.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_6a2df9f53c.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.004,0.843
+kh_borbor,kh_borbor/bg_6b95eb42eb.jpg,REJECT,wrong_dish,16,0.046,0.0
+kh_borbor,kh_borbor/bg_6b9d8a9abe.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_6bfc8114e8.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",8,0.013,0.81
+kh_borbor,kh_borbor/bg_6c33c34e32.jpg,REJECT,wrong_dish,52,0.008,0.0
+kh_borbor,kh_borbor/bg_6ce1dc84f2.jpg,KEEP,ok,4,0.0,0.83
+kh_borbor,kh_borbor/bg_6ce42f3227.jpg,KEEP,ok,4,0.0,0.844
+kh_borbor,kh_borbor/bg_6e8419d4f7.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",6,0.001,0.792
+kh_borbor,kh_borbor/bg_6e89d584db.jpg,REJECT,wrong_dish,24,0.02,0.0
+kh_borbor,kh_borbor/bg_6ef7f673aa.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_6f741d3ca3.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_6fc4db7a96.jpg,KEEP,ok,4,0.0,0.797
+kh_borbor,kh_borbor/bg_709d1312a1.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_borbor,kh_borbor/bg_7203e4ed8b.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.784
+kh_borbor,kh_borbor/bg_73f1f78266.jpg,REJECT,not_dish,17,1.0,0.0
+kh_borbor,kh_borbor/bg_7461121b8d.jpg,REJECT,not_dish,57,0.711,0.0
+kh_borbor,kh_borbor/bg_74e6db08db.jpg,REJECT,wrong_dish,40,0.0,0.0
+kh_borbor,kh_borbor/bg_759ecec810.jpg,KEEP,ok,8,0.0,0.78
+kh_borbor,kh_borbor/bg_75a5bb1f63.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_768c07e400.jpg,KEEP,ok,6,0.0,0.874
+kh_borbor,kh_borbor/bg_773f6d40be.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.795
+kh_borbor,kh_borbor/bg_780f0c733f.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.839
+kh_borbor,kh_borbor/bg_78f6793a6d.jpg,REJECT,not_dish,1,0.394,0.0
+kh_borbor,kh_borbor/bg_7911279a8c.jpg,KEEP,ok,4,0.0,0.718
+kh_borbor,kh_borbor/bg_79dae24809.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",5,0.0,0.789
+kh_borbor,kh_borbor/bg_7a5ebf8599.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.837
+kh_borbor,kh_borbor/bg_7b992a9296.jpg,REJECT,wrong_dish,33,0.0,0.0
+kh_borbor,kh_borbor/bg_7bdf362ee0.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",1,0.0,0.762
+kh_borbor,kh_borbor/bg_7c5c782bbb.jpg,REJECT,wrong_dish,25,0.017,0.0
+kh_borbor,kh_borbor/bg_7d45c42606.jpg,REJECT,not_dish,22,1.0,0.0
+kh_borbor,kh_borbor/bg_7e27330ee3.jpg,REJECT,wrong_dish,43,0.011,0.0
+kh_borbor,kh_borbor/bg_7ec3c3bdb6.jpg,REJECT,not_dish,60,1.0,0.0
+kh_borbor,kh_borbor/bg_7fa938662f.jpg,REJECT,not_dish,30,0.989,0.0
+kh_borbor,kh_borbor/bg_7fbffcfc1d.jpg,REJECT,not_dish,19,1.0,0.0
+kh_borbor,kh_borbor/bg_80122c5dc2.jpg,REJECT,wrong_dish,55,0.096,0.0
+kh_borbor,kh_borbor/bg_805e3919d5.jpg,KEEP,ok,2,0.0,0.843
+kh_borbor,kh_borbor/bg_806f2dcdc9.jpg,KEEP,ok,1,0.0,0.842
+kh_borbor,kh_borbor/bg_808b81cedd.jpg,KEEP,ok,10,0.0,0.827
+kh_borbor,kh_borbor/bg_80d88ccaa7.jpg,REJECT,wrong_dish,38,0.216,0.0
+kh_borbor,kh_borbor/bg_81e5f8c1f9.jpg,REJECT,not_dish,23,0.961,0.0
+kh_borbor,kh_borbor/bg_81f2ab714f.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_borbor,kh_borbor/bg_8387899c25.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_8392b3efe4.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",7,0.0,0.809
+kh_borbor,kh_borbor/bg_8397010862.jpg,KEEP,ok,7,0.001,0.887
+kh_borbor,kh_borbor/bg_83c0e1277d.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_84200f1953.jpg,REJECT,wrong_dish,41,0.245,0.0
+kh_borbor,kh_borbor/bg_851275a9f9.jpg,REJECT,wrong_dish,39,0.0,0.0
+kh_borbor,kh_borbor/bg_8646a4c310.jpg,KEEP,ok,4,0.0,0.841
+kh_borbor,kh_borbor/bg_8665966915.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_86c91faf26.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_877719c598.jpg,KEEP,ok,1,0.0,0.863
+kh_borbor,kh_borbor/bg_88c1a6b16c.jpg,REJECT,wrong_dish,24,0.0,0.0
+kh_borbor,kh_borbor/bg_8ba8c20df6.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_borbor,kh_borbor/bg_8bc373f22a.jpg,REJECT,wrong_dish,21,0.0,0.0
+kh_borbor,kh_borbor/bg_8c566343e3.jpg,REJECT,wrong_dish,24,0.0,0.0
+kh_borbor,kh_borbor/bg_8d5999dc10.jpg,REJECT,wrong_dish,16,0.002,0.0
+kh_borbor,kh_borbor/bg_8da1b1f899.jpg,REJECT,wrong_dish,34,0.0,0.0
+kh_borbor,kh_borbor/bg_8e97d94ee8.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_8eb1bc7fc0.jpg,KEEP,ok,4,0.0,0.841
+kh_borbor,kh_borbor/bg_8eedc35a1b.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_borbor,kh_borbor/bg_9031c46824.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_borbor,kh_borbor/bg_905a035be8.jpg,KEEP,ok,1,0.0,0.888
+kh_borbor,kh_borbor/bg_91988a89cf.jpg,KEEP,ok,1,0.0,0.791
+kh_borbor,kh_borbor/bg_91df95e503.jpg,KEEP,ok,2,0.0,0.877
+kh_borbor,kh_borbor/bg_92001f5b02.jpg,REJECT,wrong_dish,26,0.0,0.0
+kh_borbor,kh_borbor/bg_92d1b3d0aa.jpg,REJECT,wrong_dish,38,0.0,0.0
+kh_borbor,kh_borbor/bg_92e795e56d.jpg,KEEP,ok,2,0.0,0.877
+kh_borbor,kh_borbor/bg_93273a53f1.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.736
+kh_borbor,kh_borbor/bg_94525e81cc.jpg,KEEP,ok,7,0.0,0.765
+kh_borbor,kh_borbor/bg_945c44a35d.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",3,0.01,0.71
+kh_borbor,kh_borbor/bg_946d28f742.jpg,REJECT,wrong_dish,36,0.107,0.0
+kh_borbor,kh_borbor/bg_95a08eafb6.jpg,REJECT,not_dish,6,0.999,0.0
+kh_borbor,kh_borbor/bg_95d55da88d.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_9603c94ccb.jpg,REJECT,wrong_dish,17,0.0,0.0
+kh_borbor,kh_borbor/bg_96383bfa17.jpg,REJECT,wrong_dish,30,0.0,0.0
+kh_borbor,kh_borbor/bg_96f7a0b521.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_976839396b.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_979e847679.jpg,REJECT,not_dish,12,0.998,0.0
+kh_borbor,kh_borbor/bg_97bdf57541.jpg,REJECT,not_dish,8,1.0,0.0
+kh_borbor,kh_borbor/bg_97c1262031.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_borbor,kh_borbor/bg_99546bbcfd.jpg,REJECT,wrong_dish,25,0.006,0.0
+kh_borbor,kh_borbor/bg_998adde3fa.jpg,KEEP,ok,1,0.0,0.783
+kh_borbor,kh_borbor/bg_9994871981.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.0,0.776
+kh_borbor,kh_borbor/bg_99951c510c.jpg,KEEP,ok,1,0.0,0.772
+kh_borbor,kh_borbor/bg_9acdaee0cc.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_9b73a37e9d.jpg,REJECT,wrong_dish,59,0.0,0.0
+kh_borbor,kh_borbor/bg_9b7c6fa96e.jpg,REJECT,wrong_dish,19,0.006,0.0
+kh_borbor,kh_borbor/bg_9bb2cc25ab.jpg,REJECT,not_dish,64,1.0,0.0
+kh_borbor,kh_borbor/bg_9c2bce2181.jpg,REJECT,not_dish,1,0.996,0.0
+kh_borbor,kh_borbor/bg_9cbd9b2809.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.012,0.757
+kh_borbor,kh_borbor/bg_9ccf11fa96.jpg,KEEP,ok,1,0.0,0.787
+kh_borbor,kh_borbor/bg_9ddadb1c49.jpg,REJECT,wrong_dish,27,0.0,0.0
+kh_borbor,kh_borbor/bg_9edff8c0f2.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.671
+kh_borbor,kh_borbor/bg_9f0d747d9a.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_a028894c6f.jpg,KEEP,ok,2,0.0,0.864
+kh_borbor,kh_borbor/bg_a02feff5d5.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.002,0.802
+kh_borbor,kh_borbor/bg_a03c22a766.jpg,REJECT,not_dish,16,0.998,0.0
+kh_borbor,kh_borbor/bg_a0b19d4739.jpg,REJECT,by eye: drawing or render,1,0.01,0.755
+kh_borbor,kh_borbor/bg_a0c6b3915e.jpg,KEEP,ok,3,0.0,0.812
+kh_borbor,kh_borbor/bg_a0dfbcb1d2.jpg,REJECT,wrong_dish,46,0.215,0.0
+kh_borbor,kh_borbor/bg_a34c6d0ce1.jpg,REJECT,not_dish,5,1.0,0.0
+kh_borbor,kh_borbor/bg_a4c2e400ba.jpg,REJECT,wrong_dish,59,0.0,0.0
+kh_borbor,kh_borbor/bg_a4fc85a28d.jpg,REJECT,wrong_dish,54,0.014,0.0
+kh_borbor,kh_borbor/bg_a55adfcad2.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_a5c365a1c4.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_a6a372f136.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.0,0.745
+kh_borbor,kh_borbor/bg_aa7bb2c730.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_acc9b2360d.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_borbor,kh_borbor/bg_accb691021.jpg,REJECT,wrong_dish,43,0.0,0.0
+kh_borbor,kh_borbor/bg_ad2bb66c28.jpg,REJECT,wrong_dish,33,0.001,0.0
+kh_borbor,kh_borbor/bg_ada59fa3a3.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.84
+kh_borbor,kh_borbor/bg_ae0012c739.jpg,KEEP,ok,1,0.0,0.844
+kh_borbor,kh_borbor/bg_af58e06177.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_borbor,kh_borbor/bg_afd6156893.jpg,REJECT,wrong_dish,21,0.0,0.0
+kh_borbor,kh_borbor/bg_afe8cf7464.jpg,REJECT,not_dish,25,0.899,0.0
+kh_borbor,kh_borbor/bg_b08f9ec2ae.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.721
+kh_borbor,kh_borbor/bg_b0a9ab187f.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_b1cd0b09fc.jpg,KEEP,ok,2,0.0,0.79
+kh_borbor,kh_borbor/bg_b1ce3fc101.jpg,REJECT,not_dish,25,0.894,0.0
+kh_borbor,kh_borbor/bg_b5e421b821.jpg,KEEP,ok,1,0.0,0.875
+kh_borbor,kh_borbor/bg_b6b85c1747.jpg,KEEP,ok,1,0.0,0.667
+kh_borbor,kh_borbor/bg_b6d6a15652.jpg,REJECT,wrong_dish,29,0.007,0.0
+kh_borbor,kh_borbor/bg_b73a12e4e5.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_b90a8beddd.jpg,REJECT,not_dish,30,1.0,0.0
+kh_borbor,kh_borbor/bg_b96420b51d.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_b9ae7549e3.jpg,REJECT,wrong_dish,41,0.057,0.0
+kh_borbor,kh_borbor/bg_ba000b99ca.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_ba3530c83b.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_borbor,kh_borbor/bg_bb0135e5b6.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",4,0.002,0.481
+kh_borbor,kh_borbor/bg_bba68091e5.jpg,REJECT,wrong_dish,39,0.0,0.0
+kh_borbor,kh_borbor/bg_bf28d20d58.jpg,REJECT,wrong_dish,39,0.044,0.0
+kh_borbor,kh_borbor/bg_c2b3a87f16.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_c2e6fdaf0f.jpg,REJECT,not_dish,17,1.0,0.0
+kh_borbor,kh_borbor/bg_c45fa63646.jpg,REJECT,wrong_dish,45,0.001,0.0
+kh_borbor,kh_borbor/bg_c46953b35b.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_borbor,kh_borbor/bg_c4ec9ca8fe.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_c4efa96107.jpg,REJECT,wrong_dish,25,0.0,0.0
+kh_borbor,kh_borbor/bg_c61f3ba111.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",7,0.0,0.881
+kh_borbor,kh_borbor/bg_c7e46fb873.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",5,0.0,0.847
+kh_borbor,kh_borbor/bg_c8ccd10cd3.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.016,0.458
+kh_borbor,kh_borbor/bg_c9bee3d577.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.021,0.694
+kh_borbor,kh_borbor/bg_ca1b1dbbd6.jpg,REJECT,wrong_dish,28,0.008,0.0
+kh_borbor,kh_borbor/bg_ca90d2fd9a.jpg,REJECT,wrong_dish,63,0.0,0.0
+kh_borbor,kh_borbor/bg_caed91d8de.jpg,REJECT,wrong_dish,61,0.0,0.0
+kh_borbor,kh_borbor/bg_cbcea8eaa3.jpg,KEEP,ok,3,0.0,0.784
+kh_borbor,kh_borbor/bg_cc376ae7fa.jpg,REJECT,not_dish,26,1.0,0.0
+kh_borbor,kh_borbor/bg_cd54172019.jpg,REJECT,not_dish,16,0.998,0.0
+kh_borbor,kh_borbor/bg_cd8f6a91f6.jpg,REJECT,wrong_dish,52,0.0,0.0
+kh_borbor,kh_borbor/bg_cdd90fdfa9.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_cde4f52b7a.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.82
+kh_borbor,kh_borbor/bg_ce108a88c4.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.828
+kh_borbor,kh_borbor/bg_ceda902e2c.jpg,REJECT,near_duplicate,1,0.0,0.931
+kh_borbor,kh_borbor/bg_d104691b0e.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",3,0.0,0.673
+kh_borbor,kh_borbor/bg_d1510d5743.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_borbor,kh_borbor/bg_d16aed475e.jpg,REJECT,wrong_dish,49,0.0,0.0
+kh_borbor,kh_borbor/bg_d1b592750d.jpg,REJECT,wrong_dish,40,0.003,0.0
+kh_borbor,kh_borbor/bg_d1fb5f6598.jpg,REJECT,wrong_dish,50,0.0,0.0
+kh_borbor,kh_borbor/bg_d42fed8380.jpg,REJECT,wrong_dish,16,0.003,0.0
+kh_borbor,kh_borbor/bg_d49a41a965.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",9,0.0,0.825
+kh_borbor,kh_borbor/bg_d5423e4922.jpg,KEEP,ok,2,0.0,0.871
+kh_borbor,kh_borbor/bg_d649f18f27.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_d6902fb6bf.jpg,REJECT,not_dish,15,0.97,0.0
+kh_borbor,kh_borbor/bg_d6e1fbf093.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_d7442fd6d8.jpg,REJECT,not_dish,22,1.0,0.0
+kh_borbor,kh_borbor/bg_d7541fc11d.jpg,REJECT,wrong_dish,41,0.002,0.0
+kh_borbor,kh_borbor/bg_d8a23d9c13.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",10,0.0,0.836
+kh_borbor,kh_borbor/bg_d9253b7576.jpg,KEEP,ok,3,0.0,0.791
+kh_borbor,kh_borbor/bg_d94af9ad85.jpg,REJECT,wrong_dish,63,0.001,0.0
+kh_borbor,kh_borbor/bg_d94f77462d.jpg,REJECT,wrong_dish,52,0.006,0.0
+kh_borbor,kh_borbor/bg_d96859df9f.jpg,REJECT,not_dish,32,0.996,0.0
+kh_borbor,kh_borbor/bg_d9c800949a.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.743
+kh_borbor,kh_borbor/bg_da34d7f203.jpg,KEEP,ok,1,0.0,0.777
+kh_borbor,kh_borbor/bg_da970eed1a.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_db00554e74.jpg,REJECT,not_dish,48,0.983,0.0
+kh_borbor,kh_borbor/bg_db10a22b4a.jpg,REJECT,wrong_dish,66,0.03,0.0
+kh_borbor,kh_borbor/bg_dbf3eef9d4.jpg,KEEP,ok,1,0.0,0.844
+kh_borbor,kh_borbor/bg_dc4eacdd47.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.859
+kh_borbor,kh_borbor/bg_dceff7fdd6.jpg,REJECT,wrong_dish,48,0.087,0.0
+kh_borbor,kh_borbor/bg_dd6f9cde23.jpg,KEEP,ok,1,0.0,0.763
+kh_borbor,kh_borbor/bg_dda7f32498.jpg,REJECT,wrong_dish,17,0.0,0.0
+kh_borbor,kh_borbor/bg_debab28f2c.jpg,REJECT,not_dish,39,0.347,0.0
+kh_borbor,kh_borbor/bg_dfe3f1edda.jpg,REJECT,not_dish,44,0.998,0.0
+kh_borbor,kh_borbor/bg_e0e6646494.jpg,KEEP,ok,1,0.0,0.798
+kh_borbor,kh_borbor/bg_e1eba0bf1a.jpg,REJECT,wrong_dish,53,0.0,0.0
+kh_borbor,kh_borbor/bg_e24f2351ec.jpg,REJECT,not_dish,19,1.0,0.0
+kh_borbor,kh_borbor/bg_e3396e4f43.jpg,REJECT,not_dish,36,1.0,0.0
+kh_borbor,kh_borbor/bg_e462cf5ead.jpg,REJECT,wrong_dish,19,0.003,0.0
+kh_borbor,kh_borbor/bg_e58647e60a.jpg,REJECT,not_dish,9,0.38,0.0
+kh_borbor,kh_borbor/bg_e59ea97471.jpg,REJECT,wrong_dish,16,0.025,0.0
+kh_borbor,kh_borbor/bg_e7af02a874.jpg,REJECT,wrong_dish,17,0.0,0.0
+kh_borbor,kh_borbor/bg_e7d842ae5b.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.841
+kh_borbor,kh_borbor/bg_e9215dfe7a.jpg,REJECT,near_duplicate,2,0.0,0.931
+kh_borbor,kh_borbor/bg_e94b09143f.jpg,REJECT,wrong_dish,54,0.0,0.0
+kh_borbor,kh_borbor/bg_e97f60136b.jpg,REJECT,wrong_dish,17,0.001,0.0
+kh_borbor,kh_borbor/bg_e99aa27b14.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",2,0.0,0.771
+kh_borbor,kh_borbor/bg_ea39087a9c.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.181,0.618
+kh_borbor,kh_borbor/bg_ea907f5d7a.jpg,REJECT,wrong_dish,34,0.017,0.0
+kh_borbor,kh_borbor/bg_eb5abb0c40.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.841
+kh_borbor,kh_borbor/bg_ec47e5d992.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_borbor,kh_borbor/bg_ecb6ffd9fd.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",8,0.0,0.743
+kh_borbor,kh_borbor/bg_ed15935efe.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.832
+kh_borbor,kh_borbor/bg_ed3e6c96eb.jpg,REJECT,not_dish,34,0.311,0.0
+kh_borbor,kh_borbor/bg_ed9710b51e.jpg,REJECT,wrong_dish,57,0.0,0.0
+kh_borbor,kh_borbor/bg_ef28474d05.jpg,REJECT,wrong_dish,32,0.011,0.0
+kh_borbor,kh_borbor/bg_ef4899ec3c.jpg,REJECT,not_dish,5,1.0,0.0
+kh_borbor,kh_borbor/bg_ef4e16914a.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",5,0.0,0.781
+kh_borbor,kh_borbor/bg_f11704c178.jpg,KEEP,ok,3,0.0,0.801
+kh_borbor,kh_borbor/bg_f1338ef991.jpg,REJECT,wrong_dish,24,0.0,0.0
+kh_borbor,kh_borbor/bg_f156f4fc40.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.0,0.821
+kh_borbor,kh_borbor/bg_f1f3e50945.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_borbor,kh_borbor/bg_f202cbbee7.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_f3002b24cb.jpg,KEEP,ok,1,0.0,0.805
+kh_borbor,kh_borbor/bg_f301f4f8ac.jpg,REJECT,not_dish,8,0.988,0.0
+kh_borbor,kh_borbor/bg_f44195fe08.jpg,KEEP,ok,1,0.0,0.831
+kh_borbor,kh_borbor/bg_f47f708062.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.756
+kh_borbor,kh_borbor/bg_f542255b12.jpg,REJECT,wrong_dish,17,0.0,0.0
+kh_borbor,kh_borbor/bg_f59973fb9c.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_borbor,kh_borbor/bg_f5a90b3126.jpg,KEEP,ok,1,0.0,0.805
+kh_borbor,kh_borbor/bg_f628fd6edb.jpg,REJECT,wrong_dish,22,0.0,0.0
+kh_borbor,kh_borbor/bg_f7283522e2.jpg,REJECT,wrong_dish,54,0.0,0.0
+kh_borbor,kh_borbor/bg_f74d8a5e1b.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_borbor,kh_borbor/bg_f7852577e7.jpg,REJECT,not_dish,17,0.926,0.0
+kh_borbor,kh_borbor/bg_f7c43714f6.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.744
+kh_borbor,kh_borbor/bg_f9e8d0b921.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.0,0.821
+kh_borbor,kh_borbor/bg_fa028cc235.jpg,REJECT,wrong_dish,32,0.001,0.0
+kh_borbor,kh_borbor/bg_fa7b7bd3df.jpg,KEEP,ok,6,0.0,0.791
+kh_borbor,kh_borbor/bg_fab61211bb.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_borbor,kh_borbor/bg_fb87b32af7.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_borbor,kh_borbor/bg_fbed9a4943.jpg,KEEP,ok,1,0.0,0.82
+kh_borbor,kh_borbor/bg_fd42ce4cfa.jpg,KEEP,ok,4,0.0,0.716
+kh_borbor,kh_borbor/bg_fd5a57cd60.jpg,KEEP,ok,1,0.0,0.836
+kh_borbor,kh_borbor/bg_ffe7086166.jpg,REJECT,wrong_dish,50,0.0,0.0
+kh_borbor,kh_borbor/bg_fffa821c3e.jpg,KEEP,ok,1,0.0,0.883
+kh_kuy_teav,kh_kuy_teav/bg_0115984c8c.jpg,REJECT,by eye: drawing or render,2,0.11,0.88
+kh_kuy_teav,kh_kuy_teav/bg_05fbdcb0a8.jpg,REJECT,by eye: drawing or render,2,0.011,0.722
+kh_kuy_teav,kh_kuy_teav/bg_065114ae77.jpg,REJECT,wrong_dish,20,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_07884a48cb.jpg,REJECT,by eye: drawing or render,3,0.194,0.894
+kh_kuy_teav,kh_kuy_teav/bg_086ab8703e.jpg,KEEP,ok,2,0.0,0.919
+kh_kuy_teav,kh_kuy_teav/bg_0a1c1306a0.jpg,REJECT,wrong_dish,14,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_0b72761652.jpg,REJECT,by eye: drawing or render,1,0.085,0.864
+kh_kuy_teav,kh_kuy_teav/bg_0e1e5b6830.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.639
+kh_kuy_teav,kh_kuy_teav/bg_108ded26a2.jpg,REJECT,not_dish,1,0.625,0.0
+kh_kuy_teav,kh_kuy_teav/bg_108ee491ac.jpg,REJECT,by eye: drawing or render,5,0.0,0.793
+kh_kuy_teav,kh_kuy_teav/bg_1138ecdef1.jpg,KEEP,ok,5,0.0,0.871
+kh_kuy_teav,kh_kuy_teav/bg_117db8d956.jpg,KEEP,ok,7,0.0,0.854
+kh_kuy_teav,kh_kuy_teav/bg_13c6349249.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_14ff74cd5f.jpg,REJECT,not_dish,22,1.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_181efd27ba.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",8,0.001,0.76
+kh_kuy_teav,kh_kuy_teav/bg_18b0a254f1.jpg,REJECT,not_dish,4,0.684,0.0
+kh_kuy_teav,kh_kuy_teav/bg_192c73aebf.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",4,0.0,0.573
+kh_kuy_teav,kh_kuy_teav/bg_1b359f672e.jpg,REJECT,by eye: drawing or render,2,0.0,0.805
+kh_kuy_teav,kh_kuy_teav/bg_1d2f2e83e5.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.753
+kh_kuy_teav,kh_kuy_teav/bg_1dbfc25152.jpg,KEEP,ok,1,0.0,0.784
+kh_kuy_teav,kh_kuy_teav/bg_1e932d1e33.jpg,REJECT,not_dish,2,0.876,0.0
+kh_kuy_teav,kh_kuy_teav/bg_1f18309b24.jpg,REJECT,by eye: drawing or render,1,0.088,0.901
+kh_kuy_teav,kh_kuy_teav/bg_1f9bc48e61.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_21f7dad744.jpg,KEEP,ok,3,0.0,0.869
+kh_kuy_teav,kh_kuy_teav/bg_223464b3c5.jpg,REJECT,not_dish,8,0.796,0.0
+kh_kuy_teav,kh_kuy_teav/bg_224d7f761a.jpg,KEEP,ok,8,0.0,0.912
+kh_kuy_teav,kh_kuy_teav/bg_23b4753b98.jpg,REJECT,not_dish,2,0.891,0.0
+kh_kuy_teav,kh_kuy_teav/bg_23fecc41ca.jpg,REJECT,by eye: drawing or render,2,0.074,0.906
+kh_kuy_teav,kh_kuy_teav/bg_25b098d02c.jpg,REJECT,near_duplicate,1,0.0,0.94
+kh_kuy_teav,kh_kuy_teav/bg_294fe09cfa.jpg,REJECT,by eye: drawing or render,1,0.0,0.792
+kh_kuy_teav,kh_kuy_teav/bg_29f7a9c996.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.003,0.626
+kh_kuy_teav,kh_kuy_teav/bg_2a43f320b7.jpg,KEEP,ok,3,0.0,0.759
+kh_kuy_teav,kh_kuy_teav/bg_2c0b0f71c6.jpg,KEEP,ok,3,0.0,0.876
+kh_kuy_teav,kh_kuy_teav/bg_2dd8d1be9e.jpg,REJECT,by eye: drawing or render,3,0.021,0.88
+kh_kuy_teav,kh_kuy_teav/bg_2e9059af6a.jpg,KEEP,ok,8,0.0,0.914
+kh_kuy_teav,kh_kuy_teav/bg_2ff773ebe7.jpg,REJECT,by eye: drawing or render,2,0.019,0.854
+kh_kuy_teav,kh_kuy_teav/bg_30e5c72730.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_3548c2ca5f.jpg,REJECT,by eye: drawing or render,2,0.082,0.897
+kh_kuy_teav,kh_kuy_teav/bg_370c2c7647.jpg,REJECT,wrong_dish,23,0.001,0.0
+kh_kuy_teav,kh_kuy_teav/bg_38705d73ee.jpg,REJECT,wrong_dish,57,0.006,0.0
+kh_kuy_teav,kh_kuy_teav/bg_38b231d169.jpg,REJECT,by eye: drawing or render,1,0.019,0.883
+kh_kuy_teav,kh_kuy_teav/bg_3b6c16cf29.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_3c543354f2.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",5,0.001,0.819
+kh_kuy_teav,kh_kuy_teav/bg_3c7528f8a9.jpg,REJECT,wrong_dish,43,0.055,0.0
+kh_kuy_teav,kh_kuy_teav/bg_3da007cfb3.jpg,KEEP,ok,1,0.0,0.856
+kh_kuy_teav,kh_kuy_teav/bg_3dce2a07f4.jpg,REJECT,by eye: drawing or render,2,0.001,0.859
+kh_kuy_teav,kh_kuy_teav/bg_3e00aa4b09.jpg,KEEP,ok,2,0.0,0.866
+kh_kuy_teav,kh_kuy_teav/bg_3ee2a19a46.jpg,REJECT,not_dish,1,0.415,0.0
+kh_kuy_teav,kh_kuy_teav/bg_3fb19d7ed3.jpg,KEEP,ok,4,0.0,0.833
+kh_kuy_teav,kh_kuy_teav/bg_4008be6d00.jpg,REJECT,wrong_dish,34,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_42a38ff79e.jpg,REJECT,not_dish,2,0.483,0.0
+kh_kuy_teav,kh_kuy_teav/bg_42b87f4795.jpg,REJECT,by eye: drawing or render,3,0.084,0.891
+kh_kuy_teav,kh_kuy_teav/bg_45b0ed7fc4.jpg,REJECT,wrong_dish,37,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_47d1b86440.jpg,REJECT,wrong_dish,29,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_48fbe94512.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",5,0.033,0.737
+kh_kuy_teav,kh_kuy_teav/bg_49d374a7c1.jpg,KEEP,ok,1,0.0,0.792
+kh_kuy_teav,kh_kuy_teav/bg_4d14a19fef.jpg,REJECT,wrong_dish,15,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_4e545a3423.jpg,REJECT,not_dish,2,0.377,0.0
+kh_kuy_teav,kh_kuy_teav/bg_4ee9e7d9d1.jpg,KEEP,ok,3,0.0,0.829
+kh_kuy_teav,kh_kuy_teav/bg_4f993fb161.jpg,REJECT,not_dish,1,0.578,0.0
+kh_kuy_teav,kh_kuy_teav/bg_50d5f8816d.jpg,KEEP,ok,3,0.0,0.818
+kh_kuy_teav,kh_kuy_teav/bg_51a043592e.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.771
+kh_kuy_teav,kh_kuy_teav/bg_54efd9561a.jpg,REJECT,not_dish,2,0.519,0.0
+kh_kuy_teav,kh_kuy_teav/bg_5537c569fe.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.0,0.858
+kh_kuy_teav,kh_kuy_teav/bg_568036b6ac.jpg,REJECT,by eye: drawing or render,3,0.005,0.822
+kh_kuy_teav,kh_kuy_teav/bg_57f38ec7b8.jpg,REJECT,not_dish,1,0.354,0.0
+kh_kuy_teav,kh_kuy_teav/bg_582939f795.jpg,REJECT,not_dish,2,0.536,0.0
+kh_kuy_teav,kh_kuy_teav/bg_5938fe70ad.jpg,REJECT,wrong_dish,17,0.001,0.0
+kh_kuy_teav,kh_kuy_teav/bg_59b731a04f.jpg,KEEP,ok,1,0.0,0.871
+kh_kuy_teav,kh_kuy_teav/bg_5afb5c0a08.jpg,REJECT,not_dish,20,0.999,0.0
+kh_kuy_teav,kh_kuy_teav/bg_5cb5f69eb8.jpg,REJECT,by eye: drawing or render,2,0.053,0.849
+kh_kuy_teav,kh_kuy_teav/bg_5e3f8dbde7.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_5fd02dd3d7.jpg,REJECT,by eye: drawing or render,2,0.089,0.854
+kh_kuy_teav,kh_kuy_teav/bg_5fe44cd29b.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",10,0.002,0.763
+kh_kuy_teav,kh_kuy_teav/bg_607d862a33.jpg,KEEP,ok,1,0.0,0.849
+kh_kuy_teav,kh_kuy_teav/bg_658d9cdc38.jpg,KEEP,ok,2,0.0,0.848
+kh_kuy_teav,kh_kuy_teav/bg_67e0bbe886.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.012,0.497
+kh_kuy_teav,kh_kuy_teav/bg_686d70265c.jpg,REJECT,not_dish,24,0.42,0.0
+kh_kuy_teav,kh_kuy_teav/bg_688c80c601.jpg,REJECT,by eye: drawing or render,3,0.156,0.83
+kh_kuy_teav,kh_kuy_teav/bg_69be6b52d1.jpg,REJECT,not_dish,17,0.991,0.0
+kh_kuy_teav,kh_kuy_teav/bg_6a98bcb210.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",7,0.001,0.8
+kh_kuy_teav,kh_kuy_teav/bg_6d45b761ea.jpg,REJECT,not_dish,41,0.831,0.0
+kh_kuy_teav,kh_kuy_teav/bg_6d637e5f6f.jpg,REJECT,wrong_dish,16,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_6e566ab3ba.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",6,0.0,0.79
+kh_kuy_teav,kh_kuy_teav/bg_6e57b77e8c.jpg,REJECT,not_dish,3,0.679,0.0
+kh_kuy_teav,kh_kuy_teav/bg_71cc279f04.jpg,REJECT,not_dish,8,0.699,0.0
+kh_kuy_teav,kh_kuy_teav/bg_721055c790.jpg,KEEP,ok,8,0.0,0.84
+kh_kuy_teav,kh_kuy_teav/bg_72da0b0dc4.jpg,REJECT,not_dish,1,0.558,0.0
+kh_kuy_teav,kh_kuy_teav/bg_7494aa20d7.jpg,REJECT,by eye: drawing or render,3,0.0,0.821
+kh_kuy_teav,kh_kuy_teav/bg_74cff3f341.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",3,0.005,0.547
+kh_kuy_teav,kh_kuy_teav/bg_77ad842557.jpg,REJECT,not_dish,19,0.711,0.0
+kh_kuy_teav,kh_kuy_teav/bg_7816071a20.jpg,REJECT,not_dish,9,0.506,0.0
+kh_kuy_teav,kh_kuy_teav/bg_784938b609.jpg,KEEP,ok,2,0.0,0.887
+kh_kuy_teav,kh_kuy_teav/bg_789193f752.jpg,KEEP,ok,5,0.0,0.893
+kh_kuy_teav,kh_kuy_teav/bg_78ad9662b1.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_7b66d04d06.jpg,KEEP,ok,3,0.0,0.801
+kh_kuy_teav,kh_kuy_teav/bg_7eab8bce38.jpg,KEEP,ok,2,0.0,0.862
+kh_kuy_teav,kh_kuy_teav/bg_7eefa4c3bc.jpg,REJECT,by eye: drawing or render,1,0.043,0.878
+kh_kuy_teav,kh_kuy_teav/bg_80024eca9f.jpg,KEEP,ok,10,0.0,0.869
+kh_kuy_teav,kh_kuy_teav/bg_8027d88888.jpg,KEEP,ok,2,0.0,0.835
+kh_kuy_teav,kh_kuy_teav/bg_829f0eeeda.jpg,REJECT,wrong_dish,24,0.007,0.0
+kh_kuy_teav,kh_kuy_teav/bg_83d6e05afd.jpg,KEEP,ok,1,0.0,0.901
+kh_kuy_teav,kh_kuy_teav/bg_8493198d49.jpg,KEEP,ok,2,0.0,0.9
+kh_kuy_teav,kh_kuy_teav/bg_84e73352e0.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",8,0.0,0.701
+kh_kuy_teav,kh_kuy_teav/bg_85a9f3773c.jpg,REJECT,wrong_dish,14,0.034,0.0
+kh_kuy_teav,kh_kuy_teav/bg_890c3c7895.jpg,REJECT,wrong_dish,24,0.015,0.0
+kh_kuy_teav,kh_kuy_teav/bg_89e0458b98.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",10,0.0,0.547
+kh_kuy_teav,kh_kuy_teav/bg_8f714feb07.jpg,REJECT,not_dish,4,0.974,0.0
+kh_kuy_teav,kh_kuy_teav/bg_8fdaefcc82.jpg,REJECT,not_dish,1,0.623,0.0
+kh_kuy_teav,kh_kuy_teav/bg_9a93189424.jpg,REJECT,by eye: drawing or render,2,0.196,0.871
+kh_kuy_teav,kh_kuy_teav/bg_9a9fd17e08.jpg,KEEP,ok,3,0.0,0.826
+kh_kuy_teav,kh_kuy_teav/bg_9d5f0c3929.jpg,REJECT,by eye: drawing or render,2,0.087,0.884
+kh_kuy_teav,kh_kuy_teav/bg_a15fc463f7.jpg,REJECT,wrong_dish,11,0.065,0.0
+kh_kuy_teav,kh_kuy_teav/bg_a24f5da7b3.jpg,REJECT,by eye: drawing or render,3,0.0,0.838
+kh_kuy_teav,kh_kuy_teav/bg_a38de3c86a.jpg,REJECT,by eye: drawing or render,6,0.001,0.806
+kh_kuy_teav,kh_kuy_teav/bg_a40efd72f8.jpg,REJECT,not_dish,2,0.559,0.0
+kh_kuy_teav,kh_kuy_teav/bg_a5cfa2791e.jpg,KEEP,ok,1,0.0,0.725
+kh_kuy_teav,kh_kuy_teav/bg_a821216fec.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",6,0.019,0.673
+kh_kuy_teav,kh_kuy_teav/bg_a920e7c89b.jpg,REJECT,not_dish,57,0.562,0.0
+kh_kuy_teav,kh_kuy_teav/bg_aae0316bfe.jpg,REJECT,by eye: drawing or render,2,0.007,0.91
+kh_kuy_teav,kh_kuy_teav/bg_ab3629887e.jpg,KEEP,ok,6,0.0,0.827
+kh_kuy_teav,kh_kuy_teav/bg_ab7deb236c.jpg,KEEP,ok,1,0.0,0.899
+kh_kuy_teav,kh_kuy_teav/bg_ac679a1b03.jpg,REJECT,not_dish,9,0.405,0.0
+kh_kuy_teav,kh_kuy_teav/bg_acd6308a24.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",9,0.0,0.825
+kh_kuy_teav,kh_kuy_teav/bg_ad70056649.jpg,KEEP,ok,1,0.0,0.885
+kh_kuy_teav,kh_kuy_teav/bg_adc1c3a308.jpg,REJECT,wrong_dish,26,0.001,0.0
+kh_kuy_teav,kh_kuy_teav/bg_adeacd98e3.jpg,REJECT,wrong_dish,28,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_ae1db6f05b.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.887
+kh_kuy_teav,kh_kuy_teav/bg_af56d49f7a.jpg,KEEP,ok,2,0.0,0.863
+kh_kuy_teav,kh_kuy_teav/bg_b0aaf1a6a2.jpg,REJECT,by eye: drawing or render,2,0.034,0.914
+kh_kuy_teav,kh_kuy_teav/bg_b19eab3a1e.jpg,KEEP,ok,1,0.0,0.868
+kh_kuy_teav,kh_kuy_teav/bg_b29dd78348.jpg,REJECT,by eye: drawing or render,1,0.018,0.869
+kh_kuy_teav,kh_kuy_teav/bg_b2bc7f986c.jpg,REJECT,not_dish,1,0.308,0.0
+kh_kuy_teav,kh_kuy_teav/bg_b2e94630ba.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.684
+kh_kuy_teav,kh_kuy_teav/bg_b354b01c93.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",2,0.0,0.82
+kh_kuy_teav,kh_kuy_teav/bg_b4bafb8a35.jpg,REJECT,not_dish,28,0.987,0.0
+kh_kuy_teav,kh_kuy_teav/bg_b5d584b8c0.jpg,REJECT,by eye: drawing or render,3,0.016,0.86
+kh_kuy_teav,kh_kuy_teav/bg_b7a5f21c93.jpg,KEEP,ok,3,0.0,0.874
+kh_kuy_teav,kh_kuy_teav/bg_ba700d00b5.jpg,REJECT,by eye: drawing or render,2,0.034,0.893
+kh_kuy_teav,kh_kuy_teav/bg_bb0a9cca51.jpg,KEEP,ok,1,0.0,0.86
+kh_kuy_teav,kh_kuy_teav/bg_bb51bb6159.jpg,REJECT,"by eye: another dish, ingredients only, or cannot tell",9,0.0,0.768
+kh_kuy_teav,kh_kuy_teav/bg_bb94b8a875.jpg,REJECT,not_dish,21,0.999,0.0
+kh_kuy_teav,kh_kuy_teav/bg_bc0fee16c3.jpg,REJECT,by eye: drawing or render,2,0.059,0.783
+kh_kuy_teav,kh_kuy_teav/bg_beface296e.jpg,REJECT,by eye: drawing or render,2,0.004,0.886
+kh_kuy_teav,kh_kuy_teav/bg_bfbeecde4f.jpg,REJECT,wrong_dish,20,0.001,0.0
+kh_kuy_teav,kh_kuy_teav/bg_c0343736d0.jpg,REJECT,wrong_dish,51,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_c1ea1f534c.jpg,REJECT,by eye: drawing or render,2,0.071,0.888
+kh_kuy_teav,kh_kuy_teav/bg_c204e39b6e.jpg,KEEP,ok,1,0.0,0.878
+kh_kuy_teav,kh_kuy_teav/bg_c350e29ef6.jpg,REJECT,wrong_dish,19,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_c49b75baca.jpg,REJECT,by eye: drawing or render,2,0.099,0.868
+kh_kuy_teav,kh_kuy_teav/bg_c5eec481d9.jpg,REJECT,wrong_dish,23,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_c67772064d.jpg,KEEP,ok,1,0.0,0.855
+kh_kuy_teav,kh_kuy_teav/bg_c6b380df10.jpg,KEEP,ok,1,0.0,0.863
+kh_kuy_teav,kh_kuy_teav/bg_c6c17c4965.jpg,KEEP,ok,3,0.0,0.828
+kh_kuy_teav,kh_kuy_teav/bg_ca4a9926f3.jpg,REJECT,by eye: drawing or render,1,0.015,0.886
+kh_kuy_teav,kh_kuy_teav/bg_ccebbf4617.jpg,REJECT,wrong_dish,13,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_ce528a237f.jpg,KEEP,ok,3,0.0,0.852
+kh_kuy_teav,kh_kuy_teav/bg_d058e3f2b5.jpg,REJECT,by eye: drawing or render,1,0.003,0.878
+kh_kuy_teav,kh_kuy_teav/bg_d2373f1ed8.jpg,KEEP,ok,6,0.0,0.834
+kh_kuy_teav,kh_kuy_teav/bg_d367be1ea5.jpg,REJECT,not_dish,3,0.463,0.0
+kh_kuy_teav,kh_kuy_teav/bg_d6b3f5fb16.jpg,REJECT,by eye: drawing or render,2,0.009,0.855
+kh_kuy_teav,kh_kuy_teav/bg_db4faf7a52.jpg,KEEP,ok,1,0.0,0.877
+kh_kuy_teav,kh_kuy_teav/bg_dbc92385c2.jpg,REJECT,by eye: drawing or render,2,0.008,0.89
+kh_kuy_teav,kh_kuy_teav/bg_dc4772f17e.jpg,REJECT,not_dish,26,0.763,0.0
+kh_kuy_teav,kh_kuy_teav/bg_dc4f87562d.jpg,REJECT,wrong_dish,28,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_dce9746406.jpg,REJECT,not_dish,2,0.422,0.0
+kh_kuy_teav,kh_kuy_teav/bg_dd8cf4a2cb.jpg,REJECT,wrong_dish,26,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_de2f5e894d.jpg,REJECT,wrong_dish,11,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_df658452fd.jpg,KEEP,ok,1,0.0,0.82
+kh_kuy_teav,kh_kuy_teav/bg_dfba7443a3.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",8,0.0,0.783
+kh_kuy_teav,kh_kuy_teav/bg_e0ffca8466.jpg,REJECT,wrong_dish,28,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_e3ba31939f.jpg,KEEP,ok,7,0.0,0.867
+kh_kuy_teav,kh_kuy_teav/bg_e4397703b6.jpg,KEEP,ok,9,0.0,0.812
+kh_kuy_teav,kh_kuy_teav/bg_e47d1f156e.jpg,REJECT,wrong_dish,44,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_e64e0eb018.jpg,REJECT,not_dish,3,0.296,0.0
+kh_kuy_teav,kh_kuy_teav/bg_e699528df1.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",6,0.0,0.844
+kh_kuy_teav,kh_kuy_teav/bg_e7e4ee1568.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",1,0.0,0.618
+kh_kuy_teav,kh_kuy_teav/bg_e873a917d7.jpg,KEEP,ok,5,0.0,0.894
+kh_kuy_teav,kh_kuy_teav/bg_e8e35db90c.jpg,REJECT,wrong_dish,12,0.0,0.0
+kh_kuy_teav,kh_kuy_teav/bg_e9b59d820f.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",3,0.0,0.53
+kh_kuy_teav,kh_kuy_teav/bg_e9e641d28c.jpg,KEEP,ok,1,0.0,0.834
+kh_kuy_teav,kh_kuy_teav/bg_ea6ac2637a.jpg,REJECT,wrong_dish,37,0.001,0.0
+kh_kuy_teav,kh_kuy_teav/bg_eaef8aec11.jpg,REJECT,by eye: drawing or render,2,0.146,0.886
+kh_kuy_teav,kh_kuy_teav/bg_ec3eef755d.jpg,KEEP,ok,4,0.0,0.812
+kh_kuy_teav,kh_kuy_teav/bg_f0c6a75dff.jpg,REJECT,"by eye: people, stall, shop or sign; the dish is small or missing",2,0.0,0.758
+kh_kuy_teav,kh_kuy_teav/bg_f36068c5af.jpg,KEEP,ok,3,0.0,0.838
+kh_kuy_teav,kh_kuy_teav/bg_f6f4ac548f.jpg,KEEP,ok,2,0.0,0.808
+kh_kuy_teav,kh_kuy_teav/bg_f81f04e26d.jpg,KEEP,ok,5,0.0,0.843
+kh_kuy_teav,kh_kuy_teav/bg_f9f3cccf47.jpg,REJECT,not_dish,3,0.947,0.0
+kh_kuy_teav,kh_kuy_teav/bg_fa605a0889.jpg,REJECT,by eye: drawing or render,2,0.185,0.746
+kh_kuy_teav,kh_kuy_teav/bg_fab68604cf.jpg,REJECT,not_dish,3,0.641,0.0
+kh_kuy_teav,kh_kuy_teav/bg_fb293af843.jpg,KEEP,ok,3,0.0,0.789
+kh_kuy_teav,kh_kuy_teav/bg_fc07bc49ab.jpg,KEEP,ok,2,0.0,0.78
+kh_kuy_teav,kh_kuy_teav/bg_fe7a0c4a04.jpg,REJECT,"by eye: text card, thumbnail, advert, logo or collage",2,0.0,0.792

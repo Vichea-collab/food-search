@@ -111,6 +111,21 @@ test photos; on the other 372 it scores 79.6% and the new one 78.2%. Weak dishes
 each, so more real photos are needed before a change can be measured. Results are in `phase3/`.
 The unused checkpoint is `models/archive/food101_efficientnet_b0.retrain_2026-12-13.pt`.
 
+**More photos of the three weak dishes (14 December).** 856 new web photos of kuy teav, bok lhong and borbor were
+collected; 189 survived the automatic check and a check by eye (`khmer_split/harvest_2026-12-14.csv`; the eye check
+removed 215 the automatic one had passed, including drawings). 20 per dish are held out in `khmer_split/fresh_test.txt`,
+the rest train. Pass the report to the split, or the new photos drop out of training:
+
+```bash
+./venv/bin/python scripts/photos/split_khfood.py --extra results/food_classification/khmer_split/harvest_2026-12-14.csv
+```
+
+On the 60 held-out photos the retrained model (`food101_efficientnet_b0.v5.pt`) got 52 right and the live one 43 (kuy
+teav 17 vs 12, bok lhong 17 vs 13, borbor 18 vs 18). On the old test set the two are level (80.3% vs 80.8% Khmer
+top-1; 84.8% vs 84.3% on correct labels). The retrained one calls other dishes by these three names a little more often
+(22 wrong guesses vs 11 in 25,657 photos, several of them pho as kuy teav). The held-out photos come from the same web
+searches as the new training photos, which favours the new model. Results are in `phase4/`.
+
 ## 🚀 CLI Commands
 
 ### 1. Run all scrapers nationwide & update the dataset
