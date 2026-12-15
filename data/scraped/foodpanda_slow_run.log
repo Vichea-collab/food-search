@@ -199,3 +199,9 @@
   1/863 The Half Coffee Shop (St. Sola) - 18 items, rating 5.0
   2/863 Once Coffee (Connexion Koh Pich) - 50 items, rating None
   3/863 Coffee Circle (Pur Senchey) - 22 items, rating 5.0
+  fp-vztk: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-w4bm: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-il5t: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-d9s6: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-z76e: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/863 UR Cafe (Ang Kroper) - 58 items, rating 5.0

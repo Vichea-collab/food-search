@@ -222,7 +222,8 @@ PRIVACY_TEXT = (
     "(Gemini) to be turned into text, and is not stored.\n\n"
     "🔒 មិនចាំបាច់មានគណនីទេ។ ទីតាំង និងរូបថតរបស់អ្នក ប្រើតែដើម្បីឆ្លើយតបប៉ុណ្ណោះ ហើយមិនត្រូវបានរក្សាទុកទេ។ "
 )
-RATE_LIMIT_TEXT = "⏳ Too many requests – please wait a minute. / សូមរង់ចាំមួយនាទី។"
+RATE_LIMIT_TEXT = {"en": "⏳ Too many requests – please wait a minute.",
+                   "kh": "⏳ សំណើច្រើនពេក។ សូមរង់ចាំមួយនាទី។"}
 
 # ---------- language: /language sets English or Khmer for everything; Auto (default) = the language of each message ----------
 
@@ -328,7 +329,8 @@ async def _guard(update, kind) -> bool:
     STATS[kind] += 1
     if not allow_request(uid):
         STATS["rate_limited"] += 1
-        await update.effective_message.reply_text(RATE_LIMIT_TEXT)
+        lang = search_module.ANSWER_LANG.get()
+        await update.effective_message.reply_text(RATE_LIMIT_TEXT[lang] if lang else " / ".join(RATE_LIMIT_TEXT.values()))
         return False
     return True
 
@@ -480,6 +482,7 @@ async def privacy_cmd(update, context):
 
 
 async def deleteme_cmd(update, context):
+    await clear_pending_voice(context)
     context.user_data.clear()                # location + last results
     await update.message.reply_text("🗑️ Your saved location was deleted. / ទីតាំងរបស់អ្នកត្រូវបានលុប។")
 
@@ -585,9 +588,13 @@ def shown_places(context):
     return results.iloc[:min(context.user_data.get("offset", 0) + 5, CONTEXT_PLACES)]
 
 
+CONVERSATION_KEYS = ("history", "last_results", "last_query", "offset", "last_origin", "pending_query", "dish", "last_lang")
+
+
 @follows_language
 async def new_cmd(update, context):
-    for key in ("history", "last_results", "last_query", "offset", "last_origin", "pending_query", "dish"):
+    await clear_pending_voice(context)
+    for key in CONVERSATION_KEYS:
         context.user_data.pop(key, None)                     # keeps the location and the chosen model
     await update.message.reply_text(ui(context, "new"))
 
@@ -933,7 +940,8 @@ async def dish_callback(update, context):
 
 VOICE_TEXT = {
     "en": {"off": "🎤 Voice is not available right now. Please type your question.",
-           "long": f"🎤 That voice message is too long. Please keep it under {MAX_VOICE_SECONDS} seconds.",
+           "long": f"🎤 That voice message is too long. Please keep it to {MAX_VOICE_SECONDS} seconds or less.",
+           "big": f"🎤 Please send an audio file of {MAX_VOICE_MB} MB or less.",
            "unclear": "🎤 I couldn't hear that. Please try again, or type your question.",
            "choose": "🎤 How should I answer?", "text": "📝 Reply as text", "voice": "🔊 Reply as voice",
            "heard_btn": "👁 What I heard", "heard": "🎤 I heard: “{text}”",
@@ -942,6 +950,7 @@ VOICE_TEXT = {
                    "message?\nអ្នកណាអានចម្លើយ ហើយតើខ្ញុំគួរឆ្លើយសារសំឡេងបែបណា?"},
     "kh": {"off": "🎤 សំឡេងមិនទាន់អាចប្រើបានឥឡូវនេះទេ។ សូមវាយសំណួររបស់អ្នក។",
            "long": f"🎤 សារសំឡេងនេះវែងពេក។ សូមកុំឱ្យលើស {MAX_VOICE_SECONDS} វិនាទី។",
+           "big": f"🎤 សូមផ្ញើឯកសារសំឡេងដែលមានទំហំមិនលើស {MAX_VOICE_MB} MB។",
            "unclear": "🎤 ខ្ញុំស្តាប់មិនបានទេ។ សូមព្យាយាមម្តងទៀត ឬវាយសំណួររបស់អ្នក។",
            "choose": "🎤 តើអ្នកចង់ឱ្យខ្ញុំឆ្លើយបែបណា?", "text": "📝 ឆ្លើយជាអក្សរ", "voice": "🔊 ឆ្លើយជាសំឡេង",
            "heard_btn": "👁 អ្វីដែលខ្ញុំបានឮ", "heard": "🎤 ខ្ញុំបានឮ៖ “{text}”",
@@ -986,15 +995,55 @@ def reply_mode(context) -> str:
     return mode if mode in REPLY_MODES else "ask"
 
 
-async def answer_ahead(message, context, text):
-    """Works out the answer to a spoken question while the user decides how to hear it, and makes the voice for it
-    too (free, and it saves the wait if they pick voice). Returns the Recorder with the replies to send."""
-    rec = Recorder(message)
-    await handle_text(rec, context, text)
-    spoken = rec.spoken()
-    if spoken:
-        await asyncio.to_thread(voice.speak, spoken, None, voice.valid_gender(context.user_data.get("voice_gender")))
-    return rec
+async def clear_pending_voice(context):
+    """Drop every outstanding button and stop any unfinished answer before resetting the chat."""
+    pending = context.user_data.pop("voice_pending", {})
+    tasks = [item.task for item in pending.values()]
+    for task in tasks:
+        task.cancel()
+    if tasks:
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+
+class PendingVoice:
+    """Prepare an answer with private conversation state. Only a selected reply updates the chat."""
+    SETTINGS = ("lang", "model", "location", "voice_gender")
+
+    def __init__(self, message, context, text):
+        self.text, self.bot = text, context.bot
+        data = context.user_data
+        self.original = {k: data[k] for k in CONVERSATION_KEYS + self.SETTINGS if k in data}
+        # remember() appends to history in place, so isolate both the snapshot and the working list.
+        self.original["history"] = list(data.get("history", []))
+        self.user_data = dict(self.original, history=self.original["history"].copy())
+        self.task = asyncio.create_task(self.prepare(message))
+
+    async def prepare(self, message):
+        rec = Recorder(message)
+        try:
+            await handle_text(rec, self, self.text)
+            spoken = rec.spoken()
+            if spoken:
+                gender = voice.valid_gender(self.user_data.get("voice_gender"))
+                await asyncio.to_thread(voice.speak, spoken, None, gender)
+            return rec
+        except Exception as e:
+            log.warning("answering ahead failed (%s)", safe_error(e))
+            return None
+
+    def is_current(self, data):
+        # Compare result frames by identity because pandas equality is element-wise.
+        return (self.original["history"] == data.get("history", [])
+                and self.original.get("last_results") is data.get("last_results")
+                and all(self.original.get(k) == data.get(k) for k in CONVERSATION_KEYS + self.SETTINGS
+                        if k not in ("history", "last_results")))
+
+    def commit(self, data):
+        for field in CONVERSATION_KEYS:
+            if field in self.user_data:
+                data[field] = self.user_data[field]
+            else:
+                data.pop(field, None)
 
 
 @follows_language
@@ -1002,16 +1051,20 @@ async def voice_handler(update, context):
     """A voice note or audio file: transcribe it (Khmer or English) behind the scenes. The words are not shown (the
     user's own voice note is the question; "What I heard" shows them). Then, as set with /voice: ask "text or voice?"
     (the answer is already being found meanwhile), or answer at once as text or as voice."""
+    errors = VOICE_TEXT[reply_lang(context)]
     if not voice.available():
-        await update.message.reply_text(VOICE_TEXT["en"]["off"])
+        await update.message.reply_text(errors["off"])
         return
     if not await _guard(update, "voice_queries"):
         return
     clip = update.message.voice or update.message.audio
     if not clip:
         return
-    if (clip.duration or 0) > MAX_VOICE_SECONDS or (clip.file_size or 0) > MAX_VOICE_MB * 1024 * 1024:
-        await update.message.reply_text(VOICE_TEXT["en"]["long"])
+    if (clip.duration or 0) > MAX_VOICE_SECONDS:
+        await update.message.reply_text(errors["long"])
+        return
+    if (clip.file_size or 0) > MAX_VOICE_MB * 1024 * 1024:
+        await update.message.reply_text(errors["big"])
         return
     await context.bot.send_chat_action(update.effective_chat.id, ChatAction.TYPING)
     try:
@@ -1022,19 +1075,22 @@ async def voice_handler(update, context):
         text = ""
     text = text.strip()[:200]
     if not text:
-        await update.message.reply_text(VOICE_TEXT["en"]["unclear"])
+        await update.message.reply_text(errors["unclear"])
         return
     t = VOICE_TEXT[detect_lang(text)]
     mode = reply_mode(context)
     if mode != "ask":
         await handle_text(update.message, context, text, speak=mode == "voice")
         return
-    task = asyncio.create_task(answer_ahead(update.message, context, text))
-    context.user_data["voice_pending"] = {"text": text, "task": task}
     keyboard = InlineKeyboardMarkup([[InlineKeyboardButton(t["text"], callback_data="vreply:text"),
                                       InlineKeyboardButton(t["voice"], callback_data="vreply:voice")],
                                      [InlineKeyboardButton(t["heard_btn"], callback_data="vreply:heard")]])
-    await update.message.reply_text(t["choose"], reply_markup=keyboard, do_quote=True)   # under the voice note
+    prompt = await update.message.reply_text(t["choose"], reply_markup=keyboard, do_quote=True)
+    # The callback belongs to this exact bot prompt. Telegram message IDs are local to a chat.
+    pending = context.user_data.setdefault("voice_pending", {})
+    if len(pending) >= HISTORY_TURNS:
+        pending.pop(next(iter(pending))).task.cancel()
+    pending[(update.effective_chat.id, prompt.message_id)] = PendingVoice(update.message, context, text)
 
 
 @follows_language
@@ -1042,38 +1098,41 @@ async def voice_callback(update, context):
     """vreply:text / vreply:voice: send the answer (found meanwhile) as text, or read it aloud. vreply:heard: show
     the words the bot heard, in the same message, keeping the two buttons."""
     q = update.callback_query
-    pending = context.user_data.get("voice_pending")
-    if not pending:
-        await q.answer(VOICE_TEXT["en"]["gone"], show_alert=True)
+    prompts = context.user_data.get("voice_pending", {})
+    key = (q.message.chat_id, q.message.message_id) if q.message else None
+    pending = prompts.get(key)
+    if not pending or q.data not in ("vreply:heard", "vreply:voice", "vreply:text"):
+        await q.answer(VOICE_TEXT[reply_lang(context)]["gone"], show_alert=True)
         return
-    t = VOICE_TEXT[detect_lang(pending["text"])]
-    if q.data.endswith("heard"):
+    t = VOICE_TEXT[detect_lang(pending.text)]
+    if q.data == "vreply:heard":
         await q.answer()
         try:
-            await q.edit_message_text(f"{t['heard'].format(text=pending['text'])}\n\n{t['choose']}",
+            await q.edit_message_text(f"{t['heard'].format(text=pending.text)}\n\n{t['choose']}",
                                       reply_markup=InlineKeyboardMarkup(q.message.reply_markup.inline_keyboard[:1]))
         except Exception:
             pass
         return
-    context.user_data.pop("voice_pending", None)
+    if not await _guard(update, "text_queries"):
+        await q.answer()
+        return
+    prompts.pop(key)
     await q.answer()
     try:
         await q.edit_message_reply_markup(reply_markup=None)     # the choice is made
     except Exception:
         pass
-    if not await _guard(update, "text_queries"):
-        return
-    speak = q.data.endswith("voice")
+    speak = q.data == "vreply:voice"
     rec = None
-    if pending.get("task"):
+    if pending.is_current(context.user_data):
         await context.bot.send_chat_action(q.message.chat_id, ChatAction.RECORD_VOICE if speak else ChatAction.TYPING)
-        try:
-            rec = await pending["task"]
-        except Exception as e:
-            log.warning("answering ahead failed (%s)", safe_error(e))
-    if rec is None:                                              # not answered ahead: answer now
-        await handle_text(q.message, context, pending["text"], speak=speak)
+        rec = await pending.task
+    else:
+        pending.task.cancel()
+    if rec is None:  # The conversation changed or preparation failed. Answer against the current chat.
+        await handle_text(q.message, context, pending.text, speak=speak)
         return
+    pending.commit(context.user_data)
     await rec.send_to(Speaker(q.message, context) if speak and voice.available() else q.message)
 
 
