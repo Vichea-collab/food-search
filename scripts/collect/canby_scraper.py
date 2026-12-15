@@ -190,7 +190,6 @@ def scrape_canby(html_content: str = None) -> list[dict]:
             "source": "canby-publications",
             "source_url": CANBY_URL,
             "date": "2026-11-04",
-            "image_path": "",
             "phone_public": phone,
             "page_url": page_url,
             "address_raw": addr_text,

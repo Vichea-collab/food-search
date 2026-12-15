@@ -32,7 +32,6 @@ Every scraper and pipeline component outputs this exact column specification:
 | `source` | String | `foodpanda`, `yellowpages-cambodia` | Primary data origin |
 | `source_url` | String | `https://...` | Web listing or catalog URL |
 | `date` | Date | `2026-11-05` | Scraping / verification date |
-| `image_path` | String | `https://cdn5.telesco.pe/...` | Dish or venue image URL |
 | `phone_public`| String | `+855 88 580 0010` | Public contact for takeout / reservations |
 | `page_url` | String | `https://facebook.com/...` | Social page, website, or direct order link |
 

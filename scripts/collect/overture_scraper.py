@@ -434,7 +434,6 @@ def transform_overture_data(max_rows: int = None) -> list[dict]:
             "source": "overture",
             "source_url": source_url,
             "date": "2026-11-05",
-            "image_path": "",
             "phone_public": "",
             "page_url": page_url,
         })

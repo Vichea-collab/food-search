@@ -86,7 +86,7 @@ def merge_records(rec1: dict, rec2: dict) -> dict:
 
     # Fill missing fields
     for field in ["dish_en", "dish_kh", "area", "city", "lat", "lng", "rating", "open_hour", 
-                  "close_hour", "phone_public", "page_url", "image_path", "menu", "price_usd"]:
+                  "close_hour", "phone_public", "page_url", "menu", "price_usd"]:
         val1 = rec1.get(field)
         val2 = rec2.get(field)
         if (pd.isna(val1) or val1 == "" or str(val1).lower() == "nan") and (pd.notna(val2) and val2 != "" and str(val2).lower() != "nan"):

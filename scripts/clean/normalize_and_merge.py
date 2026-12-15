@@ -15,13 +15,13 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
-# Standard searchable columns + page_url + menu + image_url
+# Standard searchable columns + page_url + menu
 ALL_COLUMNS = [
     "id", "name", "dish_en", "dish_kh", "description", "tags", "price_usd",
     "area", "lat", "lng", "rating", "open_hour", "close_hour", "source",
-    "source_url", "date", "image_url", "phone_public"
+    "source_url", "date", "phone_public"
 ]
-DATA_COLUMNS = ALL_COLUMNS + ["page_url", "menu", "image_path"]
+DATA_COLUMNS = ALL_COLUMNS + ["page_url", "menu"]
 
 # Fields that a scraper filled with a default instead of reading it from the source. They are cleared here, so files
 # scraped before the scrapers were fixed are cleaned too. (foodpanda: price inferred from the dish type, rating 4.5 and
@@ -40,7 +40,6 @@ DEFAULT_HOURS = {"yellowpages-cambodia": ("10.0", "22.0")}
 # Rows that are not places to eat: GrabFood category pages
 NOT_PLACES = {"grabfood", "culinary-lexicon", "khmer-culinary-lexicon", "wikidata"}     # + lists of dishes, not places
 GENERIC_NAMES = {"wownow merchant", "special", "food venue", "restaurant", "unknown", ""}
-STOCK_PHOTO_HOSTS = ("images.unsplash.com",)
 # Overture places of an unknown cuisine got a made-up dish and tags, and every Overture place got "delivery"
 GUESSED_DISH = "Khmer & Asian Made-to-Order Dishes"
 GUESSED_TAGS = {"khmer", "rice", "dinner"}
@@ -101,12 +100,6 @@ def keep_facts_only(df: pd.DataFrame) -> pd.DataFrame:
     df["description"] = df["description"].str.replace(GUESSED_DISH_SENTENCE_RE, " ", regex=True)
     print(f"Facts only: cleared {int(unknown_dish.sum())} guessed cuisines, all menus, and the 'delivery' tag of "
           f"{int(only_overture.sum())} Overture places")
-    stock_col = df["image_url"] if "image_url" in df.columns else df["image_path"]
-    stock = stock_col.str.contains("|".join(map(re.escape, STOCK_PHOTO_HOSTS)), regex=True)
-    if "image_url" in df.columns:
-        df.loc[stock, "image_url"] = ""
-    if "image_path" in df.columns:
-        df.loc[stock, "image_path"] = ""
     df["description"] = df["description"].str.replace(TEMPLATE_SENTENCE_RE, " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     guessed_hours = df["source"].str.lower().isin([s for s, f in GUESSED_FIELDS.items() if "open_hour" in f])
     df.loc[guessed_hours, "description"] = df.loc[guessed_hours, "description"].str.replace(OPEN_SENTENCE_RE, " ", regex=True)
@@ -388,64 +381,6 @@ def get_signature_items(text: str) -> tuple[str, str]:
         "បាយម្ហូបកុម្ម៉ង់ ឡុកឡាក់សាច់គោ បាយសាច់ជ្រូក បាយឆា និងឆាត្រកួន"
     )
 
-CUISINE_IMAGE_MAP = {
-    "noodles": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&auto=format&fit=crop&q=80",
-    "rice": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80",
-    "curry": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&auto=format&fit=crop&q=80",
-    "coffee": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600&auto=format&fit=crop&q=80",
-    "tea": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80",
-    "pizza": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80",
-    "burger": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
-    "chicken": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&auto=format&fit=crop&q=80",
-    "bbq": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80",
-    "seafood": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&auto=format&fit=crop&q=80",
-    "sushi": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80",
-    "korean": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&auto=format&fit=crop&q=80",
-    "bakery": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
-    "hotpot": "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&auto=format&fit=crop&q=80",
-    "vegetarian": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80",
-    "general": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80",
-}
-
-def assign_food_image(dish_en: str, dish_kh: str, name: str, tags: str, current_img: str) -> str:
-    """Return high-resolution food photo URL corresponding to cuisine/dish."""
-    if current_img and current_img.startswith("http") and not any(bad in current_img for bad in ["node/", "way/", "relation/", "openstreetmap"]):
-        return current_img
-
-    text = f"{dish_en} {dish_kh} {name} {tags}".lower()
-    if any(k in text for k in ["kuy teav", "kuyteav", "noodle", "ramen", "pho", "mee", "មី", "គុយទាវ"]):
-        return CUISINE_IMAGE_MAP["noodles"]
-    elif any(k in text for k in ["pizza", "italian", "ភីហ្សា"]):
-        return CUISINE_IMAGE_MAP["pizza"]
-    elif any(k in text for k in ["burger", "ប៊ឺហ្គឺ"]):
-        return CUISINE_IMAGE_MAP["burger"]
-    elif any(k in text for k in ["chicken", "fried chicken", "មាន់បំពង"]):
-        return CUISINE_IMAGE_MAP["chicken"]
-    elif any(k in text for k in ["coffee", "cafe", "espresso", "latte", "cappuccino", "កាហ្វេ"]):
-        return CUISINE_IMAGE_MAP["coffee"]
-    elif any(k in text for k in ["tea", "bubble", "boba", "milk tea", "តែ", "តែគុជ"]):
-        return CUISINE_IMAGE_MAP["tea"]
-    elif any(k in text for k in ["seafood", "crab", "prawn", "shrimp", "fish", "គ្រឿងសមុទ្រ", "ក្តាម", "បង្គា", "មឹក"]):
-        return CUISINE_IMAGE_MAP["seafood"]
-    elif any(k in text for k in ["bbq", "grill", "barbecue", "sach ang", "សាច់អាំង"]):
-        return CUISINE_IMAGE_MAP["bbq"]
-    elif any(k in text for k in ["sushi", "japanese", "sashimi", "ស៊ូស៊ី", "ជប៉ុន"]):
-        return CUISINE_IMAGE_MAP["sushi"]
-    elif any(k in text for k in ["korean", "kimchi", "bibimbap", "កូរ៉េ"]):
-        return CUISINE_IMAGE_MAP["korean"]
-    elif any(k in text for k in ["amok", "curry", "num banhchok", "អាម៉ុក", "ការី", "នំបញ្ចុក"]):
-        return CUISINE_IMAGE_MAP["curry"]
-    elif any(k in text for k in ["bakery", "bread", "cake", "pastry", "croissant", "num pang", "នំប៉័ង", "នំ"]):
-        return CUISINE_IMAGE_MAP["bakery"]
-    elif any(k in text for k in ["soup", "hotpot", "hot pot", "suki", "shabu", "ស៊ុប"]):
-        return CUISINE_IMAGE_MAP["hotpot"]
-    elif any(k in text for k in ["rice", "bay sach", "lok lak", "បាយ", "ឡុកឡាក់"]):
-        return CUISINE_IMAGE_MAP["rice"]
-    elif any(k in text for k in ["vegetarian", "vegan", "salad", "បួស"]):
-        return CUISINE_IMAGE_MAP["vegetarian"]
-    else:
-        return CUISINE_IMAGE_MAP["general"]
-
 KHMER_CHAR_RE = re.compile(r"[\u1780-\u17FF\u19E0-\u19FF]")
 
 def normalize_area(area_str: str) -> str:
@@ -585,10 +520,6 @@ def merge_and_normalize(sources: list[str] = None, output_file: str = "data/scra
         if p.exists() and p.stat().st_size > 100:
             try:
                 df = pd.read_csv(p, dtype=str, keep_default_na=False)
-                if "image_url" not in df.columns and "image_path" in df.columns:
-                    df["image_url"] = df["image_path"]
-                elif "image_path" not in df.columns and "image_url" in df.columns:
-                    df["image_path"] = df["image_url"]
                 for col in DATA_COLUMNS:
                     if col not in df.columns:
                         df[col] = ""
@@ -643,7 +574,7 @@ def merge_and_normalize(sources: list[str] = None, output_file: str = "data/scra
                 existing["name"] = f"{row['name']} ({existing['name']})"
 
             # Merge fields
-            for col in ["dish_en", "dish_kh", "price_usd", "lat", "lng", "rating", "open_hour", "close_hour", "phone_public", "page_url", "image_url", "image_path", "menu"]:
+            for col in ["dish_en", "dish_kh", "price_usd", "lat", "lng", "rating", "open_hour", "close_hour", "phone_public", "page_url", "menu"]:
                 if not existing[col] and row[col]:
                     existing[col] = row[col]
 
@@ -698,11 +629,9 @@ def merge_and_normalize(sources: list[str] = None, output_file: str = "data/scra
     has_contact = final_df["phone_public"].ne("") | final_df["page_url"].ne("")
     has_coords = final_df["lat"].ne("") & final_df["lng"].ne("")
     has_hours = final_df["open_hour"].ne("")
-    has_image = final_df["image_url"].str.startswith("http") | final_df["image_path"].str.startswith("http")
 
     print("\n--- Nationwide Cambodia Dataset Quality Report ---")
     print(f"Total Unique Places:                {len(final_df)}")
-    print(f"Food Image Coverage:                {has_image.mean():.1%} ({has_image.sum()} places)")
     print(f"Price Coverage (USD):               {has_price.mean():.1%} ({has_price.sum()} places)")
     print(f"Ordering / Contact Coverage:        {has_contact.mean():.1%} ({has_contact.sum()} places)")
     print(f"Khmer Content Coverage:             {has_khmer.mean():.1%} ({has_khmer.sum()} places)")

@@ -97,7 +97,7 @@ def scrape_grabfood_merchants() -> list:
                 "description": f"GrabFood restaurant in {area}, Cambodia. Order via the Grab app: {loc}",
                 "tags": "grabfood;delivery;restaurant", "price_usd": "", "area": area, "lat": "", "lng": "",
                 "rating": "", "open_hour": "", "close_hour": "", "source": "grabfood-sitemap", "source_url": loc,
-                "date": TODAY, "image_path": "", "phone_public": "", "page_url": kh_url,
+                "date": TODAY, "phone_public": "", "page_url": kh_url,
             })
             added += 1
         print(f"  {area}: {added}")

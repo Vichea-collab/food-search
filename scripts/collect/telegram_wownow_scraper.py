@@ -130,13 +130,6 @@ def scrape_wownow_telegram(max_pages: int = 5, limit_deals: int = 100) -> list[d
             raw_text = text_el.get_text("\n", strip=True)
             norm_text = clean_fancy_chars(raw_text)
 
-            photo_el = p.select_one(".tgme_widget_message_photo_wrap")
-            photo_url = ""
-            if photo_el and "style" in photo_el.attrs:
-                m = re.search(r"background-image:url\('([^']+)'\)", photo_el["style"])
-                if m:
-                    photo_url = m.group(1)
-
             time_el = p.select_one("time")
             date_str = ""
             if time_el and "datetime" in time_el.attrs:
@@ -187,8 +180,6 @@ def scrape_wownow_telegram(max_pages: int = 5, limit_deals: int = 100) -> list[d
                 "source": "wownow-telegram",
                 "source_url": f"https://t.me/{msg_id}",
                 "date": date_str or "2026-11-05",
-                "image_url": photo_url,
-                "image_path": photo_url,
                 "phone_public": "",
                 "page_url": "https://www.wownow-kh.com/",
             })
@@ -221,4 +212,4 @@ if __name__ == "__main__":
         print(f"Saved to {out_path}")
         print("Sample deals with price & ordering:")
         for d in deals[:4]:
-            print(f"- {d['name']} | Price: ${d['price_usd']} | Dish: {d['dish_en']} | Img: {bool(d['image_path'])}")
+            print(f"- {d['name']} | Price: ${d['price_usd']} | Dish: {d['dish_en']}")

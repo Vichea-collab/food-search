@@ -81,7 +81,6 @@ def scrape_foodchow() -> list[dict]:
                     "source": "foodchow",
                     "source_url": URL,
                     "date": "2026-11-04",
-                    "image_path": "",
                     "phone_public": "",
                     "page_url": URL,
                 })
@@ -116,7 +115,6 @@ def scrape_foodchow() -> list[dict]:
                         "source": "foodchow",
                         "source_url": URL,
                         "date": "2026-11-04",
-                        "image_path": "",
                         "phone_public": "",
                         "page_url": URL,
                     })

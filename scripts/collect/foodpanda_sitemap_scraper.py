@@ -334,7 +334,6 @@ def scrape_foodpanda_restaurants(max_items: int = 1500) -> list[dict]:
             "source": "foodpanda",
             "source_url": en_url,
             "date": "2026-11-05",
-            "image_path": "",
             "phone_public": "",
             "page_url": kh_url,
         })

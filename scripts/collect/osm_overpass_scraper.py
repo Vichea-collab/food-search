@@ -197,7 +197,6 @@ def osm_element_to_row(elem: dict, khan: str) -> dict | None:
         "source": "openstreetmap",
         "source_url": osm_url,
         "date": "2026-11-04",
-        "image_path": "",
         "phone_public": phone,
         "page_url": page_url,
     }

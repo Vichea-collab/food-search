@@ -98,7 +98,6 @@ def scrape_grabfood_categories() -> list[dict]:
                 "source": "grabfood",
                 "source_url": full_url,
                 "date": "2026-11-04",
-                "image_path": "",
                 "phone_public": "",
                 "page_url": full_url.replace("/kh/en/", "/kh/km/"),
             })

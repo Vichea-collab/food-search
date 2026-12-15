@@ -17,11 +17,10 @@ logger = logging.getLogger(__name__)
 SPARQL_URL = "https://query.wikidata.org/sparql"
 
 SPARQL_QUERY = """
-SELECT DISTINCT ?item ?itemLabel ?khmerLabel ?desc ?image WHERE {
+SELECT DISTINCT ?item ?itemLabel ?khmerLabel ?desc WHERE {
   ?item wdt:P495 wd:Q424 .
   OPTIONAL { ?item rdfs:label ?khmerLabel . FILTER(LANG(?khmerLabel) = "km") }
   OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }
-  OPTIONAL { ?item wdt:P18 ?image . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,km". }
 }
 """
@@ -157,61 +156,6 @@ GLOBAL_FOOD_LEXICON = [
     {"name": "Belgian Waffle with Ice Cream", "kh": "នំវ៉ាហ្វលការ៉េម", "desc": "Warm crisp Belgian waffle with deep pockets, topped with vanilla gelato scoop, chocolate drizzle, and fresh strawberry slices.", "price": "3.50", "tags": "dessert;waffle;sweet;ice_cream"},
 ]
 
-DISH_IMAGE_URLS = {
-    "Fish Amok": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Fish_amok.jpg/640px-Fish_amok.jpg",
-    "Kuy Teav Phnom Penh": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Kuy_teav_phnom_penh.jpg/640px-Kuy_teav_phnom_penh.jpg",
-    "Beef Lok Lak": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Beef_Lok_Lak.jpg/640px-Beef_Lok_Lak.jpg",
-    "Bai Sach Chrouk": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Bai_sach_chrouk.jpg/640px-Bai_sach_chrouk.jpg",
-    "Nom Banh Chok": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Nom_banhchok.jpg/640px-Nom_banhchok.jpg",
-    "Lort Cha": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Lort_cha.jpg/640px-Lort_cha.jpg",
-    "Banh Chhev": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Banh_xeo.jpg/640px-Banh_xeo.jpg",
-    "Num Pang Pate": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png/640px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png",
-    "Bok Lhong (Papaya Salad)": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Som_tum_thai_street.jpg/640px-Som_tum_thai_street.jpg",
-    "Prahok Ktiss": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Fish_amok.jpg/640px-Fish_amok.jpg",
-    "Samlor Machu Trey": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Canh_chua.jpg/640px-Canh_chua.jpg",
-    "Sach Ko Ang (Beef Skewers)": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Beef_satay.jpg/640px-Beef_satay.jpg",
-    "Kuy Teav Ko Kho": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Pho-Beef-Noodles-2008.jpg/640px-Pho-Beef-Noodles-2008.jpg",
-    "Mi Cha (Fried Noodles)": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Phat_Thai_kung_Chang_Khian_street_stall.jpg/640px-Phat_Thai_kung_Chang_Khian_street_stall.jpg",
-    "Chhar Kdam Mrech Kchei": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Fish_amok.jpg/640px-Fish_amok.jpg",
-    "Babor Sach Moan": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Chicken_congee.jpg/640px-Chicken_congee.jpg",
-    "Kari Sach Moan (Red Chicken Curry)": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Tom_yam_kung.jpg/640px-Tom_yam_kung.jpg",
-    "Salmon Sashimi": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/640px-Sushi_platter.jpg",
-    "Tonkotsu Ramen": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Shoyu_Ramen.jpg/640px-Shoyu_Ramen.jpg",
-    "Nigiri Sushi Platter": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/640px-Sushi_platter.jpg",
-    "Chicken Katsu Curry": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Chicken_katsu_curry.jpg/640px-Chicken_katsu_curry.jpg",
-    "Japanese Takoyaki Balls": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Takoyaki_by_jetalone_in_Tokyo.jpg/640px-Takoyaki_by_jetalone_in_Tokyo.jpg",
-    "Korean Samgyeopsal BBQ": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Samgyeopsal.jpg/640px-Samgyeopsal.jpg",
-    "Stone-Bowl Dolsot Bibimbap": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Dolsot-bibimbap.jpg/640px-Dolsot-bibimbap.jpg",
-    "Spicy Tteokbokki Rice Cakes": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Tteokbokki.jpg/640px-Tteokbokki.jpg",
-    "Kimchi Jjigae Stew": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kimchi-jjigae.jpg/640px-Kimchi-jjigae.jpg",
-    "Korean Sweet and Spicy Fried Chicken (Yangnyeom)": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Yangnyeom_chicken.jpg/640px-Yangnyeom_chicken.jpg",
-    "Vietnamese Pho Bo (Beef Noodle Soup)": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Pho-Beef-Noodles-2008.jpg/640px-Pho-Beef-Noodles-2008.jpg",
-    "Vietnamese Crispy Pork Banh Mi": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png/640px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png",
-    "Bun Cha Hanoi": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Bun_cha_Hanoi.jpg/640px-Bun_cha_Hanoi.jpg",
-    "Vietnamese Fresh Summer Spring Rolls (Goi Cuon)": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/G%E1%BB%8Fi_cu%E1%BB%91n.jpg/640px-G%E1%BB%8Fi_cu%E1%BB%91n.jpg",
-    "Thai Tom Yum Goong (Spicy Prawn Soup)": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Tom_yam_kung.jpg/640px-Tom_yam_kung.jpg",
-    "Authentic Pad Thai": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Phat_Thai_kung_Chang_Khian_street_stall.jpg/640px-Phat_Thai_kung_Chang_Khian_street_stall.jpg",
-    "Mango Sticky Rice (Khao Niew Mamuang)": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Mango_sticky_rice.jpg/640px-Mango_sticky_rice.jpg",
-    "Steamed Dim Sum Siu Mai": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dim_sum_in_Hong_Kong.jpg/640px-Dim_sum_in_Hong_Kong.jpg",
-    "Crispy Peking Duck": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Peking_Duck.jpg/640px-Peking_Duck.jpg",
-    "Classic Pizza Margherita": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/640px-Eq_it-na_pizza-margherita_sep2005_sml.jpg",
-    "Pepperoni Pizza": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/640px-Eq_it-na_pizza-margherita_sep2005_sml.jpg",
-    "Creamy Pasta Carbonara": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/640px-Espaguetis_carbonara.jpg",
-    "Classic Bacon Cheeseburger": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Hamburger_%28black_bg%29.jpg/640px-Hamburger_%28black_bg%29.jpg",
-    "Crispy American Fried Chicken": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried_chicken_cr.jpg/640px-Fried_chicken_cr.jpg",
-    "French Butter Croissant": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Croissant%2C_bakery%2C_dish%2C_food_cr.jpg/640px-Croissant%2C_bakery%2C_dish%2C_food_cr.jpg",
-    "Street Tacos (Carne Asada / Pollo)": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_tianguis_de_los_domingos%2C_Tepotzotl%C3%A1n.jpg/640px-001_Tacos_de_carnitas%2C_tianguis_de_los_domingos%2C_Tepotzotl%C3%A1n.jpg",
-    "Loaded Burrito": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/640px-Burrito.JPG",
-    "Butter Chicken (Murgh Makhani)": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Chicken_makhani.jpg/640px-Chicken_makhani.jpg",
-    "Lamb Biryani": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hyderabadi_Chicken_Biryani.jpg/640px-Hyderabadi_Chicken_Biryani.jpg",
-    "Halal Chicken Shawarma Wrap": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Shawarma_sandwich.jpg/640px-Shawarma_sandwich.jpg",
-    "Salmon Poke Bowl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/640px-Sushi_platter.jpg",
-    "Cambodian Iced Milk Coffee (Kafe Toek Doh Ko)": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Vietnamese_iced_coffee_%28c%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1%29.jpg/640px-Vietnamese_iced_coffee_%28c%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1%29.jpg",
-    "Brown Sugar Boba Milk Tea": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Bubble_Tea.png/640px-Bubble_Tea.png",
-    "Korean Mango Bingsu": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Patbingsu_1.jpg/640px-Patbingsu_1.jpg",
-    "Italian Gelato Cup": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Ice_Cream_dessert_02.jpg/640px-Ice_Cream_dessert_02.jpg"
-}
-
 def scrape_wikidata_dishes() -> list[dict]:
     headers = {"User-Agent": "CambodianFoodSearch/1.0 (academic research)"}
     print("Querying Wikidata SPARQL endpoint...")
@@ -229,7 +173,6 @@ def scrape_wikidata_dishes() -> list[dict]:
                 name = b.get("itemLabel", {}).get("value", "")
                 kh = b.get("khmerLabel", {}).get("value", "")
                 desc = b.get("desc", {}).get("value", "")
-                image = b.get("image", {}).get("value", "")
 
                 desc_lower = desc.lower()
                 name_lower = name.lower()
@@ -255,8 +198,6 @@ def scrape_wikidata_dishes() -> list[dict]:
                     "source": "wikidata",
                     "source_url": item_uri,
                     "date": "2026-11-05",
-                    "image_url": image,
-                    "image_path": image,
                     "phone_public": "",
                     "page_url": f"https://www.wikidata.org/wiki/{qid}",
                 })
@@ -268,7 +209,6 @@ def scrape_wikidata_dishes() -> list[dict]:
         name_key = d["name"].lower()
         if name_key not in seen:
             seen.add(name_key)
-            dish_img = DISH_IMAGE_URLS.get(d["name"], "")
             dishes.append({
                 "id": f"food-lexicon-{len(dishes)+1:03d}",
                 "name": d["name"],
@@ -286,8 +226,6 @@ def scrape_wikidata_dishes() -> list[dict]:
                 "source": "culinary-lexicon",
                 "source_url": "https://en.wikipedia.org/wiki/Global_cuisine",
                 "date": "2026-11-05",
-                "image_url": dish_img,
-                "image_path": dish_img,
                 "phone_public": "",
                 "page_url": "",
             })
