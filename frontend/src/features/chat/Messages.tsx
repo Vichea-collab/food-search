@@ -168,7 +168,7 @@ function Reply({ data, at, emotion, onAsk, shown, onShown }: {
       ) : data.no_match ? (
         <div className="bubble">{data.no_match}</div>
       ) : results.length > 0 ? (
-        <div className="bubble">{t(data.provider === "photo" ? "photoLead" : "cardsLead")}</div>
+        <div className="bubble">{t("cardsLead")}</div>
       ) : null}
       {note && <p className={`note${o?.kind === "not_found" ? " warn" : ""}`}>{note}</p>}
       {data.unverified_note && <p className="note">{data.unverified_note}</p>}

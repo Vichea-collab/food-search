@@ -68,9 +68,6 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
         )}
       </div>
       <div className="place-side">
-        {p.image_url && (
-          <img className="place-thumb" src={p.image_url} alt={p.name} loading="lazy" />
-        )}
         {p.distance_km != null && (
           <div className="place-dist">
             <b>{distanceText(p.distance_km)}</b>

@@ -45,7 +45,6 @@ export interface Place {
   source_url: string | null;
   page_url: string | null;
   page_kind: "facebook" | "website" | null;
-  image_url?: string | null;
   menu?: MenuItem[];
   /** the dish asked for, on this place's menu (why it was found): "lok lak" -> Beef Lok Lak $4.00 */
   matched?: { name: string; price_usd: number }[];

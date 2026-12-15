@@ -258,15 +258,6 @@
   align-items: flex-end;
   gap: 6px;
 }
-.place-thumb {
-  width: 58px;
-  height: 58px;
-  border-radius: 8px;
-  object-fit: cover;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
-  border: 1px solid var(--line);
-  flex-shrink: 0;
-}
 
 /* distance is the number people decide on, so it gets the weight */
 .place-dist { text-align: right; line-height: 1.1; padding-top: 1px; }
