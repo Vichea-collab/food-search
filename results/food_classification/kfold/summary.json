@@ -1,0 +1,90 @@
+{
+  "features": "CLIP ViT-B-32 laion2b_s34b_b79k (scripts/photos/clip_features.py)",
+  "classifier": "StandardScaler + LogisticRegression(class_weight=balanced)",
+  "khmer_photos": 3411,
+  "khmer_dishes": 33,
+  "near_copy_groups": 3284,
+  "food101_train_photos": 10100,
+  "food101_eval_photos": 2525,
+  "left_out_wrong_labels": 218,
+  "kfold": {
+    "folds": 5,
+    "khmer_macro_f1_mean": 0.8027,
+    "khmer_macro_f1_std": 0.0215,
+    "khmer_macro_f1_per_fold": [
+      0.7799,
+      0.7845,
+      0.7918,
+      0.8301,
+      0.827
+    ],
+    "khmer_top1_all_folds": 0.7998,
+    "C_per_fold": {
+      "0": {
+        "C": 0.01,
+        "inner_macro_f1": {
+          "0.003": 0.7782,
+          "0.01": 0.7906,
+          "0.03": 0.7805,
+          "0.1": 0.7676
+        }
+      },
+      "1": {
+        "C": 0.01,
+        "inner_macro_f1": {
+          "0.003": 0.791,
+          "0.01": 0.7922,
+          "0.03": 0.783,
+          "0.1": 0.7753
+        }
+      },
+      "2": {
+        "C": 0.03,
+        "inner_macro_f1": {
+          "0.003": 0.7926,
+          "0.01": 0.8022,
+          "0.03": 0.8049,
+          "0.1": 0.7899
+        }
+      },
+      "3": {
+        "C": 0.003,
+        "inner_macro_f1": {
+          "0.003": 0.8069,
+          "0.01": 0.8053,
+          "0.03": 0.7993,
+          "0.1": 0.7926
+        }
+      },
+      "4": {
+        "C": 0.03,
+        "inner_macro_f1": {
+          "0.003": 0.7889,
+          "0.01": 0.7892,
+          "0.03": 0.7977,
+          "0.1": 0.7909
+        }
+      }
+    }
+  },
+  "single_split": {
+    "C": 0.1,
+    "val_macro_f1": {
+      "0.003": 0.7594,
+      "0.01": 0.751,
+      "0.03": 0.7588,
+      "0.1": 0.7626
+    },
+    "test_photos": 381,
+    "khmer_macro_f1": 0.8382
+  },
+  "dishes_single_split_off_by_more_than_0.15": [
+    "kh_bai_sach_chrouk",
+    "kh_bok_lhong",
+    "kh_borbor",
+    "kh_kuy_teav",
+    "kh_samlor_machu",
+    "kh_samlor_proher"
+  ],
+  "seconds": 33
+}

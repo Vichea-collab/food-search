@@ -1,0 +1,34 @@
+dish,photos,known_wrong,k,silhouette,cluster_sizes
+kh_amok_trey,219,7,3,0.1693,139 52 28
+kh_bai_sach_chrouk,92,24,3,0.2853,52 35 5
+kh_banh_chhev,85,6,5,0.141,26 21 19 17 2
+kh_beef_salad,159,1,6,0.1804,65 39 22 15 9 9
+kh_beef_stew,89,1,3,0.2187,53 23 13
+kh_bok_lhong,173,21,2,0.1529,113 60
+kh_borbor,194,13,2,0.2073,154 40
+kh_cha_kdam_kampot,39,1,2,0.2401,27 12
+kh_cha_kney,77,0,7,0.2591,26 25 9 8 4 3 2
+kh_chha_kdao,67,5,2,0.2059,48 19
+kh_fried_spider,163,24,3,0.19,82 41 40
+kh_kanh,23,0,2,0.1757,17 6
+kh_kari,125,3,2,0.2553,73 52
+kh_khor,129,3,2,0.249,99 30
+kh_kuy_teav,169,31,2,0.2805,135 34
+kh_lok_lak,253,1,8,0.2016,53 48 44 43 22 19 17 7
+kh_lort_cha,100,4,7,0.173,30 22 16 15 7 6 4
+kh_nhoam_svay,44,2,2,0.369,41 3
+kh_num_ansorm_chek,57,5,6,0.1834,23 14 8 7 3 2
+kh_num_banh_chok,168,15,5,0.2786,68 52 18 16 14
+kh_num_kom,34,0,2,0.4153,31 3
+kh_num_pang,135,18,2,0.2426,94 41
+kh_prahok_ktiss,132,5,5,0.2527,51 34 26 11 10
+kh_sach_ko_ang,105,5,2,0.2857,87 18
+kh_salted_crab,88,0,2,0.3106,61 27
+kh_samlor_korko,103,6,7,0.2518,38 35 9 9 7 4 1
+kh_samlor_machu,140,3,4,0.2571,61 50 15 14
+kh_samlor_proher,78,3,4,0.2829,37 30 9 2
+kh_sankhya_lapov,72,3,2,0.2797,66 6
+kh_shrimp_salad,74,0,2,0.233,50 24
+kh_sngao_ngam_ngov,111,3,4,0.22,45 37 26 3
+kh_steamed_fish_soy,50,0,2,0.221,36 14
+kh_teuk_kroeung,82,5,3,0.1863,35 27 20

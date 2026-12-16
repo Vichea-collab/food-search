@@ -90,8 +90,8 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <rect x="119" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <g transform="translate(138.5 240.5)" fill="none" stroke="#88531a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 4-4 4 4"/></g>
 <text x="181" y="248" class="node">Labeled photos</text>
-<text x="181" y="269" class="detail">Food-101 (101 dishes)</text>
-<text x="181" y="286" class="detail">Khmer food (33 dishes)</text>
+<text x="181" y="269" class="detail">101 Food-101 dishes</text>
+<text x="181" y="286" class="detail">33 Khmer dishes</text>
 <rect x="427" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-laion" xlink:href="#mark-laion" transform="translate(444.5 238.5) scale(0.28)"/>
 <text x="489" y="248" class="node">Audit the images</text>
@@ -105,18 +105,18 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <rect x="119" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(136.5 408.5) scale(0.28)"/>
 <text x="181" y="418" class="node">Training set</text>
-<text x="181" y="439" class="detail">Balance dish classes</text>
+<text x="181" y="439" class="detail">200 samples per dish</text>
 <text x="181" y="456" class="detail">Crop, flip and RandAugment</text>
 <rect x="427" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <g transform="translate(446.5 410.5)" fill="none" stroke="#1f538d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16m-10-15v6m6 0v6m-8 0v6"/></g>
 <text x="489" y="418" class="node">Validation set</text>
-<text x="489" y="439" class="detail">Choose the best epoch</text>
+<text x="489" y="439" class="detail">Select the best epoch</text>
 <text x="489" y="456" class="detail">and calibrate confidence</text>
 <rect x="735" y="389" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <g transform="translate(754.5 410.5)" fill="none" stroke="#1f538d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Zm8 0v5h4M9 12h6m-6 4h6"/></g>
 <text x="797" y="418" class="node">Held-out test set</text>
-<text x="797" y="439" class="detail">Official Food-101 test set</text>
-<text x="797" y="456" class="detail">and Khmer test photos</text>
+<text x="797" y="439" class="detail">25,250 Food-101 photos</text>
+<text x="797" y="456" class="detail">407 Khmer + 60 extra</text>
 <rect x="119" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(136.5 577.5) scale(0.28)"/>
 <text x="181" y="587" class="node">Train EfficientNet-B0</text>
@@ -125,8 +125,8 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <rect x="427" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(444.5 577.5) scale(0.28)"/>
 <text x="489" y="587" class="node">Calibrate confidence</text>
-<text x="489" y="608" class="detail">Fit a temperature and</text>
-<text x="489" y="625" class="detail">estimate thresholds</text>
+<text x="489" y="608" class="detail">Fit the temperature on</text>
+<text x="489" y="625" class="detail">validation photos</text>
 <rect x="735" y="558" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-matplotlib" xlink:href="#mark-matplotlib" transform="translate(752.5 577.5) scale(0.28)"/>
 <text x="797" y="587" class="node">Evaluate the model</text>
@@ -150,8 +150,8 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <rect x="735" y="860" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(752.5 879.5) scale(0.28)"/>
 <text x="797" y="889" class="node">Rank the dishes</text>
-<text x="797" y="910" class="detail">Calibrated softmax</text>
-<text x="797" y="927" class="detail">ranks the top 3 dishes</text>
+<text x="797" y="910" class="detail">Apply temperature scaling</text>
+<text x="797" y="927" class="detail">and softmax for the top 3</text>
 <rect x="427" y="860" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-react" xlink:href="#mark-react" transform="translate(444.5 879.5) scale(0.28)"/>
 <text x="489" y="889" class="node">Show the prediction</text>
@@ -169,8 +169,8 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <text x="797" y="1089" class="detail">find nearby restaurants</text>
 <rect x="1090" y="224" width="33" height="33" rx="8" fill="#f8ebcc"/>
 <g transform="translate(1094.5 228.5)" fill="none" stroke="#88531a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 4-4 4 4"/></g>
-<text x="1163" y="238" class="tech">Food-101 and Khmer photos</text>
-<text x="1163" y="257" class="tech-detail">Image labels and class IDs</text>
+<text x="1163" y="238" class="tech">Kaggle and Khmer sources</text>
+<text x="1163" y="257" class="tech-detail">134 dish labels and class IDs</text>
 <use href="#mark-laion" xlink:href="#mark-laion" transform="translate(1103.5 282) scale(0.33)"/>
 <text x="1163" y="296" class="tech">OpenCLIP · LAION weights</text>
 <text x="1163" y="315" class="tech-detail">Identify near-duplicate photos</text>
@@ -185,7 +185,7 @@ text { font-family: Arial, "Liberation Sans", sans-serif; fill: #172c41; }
 <text x="1163" y="583" class="tech-detail">Transfer learning and inference</text>
 <use href="#mark-pytorch" xlink:href="#mark-pytorch" transform="translate(1087.5 609.5) scale(0.3)"/><use href="#mark-laion" xlink:href="#mark-laion" transform="translate(1122.5 609.5) scale(0.3)"/>
 <text x="1163" y="622" class="tech">Small CNN and zero-shot CLIP</text>
-<text x="1163" y="641" class="tech-detail">Baseline models for comparison</text>
+<text x="1163" y="641" class="tech-detail">Notebook comparison models</text>
 <use href="#mark-matplotlib" xlink:href="#mark-matplotlib" transform="translate(1103.5 666) scale(0.33)"/>
 <text x="1163" y="680" class="tech">Matplotlib and Grad-CAM</text>
 <text x="1163" y="699" class="tech-detail">Evaluation plots and heatmaps</text>

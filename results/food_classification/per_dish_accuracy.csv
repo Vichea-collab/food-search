@@ -1,118 +1,135 @@
 ,Small CNN,EfficientNet-B0,CLIP zero-shot
-Apple pie,0.212,0.616,0.556
-Baby back ribs,0.676,0.848,0.804
-Baklava,0.64,0.904,0.812
-Beef carpaccio,0.804,0.924,0.864
-Beef tartare,0.66,0.856,0.68
-Beet salad,0.556,0.772,0.688
-Beignets,0.772,0.908,0.852
-Bibimbap,0.832,0.944,0.888
-Bread pudding,0.296,0.64,0.672
-Breakfast burrito,0.22,0.796,0.752
-Bruschetta,0.52,0.776,0.796
-Caesar salad,0.736,0.928,0.904
-Cannoli,0.624,0.948,0.876
-Caprese salad,0.624,0.896,0.78
-Carrot cake,0.7,0.86,0.852
-Ceviche,0.408,0.728,0.608
-Cheesecake,0.456,0.736,0.744
-Cheese plate,0.556,0.908,0.896
-Chicken curry,0.496,0.792,0.536
-Chicken quesadilla,0.648,0.864,0.824
-Chicken wings,0.732,0.932,0.9
-Chocolate cake,0.588,0.768,0.708
-Chocolate mousse,0.372,0.756,0.676
-Churros,0.72,0.908,0.832
-Clam chowder,0.756,0.928,0.9
-Club sandwich,0.728,0.916,0.9
-Crab cakes,0.468,0.816,0.84
-Crème brûlée,0.812,0.936,0.896
-Croque madame,0.772,0.904,0.852
-Cup cakes,0.66,0.928,0.8
-Deviled eggs,0.82,0.952,0.904
-Donuts,0.476,0.884,0.896
-Dumplings,0.832,0.896,0.892
-Edamame,0.972,0.996,0.996
-Eggs Benedict,0.792,0.908,0.9
-Escargots,0.76,0.904,0.832
-Falafel,0.552,0.82,0.732
-Filet mignon,0.444,0.732,0.548
-Fish and chips,0.684,0.924,0.936
-Foie gras,0.312,0.684,0.72
-French fries,0.832,0.96,0.888
-French onion soup,0.724,0.864,0.852
-French toast,0.52,0.832,0.832
-Fried calamari,0.672,0.88,0.832
-Fried rice,0.66,0.912,0.848
-Frozen yogurt,0.712,0.984,0.868
-Garlic bread,0.584,0.772,0.832
-Gnocchi,0.44,0.824,0.62
-Greek salad,0.684,0.884,0.856
-Grilled cheese sandwich,0.556,0.844,0.74
-Grilled salmon,0.372,0.804,0.72
-Guacamole,0.82,0.944,0.872
-Gyoza,0.632,0.908,0.828
-Hamburger,0.54,0.84,0.788
-Hot and sour soup,0.888,0.952,0.88
-Hot dog,0.508,0.896,0.9
-Huevos rancheros,0.316,0.764,0.744
-Hummus,0.356,0.808,0.808
-Ice cream,0.356,0.772,0.684
-Lasagna,0.496,0.76,0.656
-Lobster bisque,0.84,0.86,0.852
-Lobster roll sandwich,0.7,0.944,0.872
-Macaroni and cheese,0.652,0.84,0.748
-Macarons,0.816,0.972,0.96
-Miso soup,0.82,0.948,0.852
-Mussels,0.828,0.932,0.916
-Nachos,0.544,0.876,0.848
-Omelette,0.356,0.752,0.864
-Onion rings,0.72,0.952,0.896
-Oysters,0.868,0.952,0.968
-Pad thai,0.812,0.96,0.892
-Paella,0.612,0.88,0.868
-Pancakes,0.7,0.896,0.88
-Panna cotta,0.496,0.804,0.84
-Peking duck,0.612,0.86,0.844
-Pho,0.88,0.964,0.856
-Pizza,0.7,0.94,0.956
-Pork chop,0.284,0.604,0.764
-Poutine,0.76,0.908,0.94
-Prime rib,0.748,0.852,0.756
-Pulled pork sandwich,0.564,0.892,0.816
-Ramen,0.616,0.86,0.772
-Ravioli,0.316,0.684,0.644
-Red velvet cake,0.808,0.916,0.864
-Risotto,0.46,0.792,0.764
-Samosa,0.484,0.812,0.852
-Sashimi,0.764,0.936,0.94
-Scallops,0.532,0.764,0.724
-Seaweed salad,0.832,0.924,0.936
-Shrimp and grits,0.552,0.832,0.82
-Spaghetti bolognese,0.9,0.96,0.908
-Spaghetti carbonara,0.892,0.944,0.956
-Spring rolls,0.612,0.892,0.776
-Steak,0.304,0.564,0.568
-Strawberry shortcake,0.74,0.848,0.756
-Sushi,0.652,0.872,0.908
-Tacos,0.496,0.812,0.844
-Takoyaki,0.624,0.944,0.808
-Tiramisu,0.596,0.844,0.72
-Tuna tartare,0.4,0.724,0.648
-Waffles,0.656,0.912,0.852
-Raw shrimp salad (plea bongkea),0.75,0.9166666666666666,0.6666666666666666
-Khor (caramelised braised pork),0.7,0.9,0.15
-Beef stew (sach ko kho),0.4,0.7333333333333333,0.6
-Stir-fried ginger (cha kney),1.0,0.9166666666666666,0.5
-Salted crab (kdam prai),0.8421052631578947,1.0,0.10526315789473684
-Khmer curry (kari),1.0,0.8461538461538461,0.6153846153846154
-Lok lak,0.8125,1.0,0.0
-Num banh chok,0.8125,0.875,0.1875
-Beef salad (plea sach ko),0.6428571428571429,1.0,0.5
-Prahok ktiss,0.8,1.0,0.0
-Samlor korko,0.7857142857142857,0.8571428571428571,0.0
-Sour soup (samlor machu),0.625,0.9375,0.0625
-Sngao ngam ngov (soup with pickled lime),0.6666666666666666,0.7142857142857143,0.09523809523809523
-Vegetable soup (samlor proher),0.6428571428571429,0.7857142857142857,0.5714285714285714
-Kanh (minced beef salad),0.8333333333333334,0.6666666666666666,0.5
-Steamed fish with soy sauce,1.0,1.0,1.0
+Apple pie,0.224,0.624,0.552
+Baby back ribs,0.684,0.864,0.804
+Baklava,0.596,0.908,0.812
+Beef carpaccio,0.764,0.896,0.864
+Beef tartare,0.676,0.824,0.68
+Beet salad,0.616,0.796,0.684
+Beignets,0.772,0.908,0.848
+Bibimbap,0.772,0.94,0.88
+Bread pudding,0.304,0.696,0.668
+Breakfast burrito,0.224,0.804,0.744
+Bruschetta,0.532,0.788,0.796
+Caesar salad,0.744,0.908,0.888
+Cannoli,0.504,0.936,0.876
+Caprese salad,0.636,0.884,0.78
+Carrot cake,0.64,0.864,0.84
+Ceviche,0.384,0.748,0.608
+Cheesecake,0.52,0.744,0.74
+Cheese plate,0.58,0.9,0.892
+Chicken curry,0.476,0.764,0.532
+Chicken quesadilla,0.68,0.856,0.82
+Chicken wings,0.688,0.916,0.9
+Chocolate cake,0.568,0.764,0.708
+Chocolate mousse,0.352,0.72,0.672
+Churros,0.74,0.908,0.816
+Clam chowder,0.692,0.908,0.896
+Club sandwich,0.712,0.908,0.896
+Crab cakes,0.444,0.824,0.84
+Crème brûlée,0.792,0.94,0.864
+Croque madame,0.792,0.924,0.852
+Cup cakes,0.596,0.944,0.8
+Deviled eggs,0.8,0.948,0.904
+Donuts,0.392,0.88,0.896
+Dumplings,0.832,0.88,0.884
+Edamame,0.972,0.996,0.992
+Eggs Benedict,0.74,0.904,0.9
+Escargots,0.732,0.916,0.828
+Falafel,0.508,0.808,0.732
+Filet mignon,0.44,0.744,0.548
+Fish and chips,0.672,0.916,0.936
+Foie gras,0.292,0.72,0.72
+French fries,0.812,0.944,0.884
+French onion soup,0.824,0.884,0.852
+French toast,0.604,0.788,0.832
+Fried calamari,0.644,0.896,0.832
+Fried rice,0.648,0.872,0.828
+Frozen yogurt,0.7,0.976,0.864
+Garlic bread,0.584,0.808,0.808
+Gnocchi,0.48,0.808,0.616
+Greek salad,0.664,0.876,0.856
+Grilled cheese sandwich,0.568,0.868,0.74
+Grilled salmon,0.392,0.828,0.72
+Guacamole,0.82,0.94,0.872
+Gyoza,0.652,0.896,0.828
+Hamburger,0.524,0.864,0.788
+Hot and sour soup,0.908,0.956,0.88
+Hot dog,0.496,0.896,0.884
+Huevos rancheros,0.284,0.748,0.744
+Hummus,0.292,0.828,0.784
+Ice cream,0.316,0.776,0.68
+Lasagna,0.552,0.8,0.652
+Lobster bisque,0.872,0.88,0.808
+Lobster roll sandwich,0.764,0.944,0.872
+Macaroni and cheese,0.66,0.852,0.74
+Macarons,0.728,0.98,0.96
+Miso soup,0.832,0.916,0.812
+Mussels,0.84,0.916,0.916
+Nachos,0.54,0.856,0.844
+Omelette,0.428,0.768,0.848
+Onion rings,0.672,0.928,0.892
+Oysters,0.816,0.936,0.968
+Pad thai,0.768,0.952,0.78
+Paella,0.608,0.856,0.868
+Pancakes,0.696,0.92,0.876
+Panna cotta,0.492,0.852,0.832
+Peking duck,0.556,0.836,0.844
+Pho,0.796,0.912,0.836
+Pizza,0.7,0.944,0.956
+Pork chop,0.252,0.6,0.76
+Poutine,0.74,0.888,0.94
+Prime rib,0.728,0.868,0.756
+Pulled pork sandwich,0.536,0.82,0.808
+Ramen,0.616,0.92,0.744
+Ravioli,0.332,0.692,0.632
+Red velvet cake,0.824,0.904,0.864
+Risotto,0.512,0.796,0.756
+Samosa,0.484,0.84,0.844
+Sashimi,0.788,0.944,0.94
+Scallops,0.592,0.756,0.724
+Seaweed salad,0.82,0.9,0.932
+Shrimp and grits,0.556,0.84,0.82
+Spaghetti bolognese,0.836,0.952,0.896
+Spaghetti carbonara,0.828,0.948,0.952
+Spring rolls,0.568,0.888,0.72
+Steak,0.264,0.564,0.568
+Strawberry shortcake,0.76,0.872,0.756
+Sushi,0.692,0.88,0.908
+Tacos,0.416,0.796,0.836
+Takoyaki,0.676,0.924,0.808
+Tiramisu,0.652,0.824,0.716
+Tuna tartare,0.412,0.74,0.64
+Waffles,0.664,0.896,0.852
+Raw shrimp salad (plea bongkea),0.8333333333333334,0.75,0.6666666666666666
+Khor (caramelised braised pork),0.6,1.0,0.1
+Beef stew (sach ko kho),0.5333333333333333,0.6666666666666666,0.6
+Stir-fried ginger (cha kney),0.6666666666666666,0.8333333333333334,0.4166666666666667
+Salted crab (kdam prai),0.8333333333333334,0.9444444444444444,0.1111111111111111
+Khmer curry (kari),0.9230769230769231,0.9230769230769231,0.6153846153846154
+Lok lak,0.9375,1.0,0.0
+Num banh chok,0.75,1.0,0.1875
+Beef salad (plea sach ko),0.7142857142857143,0.9285714285714286,0.42857142857142855
+Prahok ktiss,1.0,1.0,0.0
+Samlor korko,0.8571428571428571,0.7142857142857143,0.0
+Sour soup (samlor machu),0.5625,0.875,0.0625
+Sngao ngam ngov (soup with pickled lime),0.5714285714285714,0.7142857142857143,0.09523809523809523
+Vegetable soup (samlor proher),0.5384615384615384,0.9230769230769231,0.6153846153846154
+Kanh (minced beef salad),0.6666666666666666,0.5,0.3333333333333333
+Steamed fish with soy sauce,1.0,0.9,1.0
+Fish amok (amok trey),0.8333333333333334,1.0,0.25
+Kuy teav noodle soup,0.2857142857142857,0.2857142857142857,0.42857142857142855
+Bai sach chrouk (pork rice),0.4166666666666667,0.5833333333333334,0.25
+Lort cha (fried pin noodles),0.5833333333333334,0.75,0.25
+Bok lhong (papaya salad),0.5,0.4,0.3
+Num pang (khmer baguette),0.6,0.7,0.1
+Sach ko ang (beef skewers),0.3333333333333333,0.5,0.4166666666666667
+Banh chhev (crispy crepe),0.5,0.75,0.25
+Borbor (rice porridge),0.42857142857142855,0.5714285714285714,0.42857142857142855
+Chha kdao (holy basil stir fry),0.5555555555555556,0.6666666666666666,0.1111111111111111
+Cha kdam kchey (Kampot green pepper crab),0.2727272727272727,0.9090909090909091,0.7272727272727273
+"Fried spider (a-ping, Skuon snack)",0.9,1.0,0.8
+Nhoam svay kchey (green mango salad with smoked fish),0.0,0.4166666666666667,0.5833333333333334
+Num ansorm chek (sticky rice cake with banana),0.5,1.0,0.125
+Num kom (pyramid sticky rice cakes with sweet coconut),0.3333333333333333,0.7777777777777778,0.1111111111111111
+Sankhya lapov (steamed pumpkin custard),0.7,0.9,0.9
+Teuk kroeung (fish dipping sauce with fresh vegetables),0.7692307692307693,0.9230769230769231,0.6923076923076923

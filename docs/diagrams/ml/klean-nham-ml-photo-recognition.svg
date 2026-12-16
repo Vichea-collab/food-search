@@ -96,11 +96,11 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <path d="M341 566H289" class="flow" marker-end="url(#flow-tip)"/>
 <rect x="48" y="695" width="1009" height="302" rx="16" fill="none" stroke="#bccedf" stroke-width="1.8"/>
 <use xlink:href="#mark-pytorch" transform="translate(71 717) scale(0.31)"/>
-<text x="113" y="741" class="zone" text-anchor="start">Inside EfficientNet-B0</text>
+<text x="113" y="741" class="zone" text-anchor="start">From image to prediction</text>
 <text x="73" y="780" class="sub" text-anchor="start">The convolutional neural network (CNN) turns image patterns into scores for 134 dishes.</text>
 <text x="72" y="831" class="node" text-anchor="start">Prepare input</text>
-<text x="72" y="861" class="body" text-anchor="start">Resize and crop to</text>
-<text x="72" y="884" class="body" text-anchor="start">224 × 224 pixels.</text>
+<text x="72" y="861" class="body" text-anchor="start">Resize short side to 256.</text>
+<text x="72" y="884" class="body" text-anchor="start">Center crop to 224 × 224.</text>
 <text x="72" y="907" class="body" text-anchor="start">Normalize RGB values.</text>
 <path d="M254 824h40" class="flow" marker-end="url(#flow-tip)"/>
 <text x="317" y="831" class="node" text-anchor="start">Extract features</text>
@@ -119,14 +119,14 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <text x="807" y="907" class="body" text-anchor="start">raw scores (logits).</text>
 <path d="M73 932H1031" stroke="#c2d1df" stroke-width="1.6"/>
 <text x="73" y="970" class="tag" text-anchor="start">Rank the dishes</text>
-<text x="228" y="970" class="body" text-anchor="start">Divide the scores by the learned temperature, then apply softmax and take the top three.</text>
+<text x="228" y="970" class="body" text-anchor="start">Divide the logits by 0.7979, apply softmax and select the three highest probabilities.</text>
 <rect x="1080" y="695" width="472" height="302" rx="16" fill="none" stroke="#b6a7d7" stroke-width="1.8"/>
 <text x="1103" y="740" class="zone" text-anchor="start">Grad-CAM</text>
 <text x="1529" y="740" class="edge" text-anchor="end">Offline analysis</text>
 <clipPath id="clip-1103-768"><rect x="1103" y="768" width="185" height="185" rx="12"/></clipPath><g clip-path="url(#clip-1103-768)"><use xlink:href="#grad-cam" transform="translate(1103 768) scale(0.578125)"/></g>
 <rect x="1103" y="768" width="185" height="185" rx="12" fill="none" stroke="#cfdae6" stroke-width="1.4"/>
 <text x="1309" y="799" class="node" text-anchor="start">Kuy teav</text>
-<text x="1309" y="829" class="edge" text-anchor="start">92% before calibration</text>
+<text x="1309" y="829" class="edge" text-anchor="start">92.2% before calibration</text>
 <text x="1309" y="868" class="body" text-anchor="start">Warmer colors highlight</text>
 <text x="1309" y="892" class="body" text-anchor="start">areas that contributed</text>
 <text x="1309" y="916" class="body" text-anchor="start">to the prediction.</text>

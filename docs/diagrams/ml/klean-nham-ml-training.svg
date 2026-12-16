@@ -30,7 +30,7 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#fff" stroke="none" stroke-width="1.8"/>
 <text x="49" y="38" class="brand" text-anchor="start">KLEAN NHAM</text>
 <text x="47" y="84" class="title" text-anchor="start">Training the food classifier</text>
-<text x="49" y="116" class="sub" text-anchor="start">EfficientNet-B0 learns 134 dish classes from Food-101 and Khmer photos.</text>
+<text x="49" y="116" class="sub" text-anchor="start">We trained the app’s EfficientNet-B0 on 101 Food-101 dishes and 33 Khmer dishes.</text>
 <path d="M1244 58H1298" class="flow" marker-end="url(#flow-tip)"/>
 <text x="1312" y="63" class="body" text-anchor="start">Training process</text>
 <path d="M1244 93H1298" class="data" marker-end="url(#data-tip)"/>
@@ -50,8 +50,8 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <rect x="72" y="212" width="310" height="108" rx="12" fill="none" stroke="#d3b273" stroke-width="1.8"/>
 <use xlink:href="#mark-pillow" transform="translate(90 231) scale(0.25)"/>
 <text x="125" y="250" class="node" text-anchor="start">Labeled photos</text>
-<text x="90" y="276" class="body" text-anchor="start">101 classes from Food-101</text>
-<text x="90" y="297" class="body" text-anchor="start">33 Khmer dish classes</text>
+<text x="90" y="276" class="body" text-anchor="start">Food-101 from Kaggle</text>
+<text x="90" y="297" class="body" text-anchor="start">Khmer food photos</text>
 <rect x="454" y="212" width="310" height="108" rx="12" fill="none" stroke="#d3b273" stroke-width="1.8"/>
 <use xlink:href="#mark-laion" transform="translate(472 231) scale(0.25)"/>
 <text x="507" y="250" class="node" text-anchor="start">Review Khmer photos</text>
@@ -64,17 +64,17 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <text x="854" y="297" class="body" text-anchor="start">training and prediction.</text>
 <rect x="1218" y="212" width="310" height="108" rx="12" fill="none" stroke="#a6bed6" stroke-width="1.8"/>
 <text x="1236" y="250" class="node" text-anchor="start">Split the data</text>
-<text x="1236" y="276" class="body" text-anchor="start">Reserve validation photos.</text>
-<text x="1236" y="297" class="body" text-anchor="start">Keep test photos separate.</text>
+<text x="1236" y="276" class="body" text-anchor="start">73,171 training photos</text>
+<text x="1236" y="297" class="body" text-anchor="start">5,549 validation photos</text>
 <path d="M1290 320V373H195V521" class="data" marker-end="url(#data-tip)"/>
 <path d="M1373 320V402H795V521" class="data" marker-end="url(#data-tip)"/>
 <path d="M1099 402V521" class="data" marker-end="url(#data-tip)"/>
 <path d="M1510 320V431H1404V521" class="data" marker-end="url(#data-tip)"/>
 <text x="221" y="365" class="tag" text-anchor="start">Training photos</text>
 <text x="811" y="394" class="tag" text-anchor="start">Validation photos</text>
-<text x="1409" y="423" class="tag" text-anchor="start">Test photos</text>
+<text x="1498" y="423" class="tag" text-anchor="end">25,657 test photos + 60 extra</text>
 <rect x="72" y="521" width="246" height="136" rx="12" fill="none" stroke="#a6bed6" stroke-width="1.8"/>
-<text x="90" y="562" class="node" text-anchor="start">Build batches</text>
+<text x="90" y="562" class="node" text-anchor="start">Batches of 48</text>
 <text x="90" y="588" class="body" text-anchor="start">Sample 200 per class each</text>
 <text x="90" y="609" class="body" text-anchor="start">epoch. Apply crops, flips</text>
 <text x="90" y="630" class="body" text-anchor="start">and RandAugment.</text>
@@ -91,9 +91,9 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <text x="690" y="630" class="body" text-anchor="start">mean recall.</text>
 <rect x="986" y="521" width="226" height="136" rx="12" fill="none" stroke="#b6a7d7" stroke-width="1.8"/>
 <text x="1004" y="562" class="node" text-anchor="start">Calibrate</text>
-<text x="1004" y="588" class="body" text-anchor="start">Fit a temperature and</text>
-<text x="1004" y="609" class="body" text-anchor="start">estimate confidence</text>
-<text x="1004" y="630" class="body" text-anchor="start">thresholds.</text>
+<text x="1004" y="588" class="body" text-anchor="start">Fit the temperature on</text>
+<text x="1004" y="609" class="body" text-anchor="start">validation photos.</text>
+<text x="1004" y="630" class="body" text-anchor="start">T = 0.7979</text>
 <rect x="1280" y="521" width="248" height="136" rx="12" fill="none" stroke="#8cbeb1" stroke-width="1.8"/>
 <use xlink:href="#mark-matplotlib" transform="translate(1298 543) scale(0.25)"/>
 <text x="1333" y="562" class="node" text-anchor="start">Test the model</text>
@@ -114,8 +114,8 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <text x="951" y="739" class="edge" text-anchor="middle">No</text>
 <rect x="986" y="700" width="226" height="106" rx="12" fill="none" stroke="#b6a7d7" stroke-width="1.8"/>
 <text x="1004" y="737" class="node" text-anchor="start">Load best model</text>
-<text x="1004" y="763" class="body" text-anchor="start">Use the epoch with the</text>
-<text x="1004" y="784" class="body" text-anchor="start">best validation score.</text>
+<text x="1004" y="763" class="body" text-anchor="start">Epoch 12 had the best</text>
+<text x="1004" y="784" class="body" text-anchor="start">mean score of 76.02%.</text>
 <path d="M1099 700V657" class="flow" marker-end="url(#flow-tip)"/>
 <path d="M1212 589H1280" class="flow" marker-end="url(#flow-tip)"/>
 <path d="M1404 657V700" class="flow" marker-end="url(#flow-tip)"/>

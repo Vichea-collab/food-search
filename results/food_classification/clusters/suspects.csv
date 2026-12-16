@@ -1,0 +1,81 @@
+rank,entry,dish,suspicion,looks_like,margin,far_z,cluster_size,k,why
+1,kh_samlor_proher/bg_79f5de609c,kh_samlor_proher,0.993,kh_teuk_kroeung,0.1422,5.33,30,4,closer to kh_teuk_kroeung; far from its group
+2,kh_salted_crab/bg_687d8a15e3,kh_salted_crab,0.9923,kh_fried_spider,0.1255,6.48,27,2,closer to kh_fried_spider; far from its group
+3,kh_lok_lak/ov_07a0133d,kh_lok_lak,0.9916,macaroni_and_cheese,0.1796,4.27,53,8,closer to macaroni_and_cheese; far from its group
+4,kh_lort_cha/0046,kh_lort_cha,0.9908,pizza,0.1303,5.23,22,7,closer to pizza; far from its group
+5,kh_borbor/ov_dfd1a057,kh_borbor,0.9904,tacos,0.1357,4.65,154,2,closer to tacos; far from its group
+6,kh_salted_crab/bg_36b3aa6def,kh_salted_crab,0.989,kh_teuk_kroeung,0.1165,5.88,27,2,closer to kh_teuk_kroeung; far from its group
+7,kh_samlor_proher/bg_7b772cd4d6,kh_samlor_proher,0.9877,kh_borbor,0.1215,4.68,30,4,closer to kh_borbor; far from its group
+8,kh_salted_crab/bg_c7f7f7e40e,kh_salted_crab,0.9839,kh_fried_spider,0.1036,5.47,27,2,closer to kh_fried_spider; far from its group
+9,kh_salted_crab/bg_ce6711b2cb,kh_salted_crab,0.9825,kh_fried_spider,0.0933,6.56,27,2,closer to kh_fried_spider; far from its group
+10,kh_num_pang/ov_a4df3a6a,kh_num_pang,0.9807,ice_cream,0.2823,3.09,41,2,closer to ice_cream; far from its group
+11,kh_shrimp_salad/bg_caecc7bead,kh_shrimp_salad,0.9803,kh_teuk_kroeung,0.0917,5.64,24,2,closer to kh_teuk_kroeung; far from its group
+12,kh_bai_sach_chrouk/bg_789fd72a6d,kh_bai_sach_chrouk,0.9774,kh_teuk_kroeung,0.1371,3.11,52,3,closer to kh_teuk_kroeung; far from its group
+13,kh_lok_lak/ov_7b986950,kh_lok_lak,0.9774,crab_cakes,0.1546,2.98,53,8,closer to crab_cakes
+14,kh_khor/bg_c2f3bcef3b,kh_khor,0.9768,kh_bai_sach_chrouk,0.1862,2.85,99,2,closer to kh_bai_sach_chrouk
+15,kh_salted_crab/bg_0a888abd87,kh_salted_crab,0.9762,kh_fried_spider,0.0908,4.49,27,2,closer to kh_fried_spider; far from its group
+16,kh_amok_trey/ov_9070b63d,kh_amok_trey,0.9751,kh_num_kom,0.1173,3.29,52,3,closer to kh_num_kom; far from its group
+17,kh_amok_trey/bg_180919f48a,kh_amok_trey,0.9723,kh_num_kom,0.1408,2.76,52,3,closer to kh_num_kom
+18,kh_amok_trey/ov_c788e219,kh_amok_trey,0.9706,ceviche,0.0843,4.12,52,3,closer to ceviche; far from its group
+19,kh_cha_kney/bg_ab29bdd2fa,kh_cha_kney,0.97,french_fries,0.0803,4.41,8,7,closer to french_fries; far from its group
+20,kh_sach_ko_ang/0020,kh_sach_ko_ang,0.9698,kh_samlor_machu,0.1772,2.53,87,2,closer to kh_samlor_machu
+21,kh_lort_cha/0018,kh_lort_cha,0.9673,kh_borbor,0.1006,3.11,22,7,closer to kh_borbor; far from its group
+22,kh_samlor_proher/bg_d2861b54f4,kh_samlor_proher,0.9644,kh_teuk_kroeung,0.0852,3.36,9,4,closer to kh_teuk_kroeung; far from its group
+23,kh_lok_lak/ov_0ba8ea30,kh_lok_lak,0.9642,huevos_rancheros,0.1579,2.29,53,8,closer to huevos_rancheros
+24,kh_shrimp_salad/0005,kh_shrimp_salad,0.964,kh_salted_crab,0.1138,2.68,50,2,closer to kh_salted_crab
+25,kh_bok_lhong/bg_a58b4788b2,kh_bok_lhong,0.9636,kh_teuk_kroeung,0.0809,3.46,60,2,closer to kh_teuk_kroeung; far from its group
+26,kh_bai_sach_chrouk/ov_a633d7d3,kh_bai_sach_chrouk,0.9633,chicken_curry,0.1774,2.2,52,3,closer to chicken_curry
+27,kh_lort_cha/bg_0dc9d70cec,kh_lort_cha,0.9627,kh_banh_chhev,0.0872,3.12,7,7,closer to kh_banh_chhev; far from its group
+28,kh_samlor_korko/bg_d1a24cb3da,kh_samlor_korko,0.9573,kh_banh_chhev,0.0856,2.83,7,7,closer to kh_banh_chhev
+29,kh_salted_crab/bg_baec2b82bb,kh_salted_crab,0.9571,chicken_curry,0.0901,2.73,27,2,closer to chicken_curry
+30,kh_sngao_ngam_ngov/bg_1c1932d996,kh_sngao_ngam_ngov,0.956,kh_borbor,0.0542,6.76,26,4,closer to kh_borbor; far from its group
+31,kh_bai_sach_chrouk/ov_1a42536c,kh_bai_sach_chrouk,0.9536,shrimp_and_grits,0.096,2.42,52,3,closer to shrimp_and_grits
+32,kh_sach_ko_ang/0018,kh_sach_ko_ang,0.952,kh_chha_kdao,0.1527,1.9,87,2,closer to kh_chha_kdao
+33,kh_salted_crab/bg_fc202694a4,kh_salted_crab,0.9514,mussels,0.0545,4.55,27,2,closer to mussels; far from its group
+34,kh_fried_spider/bg_05c928ac96,kh_fried_spider,0.9512,kh_sach_ko_ang,0.1767,1.85,40,3,closer to kh_sach_ko_ang
+35,kh_borbor/bg_b7c51ec977,kh_borbor,0.9509,kh_samlor_machu,0.0561,4.35,40,2,closer to kh_samlor_machu; far from its group
+36,kh_num_banh_chok/bg_6deb2a1859,kh_num_banh_chok,0.9485,kh_banh_chhev,0.062,3.2,16,5,closer to kh_banh_chhev; far from its group
+37,kh_samlor_machu/bg_2a56d06673,kh_samlor_machu,0.9469,kh_teuk_kroeung,0.0644,2.98,15,4,closer to kh_teuk_kroeung
+38,kh_sach_ko_ang/0022,kh_sach_ko_ang,0.9467,kh_kuy_teav,0.1248,1.86,87,2,closer to kh_kuy_teav
+39,kh_prahok_ktiss/bg_718a8f94e3,kh_prahok_ktiss,0.945,kh_teuk_kroeung,0.1627,1.7,10,5,closer to kh_teuk_kroeung
+40,kh_steamed_fish_soy/bg_af3caa78c0,kh_steamed_fish_soy,0.9446,kh_shrimp_salad,0.0514,4.22,14,2,closer to kh_shrimp_salad; far from its group
+41,kh_cha_kney/bg_6c1e1987fb,kh_cha_kney,0.9442,kh_chha_kdao,0.0671,2.75,8,7,closer to kh_chha_kdao
+42,kh_salted_crab/0062,kh_salted_crab,0.944,kh_shrimp_salad,0.0542,3.5,27,2,closer to kh_shrimp_salad; far from its group
+43,kh_samlor_proher/bg_7785d5d5b3,kh_samlor_proher,0.9429,kh_kuy_teav,0.0585,3.09,30,4,closer to kh_kuy_teav; far from its group
+44,kh_lort_cha/0041,kh_lort_cha,0.9418,caesar_salad,0.0975,1.97,15,7,closer to caesar_salad
+45,kh_lok_lak/0058,kh_lok_lak,0.9417,kh_beef_salad,0.0606,2.85,43,8,closer to kh_beef_salad
+46,kh_shrimp_salad/bg_4fbb6a641e,kh_shrimp_salad,0.9413,kh_khor,0.1184,1.77,24,2,closer to kh_khor
+47,kh_fried_spider/bg_dff3feb8a7,kh_fried_spider,0.9389,kh_cha_kdam_kampot,0.109,1.77,41,3,closer to kh_cha_kdam_kampot
+48,kh_amok_trey/bg_31127c3578,kh_amok_trey,0.9374,kh_banh_chhev,0.0474,3.86,52,3,closer to kh_banh_chhev; far from its group
+49,kh_lok_lak/bg_16c252e4cc,kh_lok_lak,0.937,kh_banh_chhev,0.0522,3.2,53,8,closer to kh_banh_chhev; far from its group
+50,kh_num_banh_chok/bg_3e0d39b834,kh_num_banh_chok,0.9369,kh_lort_cha,0.1442,1.58,68,5,closer to kh_lort_cha
+51,kh_khor/bg_50a114e1cf,kh_khor,0.9351,kh_bai_sach_chrouk,0.0603,2.56,99,2,closer to kh_bai_sach_chrouk
+52,kh_sngao_ngam_ngov/bg_b6d8da28c5,kh_sngao_ngam_ngov,0.9338,kh_borbor,0.0458,3.66,26,4,closer to kh_borbor; far from its group
+53,kh_num_pang/bg_f3065218fe,kh_num_pang,0.9332,garlic_bread,0.1598,1.49,41,2,closer to garlic_bread
+54,kh_lok_lak/bg_579f79dc2a,kh_lok_lak,0.9332,kh_banh_chhev,0.0597,2.44,17,8,closer to kh_banh_chhev
+55,kh_nhoam_svay/bg_a58f62d25d,kh_nhoam_svay,0.933,pad_thai,0.0814,1.91,41,2,closer to pad_thai
+56,kh_fried_spider/bg_15d348c7ad,kh_fried_spider,0.9329,fried_calamari,0.1546,1.5,40,3,closer to fried_calamari
+57,kh_borbor/bg_6376da9183,kh_borbor,0.9327,kh_khor,0.046,3.49,40,2,closer to kh_khor; far from its group
+58,kh_num_banh_chok/cm_164459227,kh_num_banh_chok,0.9325,pad_thai,0.1015,1.68,68,5,closer to pad_thai
+59,kh_num_banh_chok/0039,kh_num_banh_chok,0.9322,kh_cha_kney,0.0497,3.11,68,5,closer to kh_cha_kney; far from its group
+60,kh_samlor_machu/bg_b1614bcd00,kh_samlor_machu,0.9321,kh_chha_kdao,0.0868,1.83,61,4,closer to kh_chha_kdao
+61,kh_beef_stew/bg_ac25f7c1fc,kh_beef_stew,0.9316,kh_lort_cha,0.049,3.15,13,3,closer to kh_lort_cha; far from its group
+62,kh_steamed_fish_soy/bg_33b954922e,kh_steamed_fish_soy,0.9312,kh_teuk_kroeung,0.0498,3.0,14,2,closer to kh_teuk_kroeung; far from its group
+63,kh_khor/bg_9142e348f2,kh_khor,0.9307,kh_bai_sach_chrouk,0.0403,4.83,30,2,closer to kh_bai_sach_chrouk; far from its group
+64,kh_shrimp_salad/bg_e0b06012b4,kh_shrimp_salad,0.9287,kh_chha_kdao,0.0892,1.7,24,2,closer to kh_chha_kdao
+65,kh_fried_spider/bg_0454c227d9,kh_fried_spider,0.9281,french_fries,0.1623,1.39,40,3,closer to french_fries
+66,kh_lok_lak/ov_eddfac8c,kh_lok_lak,0.9278,croque_madame,0.0933,1.63,53,8,closer to croque_madame
+67,kh_sngao_ngam_ngov/bg_fcf57cb00d,kh_sngao_ngam_ngov,0.9272,kh_kari,0.0347,8.43,26,4,closer to kh_kari; far from its group
+68,kh_bai_sach_chrouk/bg_a61d54df4b,kh_bai_sach_chrouk,0.927,kh_lok_lak,0.0562,2.41,52,3,closer to kh_lok_lak
+69,kh_amok_trey/bg_a99759ecb0,kh_amok_trey,0.925,kh_num_kom,0.0998,1.57,52,3,closer to kh_num_kom
+70,kh_samlor_proher/bg_57c4f26c60,kh_samlor_proher,0.925,kh_banh_chhev,0.0387,4.26,30,4,closer to kh_banh_chhev; far from its group
+71,kh_bai_sach_chrouk/ov_a892cb82,kh_bai_sach_chrouk,0.9245,kh_cha_kney,0.0877,1.62,52,3,closer to kh_cha_kney
+72,kh_prahok_ktiss/bg_fde2e8de37,kh_prahok_ktiss,0.9238,kh_beef_salad,0.0902,1.6,10,5,closer to kh_beef_salad
+73,kh_cha_kney/bg_36cef67a14,kh_cha_kney,0.9235,kh_bok_lhong,0.0685,1.85,25,7,closer to kh_bok_lhong
+74,kh_nhoam_svay/bg_1a6b11b883,kh_nhoam_svay,0.9235,kh_sankhya_lapov,0.0467,2.83,41,2,closer to kh_sankhya_lapov
+75,kh_prahok_ktiss/bg_97b3793255,kh_prahok_ktiss,0.9232,kh_teuk_kroeung,0.1073,1.48,10,5,closer to kh_teuk_kroeung
+76,kh_kari/bg_6eafa9981c,kh_kari,0.9223,kh_teuk_kroeung,0.1154,1.42,73,2,closer to kh_teuk_kroeung
+77,kh_sngao_ngam_ngov/bg_737135cd27,kh_sngao_ngam_ngov,0.9223,kh_borbor,0.0315,7.97,26,4,closer to kh_borbor; far from its group
+78,kh_cha_kney/bg_2a71d4b13d,kh_cha_kney,0.9221,kh_chha_kdao,0.0335,5.62,9,7,closer to kh_chha_kdao; far from its group
+79,kh_lok_lak/0063,kh_lok_lak,0.9201,kh_cha_kney,0.0672,1.81,48,8,closer to kh_cha_kney
+80,kh_sngao_ngam_ngov/bg_a65d613e38,kh_sngao_ngam_ngov,0.9201,kh_samlor_machu,0.0323,5.53,26,4,closer to kh_samlor_machu; far from its group

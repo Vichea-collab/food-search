@@ -126,6 +126,32 @@ top-1; 84.8% vs 84.3% on correct labels). It calls other dishes by these three n
 (22 wrong guesses vs 11 in 25,657 photos, several of them pho as kuy teav). The held-out photos come from the same web
 searches as the new training photos, which favours the new model. Results are in `phase4/`.
 
+**K-fold cross-validation and K-Means label check (16 December).** Two checks that need no retrain, on CLIP vectors
+(CLIP never trained on these photos; the live model did, so its own features cannot be cross-validated):
+
+```bash
+./venv/bin/python scripts/photos/clip_features.py   # once, ~10 min: 3,629 Khmer + 12,625 Food-101 photos
+./venv/bin/python scripts/photos/kfold_khmer.py     # ~30 s -> results/food_classification/kfold/
+./venv/bin/python scripts/photos/cluster_khmer.py   # ~5 s  -> results/food_classification/clusters/
+```
+
+*5-fold cross-validation* (logistic regression; Food-101 photos are in every fold's training and scoring; near-copies
+stay in one fold; C picked inside each fold's training photos). Khmer macro F1 is 0.80 ± 0.02 over the folds, against
+0.84 on the single test split. The single split is more than 0.15 off for 6 dishes: it makes kuy teav, bok lhong and
+borbor look much worse (they have 5 or 6 correctly labelled test photos each) and samlor machu, samlor proher and bai
+sach chrouk look better. 7 of bai sach chrouk's 12 test photos are drawings (`test_label_errors.txt`), so its drop in
+the 14 December model rests on 5 photos. Over all folds the weakest dishes are nhoam svay, samlor proher, chha kdao and
+the three samlor (often taken for each other), and the commonest mistake is lok lak taken for bai sach chrouk.
+
+*K-Means per dish* (k by silhouette; a photo is suspicious when it is far from its own cluster's centre or closer to
+another dish's centre). It was tested on the 218 photos already known to be wrong: ROC AUC 0.69, and 22 of the 50
+most suspicious photos are known-wrong ones (3 would be expected by chance). The 77 drawings among them are missed
+(AUC 0.82 without them): a dish's drawings form a cluster of their own, so none looks unusual inside it. Such
+clusters are listed instead (`cluster_review.csv`, `cluster_sheet.jpg`): in bai sach chrouk almost all 14 unchecked
+photos of the drawing cluster are drawings too. `suspects.csv` and `suspects_sheet.jpg` list the 80 most suspicious
+single photos not yet checked. Both are for an eye check; add the wrong ones to `khmer_split/excluded.txt`.
+Silhouettes are low (0.14 to 0.42): a dish's photos do not form clearly separate groups.
+
 ## 🚀 CLI Commands
 
 ### 1. Run all scrapers nationwide & update the dataset

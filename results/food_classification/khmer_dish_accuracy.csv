@@ -1,17 +1,34 @@
 ,Small CNN,EfficientNet-B0,CLIP zero-shot
-Raw shrimp salad (plea bongkea) (12),0.75,0.9166666666666666,0.6666666666666666
-Khor (caramelised braised pork) (20),0.7,0.9,0.15
-Beef stew (sach ko kho) (15),0.4,0.7333333333333333,0.6
-Stir-fried ginger (cha kney) (12),1.0,0.9166666666666666,0.5
-Salted crab (kdam prai) (19),0.8421052631578947,1.0,0.10526315789473684
-Khmer curry (kari) (13),1.0,0.8461538461538461,0.6153846153846154
-Lok lak (16),0.8125,1.0,0.0
-Num banh chok (16),0.8125,0.875,0.1875
-Beef salad (plea sach ko) (14),0.6428571428571429,1.0,0.5
-Prahok ktiss (15),0.8,1.0,0.0
-Samlor korko (14),0.7857142857142857,0.8571428571428571,0.0
-Sour soup (samlor machu) (16),0.625,0.9375,0.0625
-Sngao ngam ngov (soup with pickled lime) (21),0.6666666666666666,0.7142857142857143,0.09523809523809523
-Vegetable soup (samlor proher) (14),0.6428571428571429,0.7857142857142857,0.5714285714285714
-Kanh (minced beef salad) (6),0.8333333333333334,0.6666666666666666,0.5
-Steamed fish with soy sauce (10),1.0,1.0,1.0
+Raw shrimp salad (plea bongkea) (12),0.8333333333333334,0.75,0.6666666666666666
+Khor (caramelised braised pork) (20),0.6,1.0,0.1
+Beef stew (sach ko kho) (15),0.5333333333333333,0.6666666666666666,0.6
+Stir-fried ginger (cha kney) (12),0.6666666666666666,0.8333333333333334,0.4166666666666667
+Salted crab (kdam prai) (18),0.8333333333333334,0.9444444444444444,0.1111111111111111
+Khmer curry (kari) (13),0.9230769230769231,0.9230769230769231,0.6153846153846154
+Lok lak (16),0.9375,1.0,0.0
+Num banh chok (16),0.75,1.0,0.1875
+Beef salad (plea sach ko) (14),0.7142857142857143,0.9285714285714286,0.42857142857142855
+Prahok ktiss (15),1.0,1.0,0.0
+Samlor korko (14),0.8571428571428571,0.7142857142857143,0.0
+Sour soup (samlor machu) (16),0.5625,0.875,0.0625
+Sngao ngam ngov (soup with pickled lime) (21),0.5714285714285714,0.7142857142857143,0.09523809523809523
+Vegetable soup (samlor proher) (13),0.5384615384615384,0.9230769230769231,0.6153846153846154
+Kanh (minced beef salad) (6),0.6666666666666666,0.5,0.3333333333333333
+Steamed fish with soy sauce (10),1.0,0.9,1.0
+Fish amok (amok trey) (12),0.8333333333333334,1.0,0.25
+Kuy teav noodle soup (7),0.2857142857142857,0.2857142857142857,0.42857142857142855
+Bai sach chrouk (pork rice) (12),0.4166666666666667,0.5833333333333334,0.25
+Lort cha (fried pin noodles) (12),0.5833333333333334,0.75,0.25
+Bok lhong (papaya salad) (10),0.5,0.4,0.3
+Num pang (khmer baguette) (10),0.6,0.7,0.1
+Sach ko ang (beef skewers) (12),0.3333333333333333,0.5,0.4166666666666667
+Banh chhev (crispy crepe) (12),0.5,0.75,0.25
+Borbor (rice porridge) (7),0.42857142857142855,0.5714285714285714,0.42857142857142855
+Chha kdao (holy basil stir fry) (9),0.5555555555555556,0.6666666666666666,0.1111111111111111
+Cha kdam kchey (Kampot green pepper crab) (11),0.2727272727272727,0.9090909090909091,0.7272727272727273
+"Fried spider (a-ping, Skuon snack) (10)",0.9,1.0,0.8
+Nhoam svay kchey (green mango salad with smoked fish) (12),0.0,0.4166666666666667,0.5833333333333334
+Num ansorm chek (sticky rice cake with banana) (8),0.5,1.0,0.125
+Num kom (pyramid sticky rice cakes with sweet coconut) (9),0.3333333333333333,0.7777777777777778,0.1111111111111111
+Sankhya lapov (steamed pumpkin custard) (10),0.7,0.9,0.9
+Teuk kroeung (fish dipping sauce with fresh vegetables) (13),0.7692307692307693,0.9230769230769231,0.6923076923076923

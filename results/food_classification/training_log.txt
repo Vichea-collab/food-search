@@ -1,3 +1,20 @@
-2026-12-14 20:59 start (full data, fewer epochs (mps))
-21:04:57 Small CNN  epoch  1: train loss 4.515 acc 5.1% | val loss 4.292 top-1 8.0% top-5 25.0% | 318s  ★ best so far
-21:09:49 Small CNN  epoch  2: train loss 4.117 acc 11.6% | val loss 3.911 top-1 14.2% top-5 38.7% | 292s  ★ best so far
+2026-12-16 14:40 start (full data, fewer epochs (mps))
+14:44:56 Small CNN  epoch  1: train loss 4.530 acc 6.1% | val loss 4.382 top-1 7.7% top-5 23.7% | 270s  ★ best so far
+14:49:27 Small CNN  epoch  2: train loss 4.109 acc 12.8% | val loss 4.102 top-1 13.2% top-5 35.9% | 271s  ★ best so far
+14:53:56 Small CNN  epoch  3: train loss 3.740 acc 20.5% | val loss 3.856 top-1 18.9% top-5 45.7% | 269s  ★ best so far
+14:58:56 Small CNN  epoch  4: train loss 3.441 acc 27.8% | val loss 3.265 top-1 31.5% top-5 60.3% | 300s  ★ best so far
+15:03:40 Small CNN  epoch  5: train loss 3.196 acc 34.1% | val loss 2.882 top-1 42.0% top-5 70.7% | 284s  ★ best so far
+15:08:21 Small CNN  epoch  6: train loss 2.984 acc 39.9% | val loss 2.700 top-1 47.0% top-5 75.0% | 281s  ★ best so far
+15:12:54 Small CNN  epoch  7: train loss 2.803 acc 44.8% | val loss 2.521 top-1 51.9% top-5 78.2% | 274s  ★ best so far
+15:17:35 Small CNN  epoch  8: train loss 2.660 acc 48.9% | val loss 2.415 top-1 55.4% top-5 80.7% | 281s  ★ best so far
+15:22:05 Small CNN  epoch  9: train loss 2.562 acc 51.7% | val loss 2.351 top-1 57.5% top-5 82.1% | 269s  ★ best so far
+15:26:43 Small CNN  epoch 10: train loss 2.517 acc 52.9% | val loss 2.343 top-1 57.5% top-5 82.0% | 278s
+15:31:20 EfficientNet-B0 head epoch  1: train loss 3.423 acc 33.6% | val loss 2.719 top-1 50.6% top-5 75.4% | 276s  ★ best so far
+15:45:22 EfficientNet-B0 fine-tune epoch  2: train loss 2.385 acc 57.5% | val loss 1.864 top-1 71.8% top-5 90.7% | 842s  ★ best so far
+15:59:24 EfficientNet-B0 fine-tune epoch  3: train loss 1.872 acc 71.7% | val loss 1.691 top-1 75.9% top-5 92.8% | 841s  ★ best so far
+16:13:09 EfficientNet-B0 fine-tune epoch  4: train loss 1.669 acc 77.6% | val loss 1.599 top-1 79.1% top-5 93.7% | 825s  ★ best so far
+16:27:00 EfficientNet-B0 fine-tune epoch  5: train loss 1.540 acc 81.2% | val loss 1.548 top-1 80.2% top-5 94.6% | 831s  ★ best so far
+16:41:05 EfficientNet-B0 fine-tune epoch  6: train loss 1.478 acc 83.1% | val loss 1.533 top-1 80.9% top-5 94.4% | 845s  ★ best so far
+16:41:44 TEST Small CNN        top-1 61.6%  top-5 86.2%  | Food-101 61.5%  Khmer 63.9%  (1.2 ms/photo)
+16:42:48 TEST EfficientNet-B0  top-1 85.7%  top-5 97.1%  | Food-101 85.8%  Khmer 80.6%  (2.5 ms/photo)
+16:44:17 TEST CLIP zero-shot   top-1 80.1%  top-5 95.1%  | Food-101 80.9%  Khmer 33.7%  (3.5 ms/photo)

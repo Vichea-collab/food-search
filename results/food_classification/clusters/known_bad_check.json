@@ -1,0 +1,23 @@
+{
+  "khmer_photos": 3629,
+  "known_wrong_labels": 218,
+  "of_which_drawings": 77,
+  "roc_auc": {
+    "far_from_own_cluster": 0.7195,
+    "closer_to_other_dish": 0.6132,
+    "suspicion": 0.6915
+  },
+  "roc_auc_without_drawings": {
+    "far_from_own_cluster": 0.8534,
+    "closer_to_other_dish": 0.7085,
+    "suspicion": 0.8205
+  },
+  "known_wrong_among_most_suspicious": {
+    "top_50": 22,
+    "top_100": 35,
+    "top_200": 52,
+    "top_400": 85
+  },
+  "share_known_wrong_if_random": 0.0601,
+  "note": "AUC 0.5 = no better than chance, 1.0 = every known-wrong photo ranked above every other one. Drawings of a dish form a cluster of their own, so they are not far from their cluster's centre: they are found by cluster (cluster_review.csv), not by the score of one photo."
+}
