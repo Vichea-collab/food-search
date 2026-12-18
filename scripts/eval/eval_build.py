@@ -1,5 +1,5 @@
 """
-Build the evaluation set for food_search.ipynb (section 2): data/eval/queries.csv + data/eval/judgments.csv.
+Build the evaluation set for rag_chatbot.ipynb (section 2): data/eval/queries.csv + data/eval/judgments.csv.
 
 How the labels are made (pooling + written rules, so no search method judges itself):
   1. POOL: for every test question, the top POOL_DEPTH places of each of the three methods (BM25, embeddings,

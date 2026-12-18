@@ -307,7 +307,7 @@ class TestConversation:
         assert a[1]["kind"] == "followup" and a[1]["lang"] == "kh"
 
     def test_off_topic_during_a_conversation_is_declined(self, conversation):
-        """Found by running food_search.ipynb section 10: "weather today" matched a place called "Today"."""
+        """Found by running rag_chatbot.ipynb section 10: "weather today" matched a place called "Today"."""
         a = conversation(["coffee in Daun Penh", "what's the weather today?"])
         assert a[1]["kind"] == "chat" and not a[1]["results"]
 
@@ -668,13 +668,14 @@ class TestAskNext:
         assert "How do I make kuy teav?" in q and not [x for x in q if "noodle soup" in x], q
 
     def test_the_lead_says_how_many_places_and_how_near(self, chat):
-        """16 Nov: "Here's what I found for ..." now also says how many places, how many have a phone, and the closest."""
+        """16 Nov: "Here's what I found for ..." now also says how many places, how many have a phone, and the closest.
+        18 Dec: the AI writes the search answer now; this line is what shows without it."""
         a = chat("kuy teav in BKK1", model="none")
         assert a["answer"] is None or a["answer"].startswith("Here's what I found")
-        b = chat("coffee near me", location={"lat": 11.5564, "lng": 104.9282})
+        b = chat("coffee near me", location={"lat": 11.5564, "lng": 104.9282}, model="none")
         text = b["answer"] or ""
         assert re.search(r"\d+ places", text) and "The closest is" in text and " away." in text, text
-        k = chat("កាហ្វេ ជិតខ្ញុំ", location={"lat": 11.5564, "lng": 104.9282})
+        k = chat("កាហ្វេ ជិតខ្ញុំ", location={"lat": 11.5564, "lng": 104.9282}, model="none")
         assert re.search(r"\d+ កន្លែង", k["answer"] or "") and "ជិតបំផុតគឺ" in k["answer"], k["answer"]
 
 

@@ -1,6 +1,6 @@
 """
 Run the retrieval evaluation outside the notebook: the same four methods, metrics and landmark handling as
-food_search.ipynb section 5, plus a 95% bootstrap interval on every mean (47 questions are few: a single number
+rag_chatbot.ipynb section 5, plus a 95% bootstrap interval on every mean (47 questions are few: a single number
 can look better or worse than it is).
 
   venv/bin/python scripts/eval/eval_run.py            # prints the tables, writes results/eval_results.csv,

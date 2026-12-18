@@ -229,7 +229,7 @@ The test set has 50 judged questions (`data/eval/queries.csv`), scored on the to
 
 The hybrid search is still the best of the three methods. After the fixes the scores are unchanged (hybrid 0.888 / 0.930 / 0.911), and "amok" improved from P@5 0.8 to 1.0.
 
-The notebook's own evaluation (`food_search.ipynb`, re-run after the fixes, saved to `results/eval_results.csv`) gives **Hybrid 0.945 / 0.989 / 0.970** (P@5 / MRR / nDCG@5), compared with BM25 0.868 / 0.915 / 0.894 and embeddings 0.481 / 0.527 / 0.475. The two evaluations are computed differently, so compare each one only with its own earlier run (the notebook gave 0.948 / 1.000 / 0.987 on 9 Nov).
+The notebook's own evaluation (`rag_chatbot.ipynb`, re-run after the fixes, saved to `results/eval_results.csv`) gives **Hybrid 0.945 / 0.989 / 0.970** (P@5 / MRR / nDCG@5), compared with BM25 0.868 / 0.915 / 0.894 and embeddings 0.481 / 0.527 / 0.475. The two evaluations are computed differently, so compare each one only with its own earlier run (the notebook gave 0.948 / 1.000 / 0.987 on 9 Nov).
 
 **The drop is not a fair comparison yet.** 173 of the 1,955 places judged relevant are no longer in the data. The newly added places (Foodpanda menus, brand menus) were never judged, so they count as wrong even when they are right. Before reporting these numbers, judge the new places with `scripts/eval/eval_build.py`, then run the evaluation again.
 

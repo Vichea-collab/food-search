@@ -14,7 +14,7 @@ on our evaluation questions (`scripts/eval/eval_run.py`, `scripts/eval/eval_gene
 | Indexing | 14,441 places, each one document (name, dish, tags, area, menu, description), cleaned and de-duplicated | `data_preprocessing.ipynb`, `search.clean_df` |
 | Vector store | Multilingual MiniLM embeddings in ChromaDB (cosine) | `search.build_text_index` |
 | Retrieve | Top places for the question | `search.hybrid_search` |
-| Generate | The AI answers from the retrieved rows only, never another place | `llm.build_prompt`, `llm.generate_answer` |
+| Generate | The AI answers from the retrieved rows only, never another place: in the chat, Telegram and the demo's Ask tab. With no model (the user chooses "No AI", or none answers) the chat and Telegram show a one-line lead and the place cards | `llm.build_prompt`, `llm.generate_answer`, `llm.search_answer` |
 
 ## Level 2: Advanced RAG (better questions in, better context out)
 

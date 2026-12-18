@@ -105,7 +105,7 @@ export function DataTab() {
       </details>
       <p className="demo-foot">
         Place data © OpenStreetMap contributors (ODbL) and Overture Maps Foundation (Meta, CDLA Permissive 2.0). Add test
-        queries to <code>data/eval/queries.csv</code> to measure search quality in <code>food_search.ipynb</code>.
+        queries to <code>data/eval/queries.csv</code> to measure search quality in <code>rag_chatbot.ipynb</code>.
       </p>
     </div>
   );

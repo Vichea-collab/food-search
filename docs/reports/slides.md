@@ -118,6 +118,6 @@
 ---
 
 ## Slide 10 — Architecture, Reproducibility & Key Takeaways
-- **Single source of truth:** [notebook/food_search.ipynb](file:///Users/luchtithvichea/Desktop/project/food-search/notebook/food_search.ipynb) exports `backend/` ([search.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/search.py), [api.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/api.py), [llm.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/llm.py)).
+- **Single source of truth:** [notebook/rag_chatbot.ipynb](file:///Users/luchtithvichea/Desktop/project/food-search/notebook/rag_chatbot.ipynb) exports `backend/` ([search.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/search.py), [api.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/api.py), [llm.py](file:///Users/luchtithvichea/Desktop/project/food-search/backend/food_search/llm.py)).
 - **Automated verification:** End-to-end `pytest` suite (`tests/test_chatbot.py`) + reproducible eval scripts (`scripts/eval/eval_run.py`, `scripts/eval/eval_generation.py`).
 - **Key lesson:** Dense embeddings alone fail on low-resource Khmer and exact restaurant names; combining classical IR (BM25 + inverted index + filters) with embeddings and optional reranking gives the strongest, most reliable system.
