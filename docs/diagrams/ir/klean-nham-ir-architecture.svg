@@ -38,19 +38,19 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 </defs>
 <rect x="0" y="0" width="1440" height="1168" rx="0" fill="#ffffff"/>
 <text x="34" y="36" class="brand">KLEAN NHAM</text>
-<text x="32" y="82" class="title">Information Retrieval architecture</text>
-<text x="34" y="112" class="subtitle">Khmer–English restaurant and dish search with RAG</text>
+<text x="32" y="82" class="title">Restaurant search architecture</text>
+<text x="34" y="112" class="subtitle">Bilingual restaurant search with RAG</text>
 <path d="M1092 62h39" class="link" marker-end="url(#flow-arrow)"/>
 <text x="1141" y="66" class="key">Process or request</text>
 <path d="M1092 91h39" class="link data" marker-end="url(#data-arrow)"/>
-<text x="1141" y="95" class="key">Data, weights, or evaluation input</text>
+<text x="1141" y="95" class="key">Data or evaluation input</text>
 <rect x="32" y="138" width="52" height="43" rx="0" fill="#f4f7fa"/>
 <rect x="1066" y="138" width="342" height="43" rx="0" fill="#e3d8ee"/>
 <text x="575" y="166" class="column" text-anchor="middle">Flow</text>
 <text x="1237" y="166" class="column" text-anchor="middle">Technology</text>
 <rect x="32" y="181" width="52" height="164" rx="0" fill="#f8ebcc"/>
 <rect x="1066" y="181" width="342" height="164" rx="0" fill="#ffffff"/>
-<text class="lane" text-anchor="middle" transform="translate(63 263.0) rotate(-90)">Data collection</text>
+<text class="lane" text-anchor="middle" transform="translate(63 263.0) rotate(-90)">Listings</text>
 <path d="M32 181H1408" class="rule"/>
 <rect x="32" y="345" width="52" height="169" rx="0" fill="#d9e9f9"/>
 <rect x="1066" y="345" width="342" height="169" rx="0" fill="#ffffff"/>
@@ -58,7 +58,7 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <path d="M32 345H1408" class="rule"/>
 <rect x="32" y="514" width="52" height="300" rx="0" fill="#deefdf"/>
 <rect x="1066" y="514" width="342" height="300" rx="0" fill="#ffffff"/>
-<text class="lane" text-anchor="middle" transform="translate(63 664.0) rotate(-90)">Query and ranking</text>
+<text class="lane" text-anchor="middle" transform="translate(63 664.0) rotate(-90)">Rank places</text>
 <path d="M32 514H1408" class="rule"/>
 <rect x="32" y="814" width="52" height="166" rx="0" fill="#eae2f7"/>
 <rect x="1066" y="814" width="342" height="166" rx="0" fill="#ffffff"/>
@@ -90,117 +90,113 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <path d="M1005 905h33v156h-33" class="link data" marker-end="url(#data-arrow)"/>
 <rect x="119" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-osm" xlink:href="#mark-osm" transform="translate(129 242.5) scale(0.2)"/><use href="#mark-overture" xlink:href="#mark-overture" transform="translate(152 242.5) scale(0.2)"/>
-<text x="181" y="248" class="node">Place sources</text>
-<text x="181" y="269" class="detail">Maps, delivery platforms</text>
-<text x="181" y="286" class="detail">and local directories</text>
+<text x="181" y="248" class="node">Listing sources</text>
+<text x="181" y="269" class="detail">Maps, delivery apps</text>
+<text x="181" y="286" class="detail">and directories</text>
 <rect x="427" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(437 242.5) scale(0.2)"/><use href="#mark-pandas" xlink:href="#mark-pandas" transform="translate(460 242.5) scale(0.2)"/>
-<text x="489" y="248" class="node">Clean and deduplicate</text>
-<text x="489" y="269" class="detail">Normalize Khmer and English</text>
-<text x="489" y="286" class="detail">Keep source and menu fields</text>
+<text x="489" y="248" class="node">Clean listings</text>
+<text x="489" y="269" class="detail">Normalize bilingual text</text>
+<text x="489" y="286" class="detail">Keep menus and sources</text>
 <rect x="735" y="219" width="270" height="85" rx="10" fill="none" stroke="#c3a778"/>
 <use href="#mark-pandas" xlink:href="#mark-pandas" transform="translate(752.5 238.5) scale(0.28)"/>
-<text x="797" y="248" class="node">Restaurant corpus</text>
+<text x="797" y="248" class="node">Restaurant data</text>
 <text x="797" y="269" class="detail">restaurants.csv</text>
-<text x="797" y="286" class="detail">Places, menus and metadata</text>
+<text x="797" y="286" class="detail">Menus and place data</text>
 <rect x="119" y="394" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <use href="#mark-rapidfuzz" xlink:href="#mark-rapidfuzz" transform="translate(136.5 413.5) scale(0.28)"/>
 <text x="181" y="423" class="node">Lexical index</text>
-<text x="181" y="444" class="detail">BM25 and typo correction</text>
-<text x="181" y="461" class="detail">TF-IDF and Boolean baselines</text>
+<text x="181" y="444" class="detail">BM25 + typo correction</text>
+<text x="181" y="461" class="detail">TF-IDF, Boolean baselines</text>
 <rect x="427" y="394" width="270" height="85" rx="10" fill="none" stroke="#8dabc9"/>
 <use href="#mark-huggingface" xlink:href="#mark-huggingface" transform="translate(437 417.5) scale(0.2)"/><use href="#mark-chroma" xlink:href="#mark-chroma" transform="translate(460 417.5) scale(0.2)"/>
 <text x="489" y="423" class="node">Semantic index</text>
 <text x="489" y="444" class="detail">Multilingual embeddings</text>
-<text x="489" y="461" class="detail">Stored in ChromaDB</text>
+<text x="489" y="461" class="detail">ChromaDB</text>
 <rect x="119" y="551" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-klean" xlink:href="#mark-klean" transform="translate(136.5 570.5) scale(0.28)"/>
-<text x="181" y="580" class="node">Search request</text>
+<text x="181" y="580" class="node">Search query</text>
 <text x="181" y="601" class="detail">Khmer or English</text>
-<text x="181" y="618" class="detail">Example · fried rice under $3</text>
+<text x="181" y="618" class="detail">Fried rice under $3</text>
 <rect x="427" y="551" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(444.5 570.5) scale(0.28)"/>
-<text x="489" y="580" class="node">Parse the request</text>
-<text x="489" y="601" class="detail">Dish, budget, district</text>
-<text x="489" y="618" class="detail">and optional location</text>
+<text x="489" y="580" class="node">Parse query</text>
+<text x="489" y="601" class="detail">Dish, price, area</text>
+<text x="489" y="618" class="detail">and location</text>
 <rect x="735" y="551" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-rapidfuzz" xlink:href="#mark-rapidfuzz" transform="translate(745 574.5) scale(0.2)"/><use href="#mark-chroma" xlink:href="#mark-chroma" transform="translate(768 574.5) scale(0.2)"/>
 <text x="797" y="580" class="node">Hybrid retrieval</text>
-<text x="797" y="601" class="detail">Combine BM25 and</text>
-<text x="797" y="618" class="detail">embedding scores</text>
+<text x="797" y="601" class="detail">BM25 + embeddings</text>
 <rect x="735" y="691" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <g transform="translate(754.5 712.5)" fill="none" stroke="#286140" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7Z"/></g>
-<text x="797" y="720" class="node">Apply filters</text>
-<text x="797" y="741" class="detail">Match menu-item prices</text>
-<text x="797" y="758" class="detail">and known place metadata</text>
+<text x="797" y="720" class="node">Filter places</text>
+<text x="797" y="741" class="detail">Match menu prices</text>
+<text x="797" y="758" class="detail">and place details</text>
 <rect x="427" y="691" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <use href="#mark-bge" xlink:href="#mark-bge" transform="translate(444.5 710.5) scale(0.28)"/>
-<text x="489" y="720" class="node">Order candidates</text>
-<text x="489" y="741" class="detail">Cross-encoder or distance</text>
-<text x="489" y="758" class="detail">for nearby searches</text>
+<text x="489" y="720" class="node">Rerank places</text>
+<text x="489" y="741" class="detail">Rerank or sort</text>
+<text x="489" y="758" class="detail">by distance</text>
 <rect x="119" y="691" width="270" height="85" rx="10" fill="none" stroke="#94b69a"/>
 <g transform="translate(138.5 712.5)" fill="none" stroke="#286140" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></g>
-<text x="181" y="720" class="node">Ranked place records</text>
-<text x="181" y="741" class="detail">Best matches and menu</text>
-<text x="181" y="758" class="detail">evidence for the answer</text>
+<text x="181" y="720" class="node">Ranked places</text>
+<text x="181" y="741" class="detail">Top places with</text>
+<text x="181" y="758" class="detail">menu evidence</text>
 <rect x="119" y="863" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-react" xlink:href="#mark-react" transform="translate(136.5 882.5) scale(0.28)"/>
 <text x="181" y="892" class="node">Result cards</text>
-<text x="181" y="913" class="detail">Grounded in place records</text>
-<text x="181" y="930" class="detail">with prices and map links</text>
+<text x="181" y="913" class="detail">Prices and map links</text>
 <rect x="427" y="863" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-gemini" xlink:href="#mark-gemini" transform="translate(437 886.5) scale(0.2)"/><use href="#mark-ollama" xlink:href="#mark-ollama" transform="translate(460 886.5) scale(0.2)"/>
-<text x="489" y="892" class="node">Generated answer</text>
-<text x="489" y="913" class="detail">Gemini or Ollama for</text>
-<text x="489" y="930" class="detail">the demo and follow-ups</text>
+<text x="489" y="892" class="node">RAG answer</text>
+<text x="489" y="913" class="detail">Gemini or Ollama</text>
+<text x="489" y="930" class="detail">from top results</text>
 <rect x="735" y="863" width="270" height="85" rx="10" fill="none" stroke="#b09bcb"/>
 <use href="#mark-react" xlink:href="#mark-react" transform="translate(745 886.5) scale(0.2)"/><use href="#mark-telegram" xlink:href="#mark-telegram" transform="translate(768 886.5) scale(0.2)"/>
 <text x="797" y="892" class="node">Chat and demo</text>
-<text x="797" y="913" class="detail">Web, Telegram Mini App</text>
-<text x="797" y="930" class="detail">and Telegram bot</text>
+<text x="797" y="913" class="detail">Web and Telegram</text>
 <rect x="119" y="1019" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <g transform="translate(138.5 1040.5)" fill="none" stroke="#235e61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></g>
-<text x="181" y="1048" class="node">Relevance judgments</text>
-<text x="181" y="1069" class="detail">Queries paired with</text>
-<text x="181" y="1086" class="detail">relevant place IDs</text>
+<text x="181" y="1048" class="node">Labeled queries</text>
+<text x="181" y="1069" class="detail">Queries + relevant IDs</text>
 <rect x="427" y="1019" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(444.5 1038.5) scale(0.28)"/>
-<text x="489" y="1048" class="node">Ranking benchmark</text>
+<text x="489" y="1048" class="node">Ranking metrics</text>
 <text x="489" y="1069" class="detail">Precision@5, Recall@5,</text>
 <text x="489" y="1086" class="detail">MRR and nDCG@5</text>
 <rect x="735" y="1019" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <use href="#mark-gemini" xlink:href="#mark-gemini" transform="translate(745 1042.5) scale(0.2)"/><use href="#mark-ollama" xlink:href="#mark-ollama" transform="translate(768 1042.5) scale(0.2)"/>
-<text x="797" y="1048" class="node">Answer benchmark</text>
-<text x="797" y="1069" class="detail">Faithfulness and relevance</text>
-<text x="797" y="1086" class="detail">on 200 evaluated cases</text>
+<text x="797" y="1048" class="node">Answer quality</text>
+<text x="797" y="1069" class="detail">Faithfulness, relevance</text>
+<text x="797" y="1086" class="detail">200 cases</text>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(1087.5 225.5) scale(0.3)"/><use href="#mark-pandas" xlink:href="#mark-pandas" transform="translate(1122.5 225.5) scale(0.3)"/>
 <text x="1163" y="238" class="tech">Python and pandas</text>
-<text x="1163" y="257" class="tech-detail">Collection and data preparation</text>
+<text x="1163" y="257" class="tech-detail">Collect and clean listings</text>
 <use href="#mark-osm" xlink:href="#mark-osm" transform="translate(1087.5 283.5) scale(0.3)"/><use href="#mark-overture" xlink:href="#mark-overture" transform="translate(1122.5 283.5) scale(0.3)"/>
 <text x="1163" y="296" class="tech">OpenStreetMap and Overture</text>
-<text x="1163" y="315" class="tech-detail">Maps and venue records</text>
+<text x="1163" y="315" class="tech-detail">Venue data</text>
 <use href="#mark-rapidfuzz" xlink:href="#mark-rapidfuzz" transform="translate(1103.5 378) scale(0.33)"/>
 <text x="1163" y="392" class="tech">rank_bm25 and RapidFuzz</text>
-<text x="1163" y="411" class="tech-detail">Keyword retrieval and typo correction</text>
+<text x="1163" y="411" class="tech-detail">Keywords + typo correction</text>
 <use href="#mark-huggingface" xlink:href="#mark-huggingface" transform="translate(1087.5 438.5) scale(0.3)"/><use href="#mark-chroma" xlink:href="#mark-chroma" transform="translate(1122.5 438.5) scale(0.3)"/>
 <text x="1163" y="451" class="tech">Sentence Transformers</text>
-<text x="1163" y="470" class="tech-detail">Multilingual embeddings in ChromaDB</text>
+<text x="1163" y="470" class="tech-detail">Embeddings in ChromaDB</text>
 <use href="#mark-bge" xlink:href="#mark-bge" transform="translate(1103.5 558) scale(0.33)"/>
 <text x="1163" y="572" class="tech">BGE cross-encoder</text>
-<text x="1163" y="591" class="tech-detail">Reranking when enabled</text>
+<text x="1163" y="591" class="tech-detail">Optional reranking</text>
 <use href="#mark-osm" xlink:href="#mark-osm" transform="translate(1103.5 623) scale(0.33)"/>
 <text x="1163" y="637" class="tech">Nominatim</text>
-<text x="1163" y="656" class="tech-detail">OpenStreetMap landmark geocoding</text>
+<text x="1163" y="656" class="tech-detail">Landmark coordinates</text>
 <use href="#mark-fastapi" xlink:href="#mark-fastapi" transform="translate(1103.5 688) scale(0.33)"/>
 <text x="1163" y="702" class="tech">FastAPI</text>
-<text x="1163" y="721" class="tech-detail">Chat and retrieval endpoints</text>
+<text x="1163" y="721" class="tech-detail">Chat and search API</text>
 <use href="#mark-gemini" xlink:href="#mark-gemini" transform="translate(1087.5 848.5) scale(0.3)"/><use href="#mark-ollama" xlink:href="#mark-ollama" transform="translate(1122.5 848.5) scale(0.3)"/>
 <text x="1163" y="861" class="tech">Gemini and Ollama</text>
-<text x="1163" y="880" class="tech-detail">Answer generation and fallback</text>
+<text x="1163" y="880" class="tech-detail">Answer generation</text>
 <use href="#mark-react" xlink:href="#mark-react" transform="translate(1087.5 908.5) scale(0.3)"/><use href="#mark-telegram" xlink:href="#mark-telegram" transform="translate(1122.5 908.5) scale(0.3)"/>
-<text x="1163" y="921" class="tech">React and Telegram Bot API</text>
-<text x="1163" y="940" class="tech-detail">Web and Telegram delivery</text>
+<text x="1163" y="921" class="tech">React and Telegram</text>
+<text x="1163" y="940" class="tech-detail">Web and bot</text>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(1103.5 1014) scale(0.33)"/>
 <text x="1163" y="1028" class="tech">Evaluation scripts</text>
-<text x="1163" y="1047" class="tech-detail">Retrieval metrics and answer grading</text>
+<text x="1163" y="1047" class="tech-detail">Rankings and answers</text>
 </svg>

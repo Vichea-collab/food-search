@@ -307,7 +307,7 @@ class TestConversation:
         assert a[1]["kind"] == "followup" and a[1]["lang"] == "kh"
 
     def test_off_topic_during_a_conversation_is_declined(self, conversation):
-        """Found by running rag_chatbot.ipynb section 10: "weather today" matched a place called "Today"."""
+        """Found by running rag_chatbot.ipynb's conversation test: "weather today" matched a place called "Today"."""
         a = conversation(["coffee in Daun Penh", "what's the weather today?"])
         assert a[1]["kind"] == "chat" and not a[1]["results"]
 

@@ -11,7 +11,6 @@ places and their search) and **Machine Learning** (the dish photo model). Run ev
 | `dishes/` | `recipes_foodcom`, `recipes_khmer`, `dish_knowledge`, `add_harvested_dishes` | both |
 | `eval/` | `eval_build`, `eval_run`, `eval_generation`, `eval_sheet`, `eval_agree`, `eval_questions_extra`, `grade_snapshot` | IR |
 | `photos/` | Khmer photo collection and checking, train/test split, training, evaluation, Grad-CAM, K-fold, K-Means | ML |
-| `sync_notebooks.py` | copies the working backend code into the notebooks | both |
 
 The scope is **Phnom Penh**. `data/restaurants.csv` has 14,541 rows; the app uses 14,441 after cleaning.
 

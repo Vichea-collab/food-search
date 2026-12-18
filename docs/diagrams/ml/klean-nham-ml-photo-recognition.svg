@@ -29,13 +29,13 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 </defs>
 <rect x="0" y="0" width="1600" height="1040" rx="0" fill="#fff" stroke="none" stroke-width="1.8"/>
 <text x="49" y="38" class="brand" text-anchor="start">KLEAN NHAM</text>
-<text x="47" y="84" class="title" text-anchor="start">Food photo recognition</text>
-<text x="49" y="116" class="sub" text-anchor="start">How EfficientNet-B0 classifies a photo of kuy teav and returns the three most likely dishes.</text>
-<text x="49" y="182" class="zone" text-anchor="start">Web chat or Telegram Mini App</text>
+<text x="47" y="84" class="title" text-anchor="start">Dish prediction</text>
+<text x="49" y="116" class="sub" text-anchor="start">EfficientNet-B0 predicts the top 3 dishes</text>
+<text x="49" y="182" class="zone" text-anchor="start">Web and Telegram</text>
 <text x="664" y="180" class="edge" text-anchor="middle">API</text>
 <path d="M664 202V254M664 287V666" stroke="#8ba4bf" stroke-width="2" stroke-dasharray="8 7"/>
 <rect x="735" y="151" width="817" height="514" rx="16" fill="none" stroke="#bccedf" stroke-width="1.8"/>
-<text x="763" y="190" class="zone" text-anchor="start">Food recognition service</text>
+<text x="763" y="190" class="zone" text-anchor="start">Photo classifier</text>
 <text x="1523" y="190" class="body" text-anchor="end">Server</text>
 <rect x="57" y="223" width="232" height="426" rx="29" fill="#172c41" stroke="#172c41" stroke-width="1.8"/>
 <rect x="66" y="235" width="214" height="402" rx="20" fill="#fff" stroke="none" stroke-width="1.8"/>
@@ -57,34 +57,33 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <rect x="762" y="231" width="209" height="130" rx="12" fill="none" stroke="#a6bed6" stroke-width="1.8"/>
 <use xlink:href="#mark-fastapi" transform="translate(780 261) scale(0.25)"/>
 <text x="815" y="280" class="node" text-anchor="start">Photo API</text>
-<text x="780" y="306" class="body" text-anchor="start">FastAPI reads the</text>
-<text x="780" y="327" class="body" text-anchor="start">uploaded image.</text>
+<text x="780" y="306" class="body" text-anchor="start">Read the upload</text>
 <path d="M971 296H1016" class="flow" marker-end="url(#flow-tip)"/>
 <rect x="1016" y="231" width="229" height="130" rx="12" fill="none" stroke="#a6bed6" stroke-width="1.8"/>
 <use xlink:href="#mark-laion" transform="translate(1034 261) scale(0.25)"/>
-<text x="1069" y="280" class="node" text-anchor="start">Is it food?</text>
-<text x="1034" y="306" class="body" text-anchor="start">OpenCLIP checks for</text>
-<text x="1034" y="327" class="body" text-anchor="start">food in the photo.</text>
+<text x="1069" y="280" class="node" text-anchor="start">Is it a dish?</text>
+<text x="1034" y="306" class="body" text-anchor="start">Screen drinks and</text>
+<text x="1034" y="327" class="body" text-anchor="start">non-food photos</text>
 <path d="M1245 296H1296" class="flow" marker-end="url(#flow-tip)"/>
 <text x="1270" y="281" class="edge" text-anchor="middle">Yes</text>
 <rect x="1296" y="231" width="229" height="130" rx="12" fill="none" stroke="#a6bed6" stroke-width="1.8"/>
 <use xlink:href="#mark-pytorch" transform="translate(1314 261) scale(0.25)"/>
-<text x="1349" y="280" class="node" text-anchor="start">Run the CNN</text>
-<text x="1314" y="306" class="body" text-anchor="start">EfficientNet-B0 uses</text>
-<text x="1314" y="327" class="body" text-anchor="start">trained weights (.pt).</text>
+<text x="1349" y="280" class="node" text-anchor="start">Run CNN</text>
+<text x="1314" y="306" class="body" text-anchor="start">EfficientNet-B0</text>
+<text x="1314" y="327" class="body" text-anchor="start">PyTorch weights</text>
 <path d="M1130 361V405" class="flow" marker-end="url(#flow-tip)"/>
 <text x="1142" y="389" class="edge" text-anchor="start">No</text>
 <rect x="1016" y="405" width="229" height="76" rx="12" fill="none" stroke="#d3ad78" stroke-width="1.8"/>
 <text x="1130" y="435" class="edge" text-anchor="middle">Ask for a food photo</text>
-<text x="1130" y="460" class="meta" text-anchor="middle">Skip classification.</text>
+<text x="1130" y="460" class="meta" text-anchor="middle">Skip classification</text>
 <path d="M1410 361V509" class="flow" marker-end="url(#flow-tip)"/>
 <rect x="1296" y="509" width="229" height="115" rx="12" fill="none" stroke="#8cbeb1" stroke-width="1.8"/>
-<text x="1314" y="550.5" class="node" text-anchor="start">Build the reply</text>
-<text x="1314" y="576.5" class="body" text-anchor="start">Return three names</text>
-<text x="1314" y="597.5" class="body" text-anchor="start">and confidence scores.</text>
+<text x="1314" y="550.5" class="node" text-anchor="start">Show results</text>
+<text x="1314" y="576.5" class="body" text-anchor="start">Top 3 dishes</text>
+<text x="1314" y="597.5" class="body" text-anchor="start">Confidence scores</text>
 <path d="M1296 566H601" class="flow" marker-end="url(#flow-tip)"/>
 <text x="945" y="551" class="edge" text-anchor="middle">Top 3 predictions</text>
-<text x="944" y="601" class="meta" text-anchor="middle">Optional follow-up · Recipe or restaurant search</text>
+<text x="944" y="601" class="meta" text-anchor="middle">Optional: Recipes or nearby places</text>
 <rect x="341" y="484" width="260" height="165" rx="12" fill="none" stroke="#8cbeb1" stroke-width="1.8"/>
 <text x="359" y="514" class="node" text-anchor="start">Calibrated scores</text>
 <text x="359" y="552" class="edge" text-anchor="start">Kuy teav</text>
@@ -96,30 +95,28 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <path d="M341 566H289" class="flow" marker-end="url(#flow-tip)"/>
 <rect x="48" y="695" width="1009" height="302" rx="16" fill="none" stroke="#bccedf" stroke-width="1.8"/>
 <use xlink:href="#mark-pytorch" transform="translate(71 717) scale(0.31)"/>
-<text x="113" y="741" class="zone" text-anchor="start">From image to prediction</text>
-<text x="73" y="780" class="sub" text-anchor="start">The convolutional neural network (CNN) turns image patterns into scores for 134 dishes.</text>
+<text x="113" y="741" class="zone" text-anchor="start">Inside the CNN</text>
+<text x="73" y="780" class="sub" text-anchor="start">The CNN scores 134 dishes</text>
 <text x="72" y="831" class="node" text-anchor="start">Prepare input</text>
-<text x="72" y="861" class="body" text-anchor="start">Resize short side to 256.</text>
-<text x="72" y="884" class="body" text-anchor="start">Center crop to 224 × 224.</text>
-<text x="72" y="907" class="body" text-anchor="start">Normalize RGB values.</text>
+<text x="72" y="861" class="body" text-anchor="start">Resize short side to 256</text>
+<text x="72" y="884" class="body" text-anchor="start">Crop to 224 × 224</text>
+<text x="72" y="907" class="body" text-anchor="start">Normalize RGB</text>
 <path d="M254 824h40" class="flow" marker-end="url(#flow-tip)"/>
 <text x="317" y="831" class="node" text-anchor="start">Extract features</text>
-<text x="317" y="861" class="body" text-anchor="start">MBConv blocks detect</text>
-<text x="317" y="884" class="body" text-anchor="start">patterns such as edges,</text>
-<text x="317" y="907" class="body" text-anchor="start">textures and shapes.</text>
+<text x="317" y="861" class="body" text-anchor="start">MBConv detects edges</text>
+<text x="317" y="884" class="body" text-anchor="start">and textures</text>
 <path d="M499 824h40" class="flow" marker-end="url(#flow-tip)"/>
 <text x="562" y="831" class="node" text-anchor="start">Pool features</text>
-<text x="562" y="861" class="body" text-anchor="start">Global average pooling</text>
-<text x="562" y="884" class="body" text-anchor="start">reduces each feature</text>
-<text x="562" y="907" class="body" text-anchor="start">map to one value.</text>
+<text x="562" y="861" class="body" text-anchor="start">One value per map</text>
+<text x="562" y="884" class="body" text-anchor="start">by global averaging</text>
 <path d="M744 824h40" class="flow" marker-end="url(#flow-tip)"/>
 <text x="807" y="831" class="node" text-anchor="start">Score dishes</text>
-<text x="807" y="861" class="body" text-anchor="start">A linear layer maps</text>
-<text x="807" y="884" class="body" text-anchor="start">1,280 values to 134</text>
-<text x="807" y="907" class="body" text-anchor="start">raw scores (logits).</text>
+<text x="807" y="861" class="body" text-anchor="start">Linear layer:</text>
+<text x="807" y="884" class="body" text-anchor="start">1,280 features</text>
+<text x="807" y="907" class="body" text-anchor="start">→ 134 logits</text>
 <path d="M73 932H1031" stroke="#c2d1df" stroke-width="1.6"/>
 <text x="73" y="970" class="tag" text-anchor="start">Rank the dishes</text>
-<text x="228" y="970" class="body" text-anchor="start">Divide the logits by 0.7979, apply softmax and select the three highest probabilities.</text>
+<text x="228" y="970" class="body" text-anchor="start">Logits ÷ 0.7979 → softmax → top 3</text>
 <rect x="1080" y="695" width="472" height="302" rx="16" fill="none" stroke="#b6a7d7" stroke-width="1.8"/>
 <text x="1103" y="740" class="zone" text-anchor="start">Grad-CAM</text>
 <text x="1529" y="740" class="edge" text-anchor="end">Offline analysis</text>
@@ -127,8 +124,8 @@ text {font-family:Arial, "Liberation Sans", sans-serif; fill:#172c41}
 <rect x="1103" y="768" width="185" height="185" rx="12" fill="none" stroke="#cfdae6" stroke-width="1.4"/>
 <text x="1309" y="799" class="node" text-anchor="start">Kuy teav</text>
 <text x="1309" y="829" class="edge" text-anchor="start">92.2% before calibration</text>
-<text x="1309" y="868" class="body" text-anchor="start">Warmer colors highlight</text>
-<text x="1309" y="892" class="body" text-anchor="start">areas that contributed</text>
-<text x="1309" y="916" class="body" text-anchor="start">to the prediction.</text>
-<text x="1103" y="980" class="meta" text-anchor="start">Test photo · kh_kuy_teav/0003.jpg</text>
+<text x="1309" y="868" class="body" text-anchor="start">Warm colors highlight</text>
+<text x="1309" y="892" class="body" text-anchor="start">image regions that</text>
+<text x="1309" y="916" class="body" text-anchor="start">support the guess</text>
+<text x="1103" y="980" class="meta" text-anchor="start">Test photo · Kuy teav</text>
 </svg>

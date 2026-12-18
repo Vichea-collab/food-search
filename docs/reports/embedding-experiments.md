@@ -77,7 +77,7 @@ The word rules and the reranker read the same text, so the gain above could be p
 label set was made without the rules: `scripts/eval/eval_sheet.py --single 0.5 --rerank ...` pools the top 5 of BM25, the
 embeddings, the hybrid **and the reranked hybrid** (so a reranked result is never "unlabelled = wrong") for a stratified half of the
 questions (81 questions, 1,121 places, shuffled, no method names, no rule labels), and **Claude labelled every place by
-reading the row** against `docs/guides/labelling-guide.md` (`data/eval/labelling/single_labelled_by_claude.csv`). This is one AI
+reading the row** against `docs/guides/labelling-guide.md` (`data/eval/labelling/single_labelled_by_llm.csv`). This is one AI
 labeller, not two people: it checks the rules' blind spots but is not human agreement (that needs the A/B sheets).
 
 * Agreement with the word rules: 89.8%, Cohen's kappa 0.77 (substantial). The rules over-accept: in 89 places they said

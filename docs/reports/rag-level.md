@@ -1,4 +1,4 @@
-# What level of RAG is Klean Nham? (17 Nov 2026)
+# What level of RAG is Klean Nham? (17 Nov 2026, scores updated 18 Dec 2026)
 
 **Short answer: a complete Modular RAG** (level 3 of the Naive → Advanced → Modular scale of Gao et al., *Retrieval-
 Augmented Generation for Large Language Models: A Survey*, 2023/2024), with every retrieval step and the answers
@@ -22,11 +22,11 @@ on our evaluation questions (`scripts/eval/eval_run.py`, `scripts/eval/eval_gene
 |---|---|---|---|
 | Before retrieval | Query rewriting | The chat's planning call rewrites a message into a standalone search that keeps the earlier wishes ("any open now?" after "coffee near me" → "coffee open now near me") | conversation tests |
 | | Query expansion | English ↔ Khmer dish synonyms (`expand_query`), typo correction (`fix_typos`), filler words removed | per kind: typo, dish_kh |
-| | Metadata filters | Price, area, city, rating, open now / late, from the question's words (`parse_query_filters`, `apply_filters`); a condition the data cannot check is reported, not applied | "Hybrid (no filters)" 0.762 vs "Hybrid" 0.886 nDCG@5 |
+| | Metadata filters | Price, area, city, rating, open now / late, from the question's words (`parse_query_filters`, `apply_filters`); a condition the data cannot check is reported, not applied | "Hybrid (no filters)" 0.754 vs "Hybrid" 0.876 nDCG@5 |
 | | Geocoding | "near CADT" → OpenStreetMap → distance ranking | "near" questions |
-| | Multi-query, HyDE | Built and measured, **off by default** (see below) | yes: no gain |
-| Retrieval | Hybrid search | BM25 + fuzzy + embeddings, min-max fused, + rating / distance / home-city bonus, dish-must-match rule | BM25 0.812, embeddings 0.491, hybrid 0.886 |
-| After retrieval | Reranking | Cross-encoder `BAAI/bge-reranker-v2-m3` on the top 10 | 0.886 → 0.922 nDCG@5, paired +0.04 |
+| | Multi-query, HyDE | Built and measured, **off by default** (see below) | yes: no clear gain |
+| Retrieval | Hybrid search | BM25 + fuzzy + embeddings, min-max fused, + rating / distance / home-city bonus, dish-must-match rule | BM25 0.817, embeddings 0.493, hybrid 0.876 |
+| After retrieval | Reranking | Cross-encoder `BAAI/bge-reranker-v2-m3` on the top 10 | 0.876 → 0.924 nDCG@5, paired +0.05 |
 | | Relevance cut-off | Places that do not really match are dropped: an honest "nothing matches" instead of filler | tests |
 | | Context compression | The answer prompt gets only the menu items that matter (dish first, cheapest for a price question, 8 at most) instead of whole menus: the prompt for "cheap coffee near CADT" went from 55,249 to 5,326 characters | `llm.prompt_menu`, test |
 
@@ -52,27 +52,33 @@ labels by an AI model as a second opinion), nDCG@5 with 95% bootstrap intervals:
 
 | | word-rule labels | second-opinion labels |
 |---|---|---|
-| BM25 + fuzzy | 0.812 (0.76-0.86) | 0.762 (0.69-0.82) |
-| Embeddings only | 0.491 (0.42-0.56) | 0.500 (0.41-0.59) |
-| Hybrid | 0.886 (0.85-0.92) | 0.883 (0.82-0.93) |
-| **Hybrid + reranker (live)** | **0.922** (0.89-0.95), P@5 0.89, MRR 0.959 | **0.915** (0.86-0.96) |
-| + multi-query + HyDE | 0.920 | 0.873, paired −0.042 [−0.064, −0.022] |
+| BM25 + fuzzy | 0.817 (0.77-0.86) | 0.587 (0.51-0.66) |
+| Embeddings only | 0.493 (0.43-0.56) | 0.498 (0.41-0.59) |
+| Hybrid | 0.876 (0.84-0.91) | 0.738 (0.67-0.81) |
+| **Hybrid + reranker (live)** | **0.924** (0.89-0.95), P@5 0.90, MRR 0.962 | **0.809** (0.75-0.87) |
+| + multi-query + HyDE | 0.928, paired +0.003 [−0.001, +0.008] | 0.794, paired −0.015 [−0.037, +0.006] |
 
-Multi-query and HyDE were built, measured and switched off: no gain on the first label set, a real loss on the second
-(the AI's wordings drift: made-up details, garbled Khmer), and an AI call per search. Details:
-`docs/reports/embedding-experiments.md`. This is a result, not a gap: the survey's techniques are options to measure, and here
-the reranker and the hand-made English/Khmer synonyms already do their job.
+The word-rule labels were judged again on the data of 18 December 2026. The second-opinion labels were not: 61 of the
+386 places in the reranker's top 5 were never judged by the AI and count as wrong, so that column reads low.
 
-**Answers** (`results/eval_generation_summary.csv`): a stronger model than the one that answers (Gemini 3.6 / 3.5 Flash)
-grades each answer against exactly the place data the bot was given. Faithfulness = the share of the answer's factual
-claims that the data supports; relevance = how well it answers the question (1-5, scaled to 0-1). This is the RAGAS idea
-with an LLM judge.
+Multi-query and HyDE were built, measured and switched off: they make no clear difference on either label set (both
+intervals include zero), and each search costs one more AI call. Details of the first measurement, on older data:
+`docs/reports/embedding-experiments.md`. This is a result, not a gap: the survey's techniques are options to measure, and
+here the reranker and the hand-made English/Khmer synonyms already do their job.
 
-*Results pending:* the stronger Gemini models were overloaded or out of their free quota (20 calls a day) on 17 Nov,
-so the grading of 30 search answers and 10 follow-up answers is still running in the background. Run
-`venv/bin/python scripts/eval/eval_generation.py --limit 30 --followups 10` to finish it: graded answers are kept, and a
-run stops by itself when the judges are busy. The local Qwen 3.5 4B is not used as the judge, because in a trial it
-graded a correct "our data has no hours for these places" answer as wrong.
+**Answers** (`results/eval_generation_summary.csv`, graded 30 November 2026, before the latest data change): another AI
+model grades each answer against exactly the place data the bot was given. Faithfulness = the share of the answer's
+factual claims that the data supports; relevance = how well it answers the question (1-5, scaled to 0-1). This is the
+RAGAS idea with an LLM judge.
+
+| Answers | Faithfulness | Relevance |
+|---|---|---|
+| All 200 | 0.94 (0.91-0.96) | 0.72 (0.69-0.76) |
+| 160 searches | 0.95 (0.92-0.98) | 0.70 (0.67-0.73) |
+| 40 follow-ups | 0.89 (0.80-0.97) | 0.81 (0.70-0.91) |
+
+The judge was Gemini 3.1 Flash Lite for 171 answers, Gemini 3.6 / 3.5 Flash for 18 and the local Qwen 3.5 4B for 11,
+because the stronger models have small free quotas.
 
 ## What would make it Agentic RAG (level 4)
 
