@@ -37,6 +37,7 @@ export interface Place {
   rating: number | null;
   open_hour: number | null;
   close_hour: number | null;
+  hours_text?: string | null;
   open_now: boolean | null;
   distance_km: number | null;
   maps_url: string;
@@ -46,6 +47,7 @@ export interface Place {
   page_url: string | null;
   page_kind: "facebook" | "website" | null;
   menu?: MenuItem[];
+  menu_url?: string | null;
   /** the dish asked for, on this place's menu (why it was found): "lok lak" -> Beef Lok Lak $4.00 */
   matched?: { name: string; price_usd: number }[];
   delivery?: { platform: string; url: string }[];
@@ -242,6 +244,7 @@ export interface DataStats {
   total: number;
   area_count: number;
   with_hours: number;
+  with_menus?: number;
   with_dish: number;
   coverage: { field: string; count: number }[];
   areas: CountRow[];

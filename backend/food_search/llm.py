@@ -13,7 +13,8 @@ from .config import (
     OLLAMA_API_KEY, OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT_S, RAG_FUSION, RAG_HYDE,
     TELEGRAM_TOKEN, TG_API_HASH, TOP_K, TZ,
 )
-from .search import KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, is_open_at, parse_query_filters, place_count
+from .hours import has_hours, hours_rule, legacy_hours, open_status
+from .search import KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, parse_query_filters, place_count
 
 log = logging.getLogger("food_search.llm")
 
@@ -164,6 +165,10 @@ def fmt_hours(open_h, close_h) -> str:
     return f"{hhmm(open_h)}–{hhmm(close_h)}"
 
 
+def fmt_place_hours(row) -> str:
+    return hours_rule(row) or fmt_hours(*legacy_hours(row))
+
+
 def format_cards(results, lang="en", max_items=TOP_K) -> str:
     """Plain-text result cards (the no-LLM answer)."""
     if results is None or len(results) == 0:
@@ -172,7 +177,7 @@ def format_cards(results, lang="en", max_items=TOP_K) -> str:
     for i, r in enumerate(results.head(max_items).itertuples(), 1):
         dish = r.dish_kh if lang == "kh" and r.dish_kh else r.dish_en
         bits = [fmt_price(r.price_usd), f"★ {r.rating:.1f}" if pd.notna(r.rating) else "★ n/a",
-                r.area, fmt_hours(r.open_hour, r.close_hour)]
+                r.area, fmt_place_hours(r)]
         if pd.notna(getattr(r, "distance_km", np.nan)):
             bits.append(f"{r.distance_km:.1f} km away")
         lines.append(f"{i}. {r.name} — {dish}\n   " + " · ".join(bits))
@@ -218,7 +223,7 @@ def build_prompt(query, results, lang="en") -> str:
         menu_val = prompt_menu(r._asdict(), query)
         rows.append(f"{i}. name: {r.name} | dish: {r.dish_en} / {dish_val} | price: {fmt_price(r.price_usd)}"
                     f" | rating: {r.rating if pd.notna(r.rating) else 'unknown'} | area: {r.area}"
-                    f" | hours: {fmt_hours(r.open_hour, r.close_hour)} | distance: {dist}"
+                    f" | hours: {fmt_place_hours(r)} | distance: {dist}"
                     f" | phone: {phone_val} | link: {page_val} | tags: {tags_val}"
                     f" | menu: {menu_val}"
                     f" | delivery: {delivery_text(r)}"
@@ -891,12 +896,11 @@ def place_facts(n, r, hour_now) -> str:
     tags = r["tags"] if isinstance(r, (pd.Series, dict)) else getattr(r, "tags", "")
     kinds = ", ".join(t.strip() for t in str(tags or "").split(";") if t.strip()) or NOT_IN_DATA
     d = r.get("distance_km", np.nan) if isinstance(r, (pd.Series, dict)) else getattr(r, "distance_km", np.nan)
-    open_h = r["open_hour"] if isinstance(r, (pd.Series, dict)) else getattr(r, "open_hour", np.nan)
-    close_h = r["close_hour"] if isinstance(r, (pd.Series, dict)) else getattr(r, "close_hour", np.nan)
     price_val = r["price_usd"] if isinstance(r, (pd.Series, dict)) else getattr(r, "price_usd", np.nan)
-    has_hours = pd.notna(open_h) and pd.notna(close_h)
-    hours = (f"{fmt_hours(open_h, close_h)} (open now: {'yes' if is_open_at(open_h, close_h, hour_now) else 'no'})"
-             if has_hours else NOT_IN_DATA)
+    hours = fmt_place_hours(r) if has_hours(r) else NOT_IN_DATA
+    opened = open_status(r, hour_now)
+    if opened is not None:
+        hours += f" (open now: {'yes' if opened else 'no'})"
     page = str(r["page_url"] if isinstance(r, (pd.Series, dict)) else getattr(r, "page_url", "") or "")
     phone = str(r["phone_public"] if isinstance(r, (pd.Series, dict)) else getattr(r, "phone_public", "") or "").strip()
     desc = str(r["description"] if isinstance(r, (pd.Series, dict)) else getattr(r, "description", "") or "").strip()
@@ -937,8 +941,7 @@ def delivery_text(r) -> str:
 
 
 def _hour_now():
-    now = datetime.now(TZ)
-    return now.hour + now.minute / 60
+    return datetime.now(TZ)
 
 
 # ---------- answer shapes: every question gets the form that fits it, with only what it asks ----------
@@ -1065,10 +1068,11 @@ def field_value(r, field, lang, hour_now) -> str:
         p = _val(r, "price_usd")
         return fmt_price(p) if p != "" else ""
     if field == "hours":
-        o, c = _val(r, "open_hour"), _val(r, "close_hour")
-        if o == "" or c == "":
+        if not has_hours(r):
             return ""
-        return f"{fmt_hours(o, c)} ({L['open'] if is_open_at(o, c, hour_now) else L['closed']})"
+        schedule = fmt_place_hours(r)
+        opened = open_status(r, hour_now)
+        return schedule if opened is None else f"{schedule} ({L['open'] if opened else L['closed']})"
     if field == "distance":
         d = _val(r, "distance_km")
         return "" if d == "" else (f"{round(d * 100) * 10:.0f} m" if d < 1 else f"{d:.1f} km")
@@ -1234,9 +1238,9 @@ def fact_sentence(message, fields, n, r, lang, hour_now, places):
         located = "distance_km" in places.columns and places["distance_km"].notna().any()
         return F["no_xy"].format(p=p) if located else F["no_location"]
     if f == "hours" and v:
-        o, c = _val(r, "open_hour"), _val(r, "close_hour")
-        if OPEN_Q_RE.search(message):
-            return F["open_yes" if is_open_at(o, c, hour_now) else "open_no"].format(p=p, v=fmt_hours(o, c))
+        opened = open_status(r, hour_now)
+        if OPEN_Q_RE.search(message) and opened is not None:
+            return F["open_yes" if opened else "open_no"].format(p=p, v=fmt_place_hours(r))
         return F["hours"].format(p=p, v=v)
     if f == "distance" and v and places.attrs.get("origin"):          # "near CADT": say where it is measured from
         return F["distance_from"].format(p=p, v=v, o=places.attrs["origin"])
@@ -1283,12 +1287,12 @@ def which_answer(message, fields, rows, numbers, lang, hour_now, places):
     named = lambda ns: (" " if lang == "kh" else ", ").join(f"{n}. {_val(rows[numbers.index(n)], 'name')}" for n in ns)
     be = lambda ns: W["is"] if len(ns) == 1 else W["are"]
     if f == "hours":
-        known = [n for n, r in zip(numbers, rows) if _val(r, "open_hour") != "" and _val(r, "close_hour") != ""]
+        statuses = {n: open_status(r, hour_now) for n, r in zip(numbers, rows)}
+        known = [n for n, status in statuses.items() if status is not None]
         if not known:
             return LABELS[lang]["none"].format(what=L["hours"].lower() if lang == "en" else L["hours"],
                                                places=L["these"].format(n=len(numbers)))
-        open_now = [n for n in known if is_open_at(_val(rows[numbers.index(n)], "open_hour"),
-                                                   _val(rows[numbers.index(n)], "close_hour"), hour_now)]
+        open_now = [n for n in known if statuses[n]]
         if not open_now:
             return W["open_none"].format(k=len(known), n=len(numbers))
         return (W["open"].format(w=named(open_now)) if len(open_now) <= 3

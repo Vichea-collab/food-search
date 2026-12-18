@@ -48,7 +48,7 @@ export function DataTab() {
     ["Places", n.toLocaleString()],
     ["Areas", data.area_count.toLocaleString()],
     ["With opening hours", pct(data.with_hours)],
-    ["With a dish name", pct(data.with_dish)],
+    data.with_menus == null ? ["With a dish name", pct(data.with_dish)] : ["With menu items", pct(data.with_menus)],
   ];
   const coverage = data.coverage.map((c) => ({ name: c.field, count: c.count }));
   const sources = data.sources.map((s) => ({ name: SOURCE_NAMES[s.name] ?? s.name, count: s.count }));
@@ -67,8 +67,8 @@ export function DataTab() {
         <section className="demo-card">
           <h2 className="demo-card-title">What each place record contains</h2>
           <p className="demo-card-sub">
-            Share of the {n.toLocaleString()} places that have each field. It decides what the bot can answer: area and
-            distance work for every place, opening hours for only a few, and price or rating not until they are collected.
+            Share of the {n.toLocaleString()} places that have each field. A menu can list dish prices even when the
+            place-level price field is empty.
           </p>
           <HBars rows={coverage} total={n} asShare />
         </section>

@@ -42,12 +42,13 @@ from pydantic import BaseModel, Field
 from . import dishes, place_ids, search, voice
 from .bot_handlers import SOURCE_LABELS, STATS, allow_request, direct_maps_url, maps_url, page_label
 from .config import ENABLE_DEMO, FRONTEND_DIST, HYBRID_WEIGHT, MAX_PHOTO_MB, MAX_VOICE_MB, RESULTS_DIR, TELEGRAM_TOKEN, TOP_K, TZ
+from .hours import has_hours, hours_rule, open_status, parse_schedule
 from .llm import (followup_origin, CONTEXT_PLACES, delivery_platforms, DEFAULT_MODEL_ID, HISTORY_TURNS, MODELS, MODELS_BY_ID, NO_LLM, no_match,
                   answer_followup, asked_fields, build_prompt, chat_reply, generate_answer, plan_turn, safe_error, search_answer,
                   unverified_note, is_more_request, expand_search, retry_note,
                   valid_model_id)
 from .search import (bm25_search, boolean_search, detect_lang, dish_keys, embedding_search, geocode_place, get_rows,
-                     haversine_km, hybrid_search, is_open_at, matching_dishes, parse_query_filters,
+                     haversine_km, hybrid_search, matching_dishes, parse_query_filters,
                      search_with_retry, tfidf_cosine_search, tfidf_search, PLACE_NAMES_KH)
 
 log = logging.getLogger("food_search.web")
@@ -201,7 +202,8 @@ def place_json(r, lang, hour_now) -> dict:
     lng_val = r["lng"] if isinstance(r, (pd.Series, dict)) else getattr(r, "lng", np.nan)
     id_val = r["id"] if isinstance(r, (pd.Series, dict)) else getattr(r, "id", "")
     source_val = r["source"] if isinstance(r, (pd.Series, dict)) else getattr(r, "source", "")
-    has_hours = pd.notna(open_h) and pd.notna(close_h)
+    schedule = hours_rule(r)
+    menu_url = r.get("menu_source_url", "") if hasattr(r, "get") else getattr(r, "menu_source_url", "")
     source = str(source_val or "").strip()
     source_url = str(r["source_url"] if isinstance(r, (pd.Series, dict)) else getattr(r, "source_url", "") or "").strip()
     phone = str(r["phone_public"] if isinstance(r, (pd.Series, dict)) else getattr(r, "phone_public", "") or "").strip()
@@ -240,9 +242,10 @@ def place_json(r, lang, hour_now) -> dict:
         "city": city_val,
         "price_usd": num(price_val),
         "rating": num(rating_val, 1),
-        "open_hour": num(open_h, 0) if has_hours else None,
-        "close_hour": num(close_h, 0) if has_hours else None,
-        "open_now": bool(is_open_at(open_h, close_h, hour_now)) if has_hours else None,
+        "open_hour": num(open_h, 2) if not schedule else None,
+        "close_hour": num(close_h, 2) if not schedule else None,
+        "hours_text": schedule or None,
+        "open_now": open_status(r, hour_now),
         "distance_km": num(r.get("distance_km", np.nan) if isinstance(r, (pd.Series, dict)) else getattr(r, "distance_km", np.nan)),
         "maps_url": maps_url(lat_val, lng_val, name_val, city_val),
         "phone": phone if phone and phone.lower() != "nan" else None,
@@ -251,6 +254,7 @@ def place_json(r, lang, hour_now) -> dict:
         "page_url": page_url if page_label(page_url) else None,          # the seller's Facebook page / website
         "page_kind": page_label(page_url) or None,
         "menu": menu_list,
+        "menu_url": menu_url if isinstance(menu_url, str) and menu_url.startswith(("https://", "http://")) else None,
         "delivery": [{"platform": a, "url": b} for a, b in delivery_platforms(r) if b.startswith(("http://", "https://"))],
     }
 
@@ -258,8 +262,7 @@ def place_json(r, lang, hour_now) -> dict:
 def places_json(results, lang, with_menu=False) -> list:
     """with_menu: the cards show each place's menu only when the question asked for it ("pizza menu in BKK1")."""
     now = datetime.now(TZ)
-    hour = now.hour + now.minute / 60
-    places = [place_json(r, lang, hour) for r in results.itertuples()]
+    places = [place_json(r, lang, now) for r in results.itertuples()]
     keys = results.attrs.get("budget_keys") or dish_keys(results.attrs.get("query_text", ""))
     budget = search.price_ceiling(results.attrs["filters"]) if "dish_budget" in results else None
     for p in places:
@@ -931,12 +934,17 @@ async def demo_boolean(body: BooleanRequest, request: Request):
 async def data():
     d = search.df
     n = len(d)
+    schedules = d.get("opening_hours", pd.Series("", index=d.index)).map(lambda value: parse_schedule(value) is not None)
+    known_hours = pd.Series((has_hours(row) for row in d.itertuples()), index=d.index, dtype=bool)
+    menus = d.get("menu", pd.Series("", index=d.index)).str.match(r"^\[\s*\{")
     coverage = [
         ("Area (khan, city or province)", d["area"].ne("")),
         ("Map location", d["lat"].notna() & d["lng"].notna()),
         ("Khmer dish name", d["dish_kh"].ne("")),
         ("English dish name", d["dish_en"].ne("")),
-        ("Opening hours", d["open_hour"].notna() & d["close_hour"].notna()),
+        ("Opening hours", known_hours),
+        ("Weekly opening schedules", schedules),
+        ("Menus with items", menus),
         ("Phone number", d["phone_public"].ne("")),
         ("Facebook or website", d["page_url"].ne("") if "page_url" in d else pd.Series(False, index=d.index)),
         ("Price", d["price_usd"].notna()),
@@ -949,7 +957,8 @@ async def data():
     return {
         "total": n,
         "area_count": int(d.loc[d["area"].ne(""), "area"].nunique()),
-        "with_hours": int((d["open_hour"].notna() & d["close_hour"].notna()).sum()),
+        "with_hours": int(known_hours.sum()),
+        "with_menus": int(menus.sum()),
         "with_dish": int((d["dish_en"].ne("") | d["dish_kh"].ne("")).sum()),
         "coverage": coverage,
         "areas": [{"name": k, "count": int(v)} for k, v in areas.items()],

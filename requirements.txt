@@ -18,3 +18,4 @@ fastapi==0.162.0
 uvicorn==0.54.0
 python-multipart==0.0.33
 edge-tts==7.3.1
+opening-hours-py==2.1.4

@@ -23,11 +23,12 @@ from telegram.ext import filters as tg_filters
 
 from . import dishes, voice
 from .config import ADMIN_IDS, GOOGLE_MAPS_API_KEY, MAX_VOICE_MB, MAX_VOICE_SECONDS, RATE_LIMIT_PER_MIN, TZ, WEBAPP_URL
+from .hours import has_hours, open_status
 from .llm import (expand_search, CONTEXT_PLACES, DEFAULT_MODEL_ID, HISTORY_TURNS, MODELS, MODELS_BY_ID, NO_LLM, answer_followup, no_match,
-                  asked_fields, chat_reply, followup_origin, fmt_hours, fmt_price, menu_items, menu_line, plan_turn, safe_error,
+                  asked_fields, chat_reply, followup_origin, fmt_place_hours, fmt_price, menu_items, menu_line, plan_turn, safe_error,
                   search_answer, search_lead, unverified_note, is_more_request)
 from . import search as search_module
-from .search import (search_with_retry, detect_lang, dish_keys, geocode_place, haversine_km, is_open_at,
+from .search import (search_with_retry, detect_lang, dish_keys, geocode_place, haversine_km,
                      matching_dishes,
                      parse_query_filters, HOME_CITY, PLACE_NAMES_KH)
 
@@ -146,9 +147,9 @@ def place_card(i, r, lang="en", hour_now=None, with_menu=False, keys=()) -> str:
     if kind:
         sub.append(f'<a href="{html.escape(url, quote=True)}">{"Facebook" if kind == "facebook" else "Website"}</a>')
     facts = []
-    if pd.notna(r.open_hour) and pd.notna(r.close_hour):
-        facts.append(fmt_hours(r.open_hour, r.close_hour))
-        if hour_now is not None and is_open_at(r.open_hour, r.close_hour, hour_now):
+    if has_hours(r):
+        facts.append(esc(fmt_place_hours(r)))
+        if hour_now is not None and open_status(r, hour_now):
             facts.append("open now" if lang != "kh" else "កំពុងបើក")
     if pd.notna(r.price_usd):
         facts.append(fmt_price(r.price_usd))
@@ -184,7 +185,7 @@ def format_telegram(results, lang="en", start=0, max_items=5, origin="", with_me
     now = datetime.now(TZ)
     shown = results.iloc[start:start + max_items]
     keys = results.attrs.get("budget_keys") or dish_keys(results.attrs.get("query_text", ""))
-    cards = [place_card(i, r, lang, now.hour + now.minute / 60, with_menu, keys)
+    cards = [place_card(i, r, lang, now, with_menu, keys)
              for i, r in enumerate(shown.itertuples(), start + 1)]
     footer = footer_line(shown, lang, origin)
     return "\n\n".join(cards + ([footer] if footer else []))

@@ -22,9 +22,10 @@ from rapidfuzz import fuzz, process
 from .config import (
     CHEAP_MAX_USD, CHROMA_DIR, DATA_DIR, DISTANCE_WEIGHT, EMBED_CANDIDATES, EMBED_MODEL,
     FUSION_AS_CANDIDATES, FUSION_MAIN_WEIGHT, FUZZY_MIN, HOME_CITY_BONUS, HYBRID_WEIGHT,
-    KHR_PER_USD, LATE_HOUR, MIN_EMBED_SIM, NEAR_POOL, RATING_BOOST, RERANK_MODEL,
+    KHR_PER_USD, MIN_EMBED_SIM, NEAR_POOL, RATING_BOOST, RERANK_MODEL,
     RERANK_TOP, RRF_K, TOP_K, TYPO_CUTOFF, TZ,
 )
+from .hours import closes_late as closes_late, is_open_at as is_open_at, late_status, open_status
 
 log = logging.getLogger("food_search")
 
@@ -367,6 +368,8 @@ def clean_df(raw: pd.DataFrame) -> pd.DataFrame:
     # restaurant menu items (optional column)
     menu_col = raw["menu"] if "menu" in raw.columns else pd.Series("", index=raw.index)
     d["menu"] = menu_col.reindex(d.index).fillna("").astype(str).str.strip()
+    for column in ("opening_hours", "hours_source_url", "menu_source_url"):
+        d[column] = raw[column].reindex(d.index).fillna("").astype(str).str.strip() if column in raw.columns else ""
     # delivery platforms the place is listed on (optional column): JSON [{"platform": "Grab", "url": ...}]
     deliv_col = raw["delivery"] if "delivery" in raw.columns else pd.Series("", index=raw.index)
     d["delivery"] = deliv_col.reindex(d.index).fillna("").astype(str).str.strip()
@@ -1182,24 +1185,6 @@ def parse_query_filters(query):
     return clean_q, f
 
 
-def is_open_at(open_h, close_h, hour) -> bool:
-    """Opening hours may cross midnight (e.g. 18 -> 2). Unknown hours = not open."""
-    if pd.isna(open_h) or pd.isna(close_h):
-        return False
-    open_h, close_h = float(open_h), float(close_h) % 24
-    if open_h == close_h:
-        return True                          # open 24 hours
-    if open_h < close_h:
-        return open_h <= hour < close_h
-    return hour >= open_h or hour < close_h
-
-
-def closes_late(open_h, close_h) -> bool:
-    if pd.isna(open_h) or pd.isna(close_h):
-        return False
-    return close_h >= LATE_HOUR or close_h < open_h
-
-
 MIN_CHECKABLE = 3          # a price / rating / hours condition is applied when at least this many matching places have the value
 
 
@@ -1239,15 +1224,12 @@ def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=
             condition("price", d["price_usd"].le(bound).to_numpy(), known)
     if f.get("min_rating") is not None:
         condition("rating", d["rating"].ge(f["min_rating"]).to_numpy(), d["rating"].notna().to_numpy())
-    has_hours = (d["open_hour"].notna() & d["close_hour"].notna()).to_numpy()
-    if f.get("open_now"):
-        now = now or datetime.now(TZ)
-        hour = now.hour + now.minute / 60
-        condition("hours", np.array([is_open_at(o, c, hour) for o, c in zip(d["open_hour"], d["close_hour"])], dtype=bool),
-                  has_hours)
-    if f.get("open_late"):
-        condition("hours", np.array([closes_late(o, c) for o, c in zip(d["open_hour"], d["close_hour"])], dtype=bool),
-                  has_hours)
+    for flag, status in (("open_now", open_status), ("open_late", late_status)):
+        if f.get(flag):
+            now = now or datetime.now(TZ)
+            states = [status(row, now) for row in d.itertuples(index=False)]
+            condition("hours", np.array([value is True for value in states], dtype=bool),
+                      np.array([value is not None for value in states], dtype=bool))
     return mask
 
 

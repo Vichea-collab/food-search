@@ -205,3 +205,67 @@
   fp-d9s6: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
   fp-z76e: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
   50/863 UR Cafe (Ang Kroper) - 58 items, rating 5.0
+  100/863 Ly Ly Baii & Nom Pang Sach (Orussey Market) - 4 items, rating None
+  fp-npvo: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-apzx: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-apzx: ("Connection broken: ConnectionResetError(54, 'Connection reset by peer')", ConnectionResetError(54, 'Connection reset by peer'))
+  fp-apzx: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/apzx/happy-tea-chipmong-271-apzx (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-apzx: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/apzx/happy-tea-chipmong-271-apzx (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-apzx: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/apzx/happy-tea-chipmong-271-apzx (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+1821 done, 746 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-apzx: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/apzx/happy-tea-chipmong-271-apzx
+  403 (14:16, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  1/746 Happy Tea (Chipmong 271) - 32 items, rating None
+  2/746 Fresh Juice (Kabkor Market) - 18 items, rating None
+  3/746 Bay Cha Dach Yub (Toul Sangkae) - 11 items, rating 5.0
+  fp-dguu: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-jh6q: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-sr5j: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/746 DEMAE JAPAN BENTO (Sorya Mall) - 20 items, rating 4.7
+  fp-c76v: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-txsn: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-bocv: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-ty75: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-ty75: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/ty75/phteah-bok-lahong-neng-jrok-cheung-morn-kour-srov-ty75 (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-ty75: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=10)
+  fp-ty75: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  fp-rwvj: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+  fp-vwl5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-rqkx: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  100/746 Khéma Go BVM (Koh Norea) - 89 items, rating 5.0
+  fp-dh7f: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-zsez: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-bxj3: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-thru: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-txc4: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  150/746 Ly Ly Chinese Style BBQ (St. 91) - 17 items, rating None
+  fp-bfua: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  200/746 Yogurt Lab (TK) - 25 items, rating 5.0
+  250/746 ChuChu Hotpot & More (Siem Reap) - 34 items, rating 4.8
+  fp-nsy2: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  300/746 Get Coffee (TK) - 93 items, rating 5.0
+  fp-j6hi: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/j6hi/protein-coffee-royal-palace (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  350/746 Lala Malatang (OCIC) - 29 items, rating 4.7
+  fp-gho1: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-t8iw: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-ba6k: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-dk07: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-m79g: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-vav1: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  400/746 The Kitchen 168 (Toul Sangkae) - 0 items, rating None
+  fp-d0ss: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-kio3: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-z4kf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-z4kf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-by46: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-ngjv: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-hva4: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-n8ay: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  450/746 198 Hand Made Tofu (St. 2011) - 7 items, rating 4.9
+  fp-vyuf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-f8j0: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-vyjh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-q4lk: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-zk17: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)

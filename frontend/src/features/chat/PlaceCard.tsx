@@ -12,6 +12,9 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
   const { t } = useI18n();
   const showKind = p.kind && p.kind.toLowerCase() !== (p.dish || "").toLowerCase();
   const isTopRank = rank <= 3;
+  const hours = p.hours_text === "24/7" ? t("allDay") : p.hours_text || (
+    p.open_hour != null && p.close_hour != null ? hoursText(p.open_hour, p.close_hour, t("allDay")) : ""
+  );
   const facts = [
     p.open_now === true && (
       <span key="open" className="fact-badge open">
@@ -35,9 +38,9 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
         💵 ${p.price_usd.toFixed(2)}
       </span>
     ),
-    p.open_hour != null && p.close_hour != null && (
+    hours && (
       <span key="hours" className="fact-badge hours">
-        🕒 {hoursText(p.open_hour, p.close_hour, t("allDay"))}
+        🕒 {hours}
       </span>
     ),
   ].filter(Boolean);
@@ -109,6 +112,11 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
         {p.page_url && (
           <ExternalLink href={p.page_url} className="act">
             {t(p.page_kind === "facebook" ? "pageFacebook" : "pageWebsite")}
+          </ExternalLink>
+        )}
+        {p.menu_url && p.menu_url !== p.source_url && p.menu_url !== p.page_url && (
+          <ExternalLink href={p.menu_url} className="act">
+            {t("menuTitle")}
           </ExternalLink>
         )}
         {p.source_url && (
