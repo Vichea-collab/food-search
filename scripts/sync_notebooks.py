@@ -110,7 +110,7 @@ df = drop_near_duplicates(merged)
 # gave it (an earlier version typed in "benchmark" menus and prices, which the chatbot then repeated as facts).
 if "menu" not in df.columns:
     df["menu"] = ""
-print(f"ℹ️ {df['price_usd'].astype(str).str.strip().ne('').sum()} of {len(df)} places have a price from their source; menus are empty")
+print(f"Note: {df['price_usd'].astype(str).str.strip().ne('').sum()} of {len(df)} places have a price from their source; menus are empty")
 """
     nb.cells[42].source = enrich_code
 

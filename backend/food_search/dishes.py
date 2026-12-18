@@ -348,9 +348,9 @@ TEXT = {
     "en": {
            "not_food_drink": "This looks like a drink. Photo classification supports dishes only. "
                              "Please send a photo of a dish.",
-           "not_food_person": "That looks like a person 😄, not a dish. Send me a photo of food and I'll tell you what "
+           "not_food_person": "That looks like a person, not a dish. Send me a photo of food and I'll tell you what "
                               "it is, or ask me where to eat something.",
-           "not_food_animal": "That looks like an animal 🐾, not a dish. Send me a photo of food and I'll tell you what "
+           "not_food_animal": "That looks like an animal, not a dish. Send me a photo of food and I'll tell you what "
                               "it is, or ask me where to eat something.",
            "not_food_place": "That looks like a place or a scene, not a dish. Send me a photo of food and I'll tell "
                              "you what it is, or ask me where to eat nearby.",
@@ -358,7 +358,7 @@ TEXT = {
                             "and I'll tell you what it is, or ask me where to eat something.",
            "sure": "This looks like **{dish}** ({p}% sure).",
            "unsure": "I'm not sure. My best guess is **{dish}** ({p}%).",
-           "unsure_low": "I can't tell what this is 🤔 My best guess is **{dish}**, but I'm only {p}% sure. "
+           "unsure_low": "I can't tell what this is. My best guess is **{dish}**, but I'm only {p}% sure. "
                          "A closer, clearer photo in good light helps.",
            "picked": "**{dish}**",
            "about_yes": "Yes, I know **{dish}**!", "about_name": "**{dish}**",
@@ -387,9 +387,9 @@ TEXT = {
     "kh": {
            "not_food_drink": "រូបនេះមើលទៅដូចជាភេសជ្ជៈ។ មុខងារសម្គាល់តាមរូបថតស្គាល់តែមុខម្ហូបប៉ុណ្ណោះ។ "
                              "សូមផ្ញើរូបថតមុខម្ហូប។",
-           "not_food_person": "នេះមើលទៅដូចជាមនុស្ស 😄 មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
+           "not_food_person": "នេះមើលទៅដូចជាមនុស្ស មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
                               "ឬសួរខ្ញុំថាត្រូវញ៉ាំនៅឯណា។",
-           "not_food_animal": "នេះមើលទៅដូចជាសត្វ 🐾 មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
+           "not_food_animal": "នេះមើលទៅដូចជាសត្វ មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
                               "ឬសួរខ្ញុំថាត្រូវញ៉ាំនៅឯណា។",
            "not_food_place": "នេះមើលទៅដូចជាកន្លែង ឬទេសភាព មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
                              "ឬសួរខ្ញុំថាត្រូវញ៉ាំនៅជិតៗឯណា។",
@@ -397,7 +397,7 @@ TEXT = {
                             "ឬសួរខ្ញុំថាត្រូវញ៉ាំនៅឯណា។",
            "sure": "នេះមើលទៅដូចជា **{dish}** (ប្រាកដ {p}%)។",
            "unsure": "ខ្ញុំមិនប្រាកដទេ។ ការស្មានល្អបំផុតរបស់ខ្ញុំគឺ **{dish}** ({p}%)។",
-           "unsure_low": "ខ្ញុំមិនអាចកំណត់ថានេះជាអ្វីទេ 🤔 ការស្មានល្អបំផុតរបស់ខ្ញុំគឺ **{dish}** ប៉ុន្តែប្រាកដត្រឹមតែ {p}% ប៉ុណ្ណោះ។ "
+           "unsure_low": "ខ្ញុំមិនអាចកំណត់ថានេះជាអ្វីទេ ការស្មានល្អបំផុតរបស់ខ្ញុំគឺ **{dish}** ប៉ុន្តែប្រាកដត្រឹមតែ {p}% ប៉ុណ្ណោះ។ "
                          "រូបថតជិតៗ ច្បាស់ និងមានពន្លឺល្អនឹងជួយបាន។",
            "picked": "**{dish}**",
            "about_yes": "បាទ ខ្ញុំស្គាល់ **{dish}**!", "about_name": "**{dish}**",

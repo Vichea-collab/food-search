@@ -70,7 +70,7 @@ def speakable(text) -> str:
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)                    # [label](url) -> label
     t = re.sub(r"https?://\S+", " ", t)
     t = re.sub(r"[*_`#>|~]+", " ", t)
-    t = re.sub(r"[\U0001F000-\U0001FAFF☀-➿️‍]", " ", t)   # emoji and pictographs
+    t = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27bf\ufe0f\u200d]", " ", t)   # emoji and pictographs
     t = re.sub(r"^\s*[-•]\s+", "", t, flags=re.M)
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= SPOKEN_MAX_CHARS:

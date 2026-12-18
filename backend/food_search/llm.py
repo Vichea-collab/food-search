@@ -9,7 +9,11 @@ import numpy as np
 import pandas as pd
 import requests
 
-from .config import *  # noqa: F401,F403
+from .config import (
+    EXPAND_TIMEOUT_S, GEMINI_API_KEY, GEMINI_MODEL, LLM_MODELS, LLM_PROVIDER, LLM_TIMEOUT_S,
+    OLLAMA_API_KEY, OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT_S, RAG_FUSION, RAG_HYDE,
+    TELEGRAM_TOKEN, TG_API_HASH, TOP_K, TZ,
+)
 from .search import KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, is_open_at, parse_query_filters, place_count
 
 log = logging.getLogger("food_search.llm")
@@ -169,7 +173,7 @@ def format_cards(results, lang="en", max_items=TOP_K) -> str:
     lines = []
     for i, r in enumerate(results.head(max_items).itertuples(), 1):
         dish = r.dish_kh if lang == "kh" and r.dish_kh else r.dish_en
-        bits = [fmt_price(r.price_usd), f"⭐ {r.rating:.1f}" if pd.notna(r.rating) else "⭐ n/a",
+        bits = [fmt_price(r.price_usd), f"★ {r.rating:.1f}" if pd.notna(r.rating) else "★ n/a",
                 r.area, fmt_hours(r.open_hour, r.close_hour)]
         if pd.notna(getattr(r, "distance_km", np.nan)):
             bits.append(f"{r.distance_km:.1f} km away")
@@ -520,7 +524,7 @@ EN_CHAT = (r"hi+|hello|hey|yo|thanks?(?:\s+(?:a\s+lot|so\s+much|very\s+much))?|t
            r"thx|ty|ok(?:ay)?|cool|great|nice|bye|goodbye|good\s+(?:morning|afternoon|evening|night)")
 KH_CHAT = r"សួស្តី|ជំរាបសួរ|អរគុណ(?:ច្រើន|ណាស់|បាទ|ចាស)*|បាទ|ចាស|អូខេ|លា(?:ហើយ|សិនហើយ|សិន)?"
 CHAT_RE = re.compile(rf"^\s*(?:(?:{EN_CHAT})\b|(?:{KH_CHAT}))(?:\s+(?:there|bot|klean\s*nham|everyone))?"
-                     r"[\s!.?😀-🙏]*$", re.I)
+                     r"[\s!.?\U0001F600-\U0001F64F]*$", re.I)
 # "more", "continue", "next", "show me more places", "any more?", "បន្ថែម", "បន្តទៀត": the next places of the list just shown. The whole
 # message must be this (so "more coffee shops" or "next to CADT" stay searches).
 MORE_RE = re.compile(r"^\s*(?:(?:please|pls|ok|okay|yes|yeah|yep|and)[\s,]+)*(?:(?:show|give|see|get)\s+(?:me\s+)?)?"
@@ -990,14 +994,14 @@ LABELS = {
 
 # what the user can do when our data does not have the detail they asked for
 NO_DATA_TIPS = {
-    "en": {"rating": "Open a place in Google Maps (📍 or Directions) to read its reviews.",
+    "en": {"rating": "Open a place in Google Maps (use Directions) to read its reviews.",
            "hours": "Their Facebook page or Google Maps listing usually shows the hours.",
            "price": "Their page or a delivery app (Foodpanda, Grab) usually lists prices.",
            "menu": "Their Facebook page or a delivery app usually shows the menu.",
            "phone": "Their Facebook page or Google Maps listing usually has a phone number.",
            "delivery": "Search their name in Foodpanda or Grab to check.",
            "link": "Try searching their name on Facebook."},
-    "kh": {"rating": "បើកហាងក្នុង Google Maps (📍) ដើម្បីអានការវាយតម្លៃ។",
+    "kh": {"rating": "បើកហាងក្នុង Google Maps ដើម្បីអានការវាយតម្លៃ។",
            "hours": "ទំព័រ Facebook ឬ Google Maps របស់ពួកគេ ជាធម្មតាមានម៉ោងបើក។",
            "price": "ទំព័ររបស់ពួកគេ ឬកម្មវិធីដឹកជញ្ជូន (Foodpanda, Grab) ជាធម្មតាមានតម្លៃ។",
            "menu": "ទំព័រ Facebook ឬកម្មវិធីដឹកជញ្ជូន ជាធម្មតាមានម៉ឺនុយ។",
@@ -1071,7 +1075,7 @@ def field_value(r, field, lang, hour_now) -> str:
         return f"[{'Facebook' if 'facebook.com' in url else 'Website'}]({url})" if url.startswith("http") else ""
     if field == "rating":
         v = _val(r, "rating")
-        return f"⭐ {float(v):.1f}" if v != "" else ""
+        return f"★ {float(v):.1f}" if v != "" else ""
     if field == "menu":
         return ", ".join(menu_line(it, lang) for it in menu_items(r))
     if field == "delivery":
@@ -1444,26 +1448,26 @@ def answer_followup(message, history, places, numbers=None, model_id=None) -> di
 
 
 CHAT_REPLIES = {    # greetings, thanks and "who are you?" need no AI: instant, always the same, never off-topic
-    "en": {"hello": "Hi! 👋 What would you like to eat? Tell me a dish, an area or a time, e.g. “kuy teav near me” "
+    "en": {"hello": "Hi! What would you like to eat? Tell me a dish, an area or a time, e.g. “kuy teav near me” "
                     "or “pizza in Toul Kork”.",
-           "thanks": "You're welcome! 😊 Anything else you'd like to find?",
-           "hungry": "Let's fix that! 🍜 Do you feel like noodles (kuy teav), rice (bai sach chrouk), Khmer BBQ, pizza "
+           "thanks": "You're welcome! Anything else you'd like to find?",
+           "hungry": "Let's fix that! Do you feel like noodles (kuy teav), rice (bai sach chrouk), Khmer BBQ, pizza "
                      "or coffee? Tell me one, and add “near me” to see what's close.",
-           "bye": "Bye! Enjoy your meal 🍜",
-           "refuse": "I can only help you find food and places to eat in Phnom Penh 🍜. Try “kuy teav near me” or "
+           "bye": "Bye! Enjoy your meal",
+           "refuse": "I can only help you find food and places to eat in Phnom Penh. Try “kuy teav near me” or "
                      "“pizza in Toul Kork”.",
            "ok": "Great! Ask me anything about these places, or tell me what else you'd like to eat.",
-           "about": "I'm Klean Nham, a food guide for Phnom Penh 🍜. I search our list of {n:,} places: ask for a dish, "
+           "about": "I'm Klean Nham, a food guide for Phnom Penh. I search our list of {n:,} places: ask for a dish, "
                     "an area or a time (“coffee near me”, “pizza in Toul Kork”, “bbq under $5”), then keep asking "
                     "about the places I show: opening hours, menu, phone, distance, or “compare 1 and 2”."},
-    "kh": {"hello": "សួស្តី! 👋 តើអ្នកចង់ញ៉ាំអ្វី? ប្រាប់ខ្ញុំពីម្ហូប តំបន់ ឬម៉ោង ឧ. “គុយទាវ ជិតខ្ញុំ”។",
-           "thanks": "មិនអីទេ! 😊 ចង់រកអ្វីទៀតទេ?",
-           "hungry": "តោះរកម្ហូប! 🍜 ចង់ញ៉ាំគុយទាវ បាយសាច់ជ្រូក សាច់អាំង ភីហ្សា ឬកាហ្វេ? ប្រាប់ខ្ញុំមួយ ហើយថែម “ជិតខ្ញុំ” "
+    "kh": {"hello": "សួស្តី! តើអ្នកចង់ញ៉ាំអ្វី? ប្រាប់ខ្ញុំពីម្ហូប តំបន់ ឬម៉ោង ឧ. “គុយទាវ ជិតខ្ញុំ”។",
+           "thanks": "មិនអីទេ! ចង់រកអ្វីទៀតទេ?",
+           "hungry": "តោះរកម្ហូប! ចង់ញ៉ាំគុយទាវ បាយសាច់ជ្រូក សាច់អាំង ភីហ្សា ឬកាហ្វេ? ប្រាប់ខ្ញុំមួយ ហើយថែម “ជិតខ្ញុំ” "
                      "ដើម្បីមើលហាងនៅជិត។",
-           "bye": "លាហើយ! ញ៉ាំឲ្យឆ្ងាញ់ 🍜",
-           "refuse": "ខ្ញុំអាចជួយតែស្វែងរកម្ហូប និងកន្លែងញ៉ាំនៅភ្នំពេញប៉ុណ្ណោះ 🍜។ សាកសួរ “គុយទាវ ជិតខ្ញុំ”។",
+           "bye": "លាហើយ! ញ៉ាំឲ្យឆ្ងាញ់",
+           "refuse": "ខ្ញុំអាចជួយតែស្វែងរកម្ហូប និងកន្លែងញ៉ាំនៅភ្នំពេញប៉ុណ្ណោះ។ សាកសួរ “គុយទាវ ជិតខ្ញុំ”។",
            "ok": "បាទ! សួរខ្ញុំអំពីហាងទាំងនេះ ឬប្រាប់ថាចង់ញ៉ាំអ្វីទៀត។",
-           "about": "ខ្ញុំជា ឃ្លានញ៉ាំ ជំនួយការស្វែងរកម្ហូបនៅភ្នំពេញ 🍜។ ខ្ញុំស្វែងរកក្នុងបញ្ជីហាង {n:,} កន្លែង៖ "
+           "about": "ខ្ញុំជា ឃ្លានញ៉ាំ ជំនួយការស្វែងរកម្ហូបនៅភ្នំពេញ។ ខ្ញុំស្វែងរកក្នុងបញ្ជីហាង {n:,} កន្លែង៖ "
                     "សួររកម្ហូប តំបន់ ឬម៉ោង (“កាហ្វេ ជិតខ្ញុំ”) រួចសួរបន្តអំពីហាង៖ ម៉ោងបើក ម៉ឺនុយ "
                     "លេខទូរស័ព្ទ ចម្ងាយ ឬ “ប្រៀបធៀប 1 និង 2”។"},
 }
@@ -1506,21 +1510,21 @@ def check_ollama() -> bool:
     try:
         r = requests.get(f"{OLLAMA_HOST}/api/tags", headers=ollama_headers(), timeout=5)
         if r.status_code == 401:
-            print(f"❌ {where} rejected the key. Hint: check OLLAMA_API_KEY in .env (create a new one at ollama.com/settings/keys).")
+            print(f"Error: {where} rejected the key. Hint: check OLLAMA_API_KEY in .env (create a new one at ollama.com/settings/keys).")
             return False
         r.raise_for_status()
     except Exception:
         hint = "check your internet connection" if cloud else "open the Ollama app (or run: ollama serve)"
-        print(f"❌ {where} is not reachable. Hint: {hint}.")
+        print(f"Error: {where} is not reachable. Hint: {hint}.")
         return False
     names = [m.get("name", "") for m in r.json().get("models", [])]
-    print(f"✅ {where} is reachable. Models: " + (", ".join(names[:12]) + (" …" if len(names) > 12 else "") or "none"))
+    print(f"{where} is reachable. Models: " + (", ".join(names[:12]) + (" …" if len(names) > 12 else "") or "none"))
     if not OLLAMA_MODEL:
-        print("ℹ️ OLLAMA_MODEL is not set in .env. Choose a model from the list above" + ("." if cloud else ", then run: ollama pull <model>"))
+        print("Note: OLLAMA_MODEL is not set in .env. Choose a model from the list above" + ("." if cloud else ", then run: ollama pull <model>"))
         return False
     if OLLAMA_MODEL not in names and f"{OLLAMA_MODEL}:latest" not in names:
-        print(f"❌ Model {OLLAMA_MODEL!r} is not available. Hint: " +
+        print(f"Error: Model {OLLAMA_MODEL!r} is not available. Hint: " +
               ("set OLLAMA_MODEL to one of the models listed above." if cloud else f"run: ollama pull {OLLAMA_MODEL}"))
         return False
-    print(f"✅ Model {OLLAMA_MODEL!r} is available.")
+    print(f"Model {OLLAMA_MODEL!r} is available.")
     return True

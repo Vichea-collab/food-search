@@ -28,7 +28,7 @@ from .llm import (expand_search, CONTEXT_PLACES, DEFAULT_MODEL_ID, HISTORY_TURNS
                   asked_fields, chat_reply, followup_origin, fmt_hours, fmt_price, menu_items, menu_line, plan_turn, safe_error,
                   search_lead, unverified_note, is_more_request)
 from . import search as search_module
-from .search import (search_with_retry, detect_lang, dish_keys, geocode_place, haversine_km, hybrid_search, is_open_at,
+from .search import (search_with_retry, detect_lang, dish_keys, geocode_place, haversine_km, is_open_at,
                      matching_dishes,
                      parse_query_filters, HOME_CITY, PLACE_NAMES_KH)
 
@@ -117,8 +117,8 @@ def page_label(url) -> str:
 
 
 # Data attribution is not repeated in every message; it lives in the /about text
-FOOTER_TEXT = {"en": {"from": "📏 From {where}", "me": "your location"},
-               "kh": {"from": "📏 ចម្ងាយគិតពី{where}", "me": "ទីតាំងរបស់អ្នក"}}
+FOOTER_TEXT = {"en": {"from": "From {where}", "me": "your location"},
+               "kh": {"from": "ចម្ងាយគិតពី{where}", "me": "ទីតាំងរបស់អ្នក"}}
 NO_LLM_LABEL = "No AI (results only)"
 
 
@@ -130,7 +130,7 @@ def place_card(i, r, lang="en", hour_now=None, with_menu=False, keys=()) -> str:
     """One place, three short lines at most:
     <b>1. Name</b> · 0.6 km
     Coffee · Chroy Changvar · Facebook
-    🕒 07:00–17:00 · open now · 💲 $2.00 · ⭐ 4.5      (only the facts we know)"""
+    07:00–17:00 · open now · $2.00 · ★ 4.5      (only the facts we know)"""
     esc = lambda x: html.escape(str(x), quote=False)
     title = f"<b>{i}. {esc(r.name)}</b>"
     if pd.notna(getattr(r, "distance_km", np.nan)):
@@ -148,21 +148,21 @@ def place_card(i, r, lang="en", hour_now=None, with_menu=False, keys=()) -> str:
         sub.append(f'<a href="{html.escape(url, quote=True)}">{"Facebook" if kind == "facebook" else "Website"}</a>')
     facts = []
     if pd.notna(r.open_hour) and pd.notna(r.close_hour):
-        facts.append(f"🕒 {fmt_hours(r.open_hour, r.close_hour)}")
+        facts.append(fmt_hours(r.open_hour, r.close_hour))
         if hour_now is not None and is_open_at(r.open_hour, r.close_hour, hour_now):
             facts.append("open now" if lang != "kh" else "កំពុងបើក")
     if pd.notna(r.price_usd):
-        facts.append(f"💲 {fmt_price(r.price_usd)}")
+        facts.append(fmt_price(r.price_usd))
     if pd.notna(r.rating):
-        facts.append(f"⭐ {r.rating:.1f}")
+        facts.append(f"★ {r.rating:.1f}")
     lines = [title] + [" · ".join(x) for x in (sub, facts) if x]
     matched = matching_dishes(menu_items(r), keys, max_price=getattr(r, "dish_budget", None)) if keys and not with_menu else []
     if matched:                                    # the dish asked for, on its menu: why this place was found
-        lines.append("🍽 " + " · ".join(esc(menu_line(it, lang)) for it in matched))
+        lines.append(("Menu: " if lang != "kh" else "ម៉ឺនុយ៖ ") + " · ".join(esc(menu_line(it, lang)) for it in matched))
     if with_menu:                                  # "9K Foods menu": the dishes, one per line
         items = menu_items(r)
         if items:
-            lines.append("🍽 Menu:" if lang != "kh" else "🍽 ម៉ឺនុយ៖")
+            lines.append("Menu:" if lang != "kh" else "ម៉ឺនុយ៖")
             lines += [f"• {esc(menu_line(it, lang))}" for it in items[:15]]
             if len(items) > 15:
                 lines.append(f"… +{len(items) - 15}")
@@ -192,83 +192,83 @@ def format_telegram(results, lang="en", start=0, max_items=5, origin="", with_me
 
 
 HELP_EN = (
-    "🍜 Klean Nham – Cambodian food search bot\n"
+    "Klean Nham – Cambodian food search bot\n"
     "Send a dish name, e.g. 'curry noodle', 'kuy teav open now', 'bbq under $5'.\n"
-    "Add 'near me' (I ask for your 📍 location) or 'near <place>', e.g. 'pizza near me', 'coffee near CADT'.\n"
+    "Add 'near me' (I ask for your location) or 'near <place>', e.g. 'pizza near me', 'coffee near CADT'.\n"
     "Name a khan (district) of Phnom Penh, e.g. 'pizza in BKK1', 'coffee in Toul Kork'.\n"
-    "Every result shows its distance, price, rating, map link, Facebook page or website, and data source when known. You can also send a 📷 food photo.\n"
-    "💬 Then just keep chatting: 'is the first one open now?', 'how far is number 2?', 'any cheaper ones?', 'pizza instead'.\n"
+    "Every result shows its distance, price, rating, map link, Facebook page or website, and data source when known. You can also send a food photo.\n"
+    "Then just keep chatting: 'is the first one open now?', 'how far is number 2?', 'any cheaper ones?', 'pizza instead'.\n"
     "/new – start a new conversation · /setlocation <place> – tell me where you are · /model – choose the AI model · "
     "/voice – voice settings · /language – English or Khmer · /privacy – how your data is used · "
     "/deleteme – forget my location\n"
-    "🎤 Or send a voice message (Khmer or English), then choose a text or a voice answer.\n"
+    "Or send a voice message (Khmer or English), then choose a text or a voice answer.\n"
     "Place data: © OpenStreetMap contributors (ODbL); data from Meta, via the Overture Maps Foundation (CDLA Permissive 2.0)"
 )
 HELP_KH = (
-    "🍜 ឃ្លានញ៉ាំ (Klean Nham) – បូតស្វែងរកម្ហូបខ្មែរ\n"
+    "ឃ្លានញ៉ាំ (Klean Nham) – បូតស្វែងរកម្ហូបខ្មែរ\n"
     "សូមផ្ញើឈ្មោះម្ហូប ឧ. 'នំបញ្ចុក', 'គុយទាវ ថោក'។\n"
-    "សរសេរ 'ជិតខ្ញុំ' ឬ 'near <ទីកន្លែង>' ដើម្បីដឹងចម្ងាយ ឬផ្ញើ 📷 រូបម្ហូប។\n"
+    "សរសេរ 'ជិតខ្ញុំ' ឬ 'near <ទីកន្លែង>' ដើម្បីដឹងចម្ងាយ ឬផ្ញើ រូបម្ហូប។\n"
     "ដាក់ឈ្មោះខណ្ឌក្នុងភ្នំពេញ ឧ. 'កាហ្វេ នៅទួលគោក'។\n"
-    "💬 បន្ទាប់មកសួរបន្តបាន ឧ. 'ហាងទីមួយបើកឥឡូវទេ?'\n"
+    "បន្ទាប់មកសួរបន្តបាន ឧ. 'ហាងទីមួយបើកឥឡូវទេ?'\n"
     "/new – ការសន្ទនាថ្មី · /setlocation – ប្រាប់ទីតាំង · /voice – សំឡេង · /language – ភាសាខ្មែរ ឬអង់គ្លេស · "
     "/privacy – ទិន្នន័យរបស់អ្នក · /deleteme – លុបទីតាំង"
 )
 HELP_TEXT = HELP_EN + "\n\n" + HELP_KH
 PRIVACY_TEXT = (
-    "🔒 No account needed. "
+    "No account needed. "
     "Your location stays in memory until /deleteme or a bot restart. Uploaded photos are deleted after processing. A place name after 'near' (e.g. CADT) is sent to OpenStreetMap's "
     "map search to find its coordinates; your own coordinates are never sent there. Distances (not coordinates) can "
     "be part of the question sent to the AI model that writes the short summary. A voice message is sent to Google "
     "(Gemini) to be turned into text, and is not stored.\n\n"
-    "🔒 មិនចាំបាច់មានគណនីទេ។ ទីតាំង និងរូបថតរបស់អ្នក ប្រើតែដើម្បីឆ្លើយតបប៉ុណ្ណោះ ហើយមិនត្រូវបានរក្សាទុកទេ។ "
+    "មិនចាំបាច់មានគណនីទេ។ ទីតាំង និងរូបថតរបស់អ្នក ប្រើតែដើម្បីឆ្លើយតបប៉ុណ្ណោះ ហើយមិនត្រូវបានរក្សាទុកទេ។ "
 )
-RATE_LIMIT_TEXT = {"en": "⏳ Too many requests – please wait a minute.",
-                   "kh": "⏳ សំណើច្រើនពេក។ សូមរង់ចាំមួយនាទី។"}
+RATE_LIMIT_TEXT = {"en": "Too many requests – please wait a minute.",
+                   "kh": "សំណើច្រើនពេក។ សូមរង់ចាំមួយនាទី។"}
 
 # ---------- language: /language sets English or Khmer for everything; Auto (default) = the language of each message ----------
 
 UI = {   # the bot's own words, in both languages
-    "en": {"know": "What would you like to know?", "recipe": "🍳 How to make it", "time": "⏱ Cooking time",
-           "other_guesses": "Other possible dishes", "where": "📍 Where to eat it",
-           "more": "➕ More results", "no_more": "No more results.", "more_first": "Tell me what you would like to eat first, for example “kuy teav in Toul Kork”. Then say “more” and I show the next places.", "share": "📍 Share my location",
-           "ask_loc": "📍 Where are you? Tap the closest landmark below, or just type a place (e.g. CADT, Toul Kork, "
+    "en": {"know": "What would you like to know?", "recipe": "How to make it", "time": "Cooking time",
+           "other_guesses": "Other possible dishes", "where": "Where to eat it",
+           "more": "More results", "no_more": "No more results.", "more_first": "Tell me what you would like to eat first, for example “kuy teav in Toul Kork”. Then say “more” and I show the next places.", "share": "Share my location",
+           "ask_loc": "Where are you? Tap the closest landmark below, or just type a place (e.g. CADT, Toul Kork, "
                       "Aeon Mall 1). It is kept in memory only, for this chat.",
-           "share_loc": "📱 On a phone you can also share your exact location with the button below (not on a computer).",
+           "share_loc": "On a phone you can also share your exact location with the button below (not on a computer).",
            "full_recipe": "Full recipe on {source}",
            "home_recipe": "Typical Cambodian home recipe: every family makes it a little differently, times are approximate.",
-           "new": "🆕 New conversation. What would you like to eat?",
-           "loc_got": "📍 Location received (kept in memory only, /deleteme forgets it).",
+           "new": "New conversation. What would you like to eat?",
+           "loc_got": "Location received (kept in memory only, /deleteme forgets it).",
            "searching": " Searching…", "send_dish": " Now send a dish name.",
-           "spot": "📍 Your location is now near {name} (kept in memory only, /deleteme forgets it).",
-           "try": " Now try: pizza near me", "from": "📍 OK, from {place}. Searching…",
-           "not_found": "📍 I couldn't find “{place}” on the map. Tap a landmark above, or try its full name.",
-           "no_map": "⚠️ I could not find “{place}” on the map, so there are no distances. Try the full name, or say "
+           "spot": "Your location is now near {name} (kept in memory only, /deleteme forgets it).",
+           "try": " Now try: pizza near me", "from": "OK, from {place}. Searching…",
+           "not_found": "I couldn't find “{place}” on the map. Tap a landmark above, or try its full name.",
+           "no_map": "I could not find “{place}” on the map, so there are no distances. Try the full name, or say "
                      "'near me'.",
-           "photo_off": "📷 Photo search is not set up yet. Please type the dish name instead."},
-    "kh": {"know": "តើអ្នកចង់ដឹងអ្វី?", "recipe": "🍳 របៀបធ្វើ", "time": "⏱ រយៈពេលចម្អិន", "where": "📍 ញ៉ាំនៅណា",
-           "other_guesses": "ម្ហូបផ្សេងទៀតដែលអាចជាទៅរួច", "more": "➕ លទ្ធផលបន្ថែម",
-           "no_more": "មិនមានលទ្ធផលទៀតទេ។", "more_first": "សូមប្រាប់ខ្ញុំជាមុនសិនថាចង់ញ៉ាំអ្វី ឧ. “គុយទាវ ទួលគោក” រួចនិយាយថា “បន្ថែម” ខ្ញុំនឹងបង្ហាញកន្លែងបន្ទាប់។", "share": "📍 ចែករំលែកទីតាំងរបស់ខ្ញុំ",
-           "ask_loc": "📍 តើអ្នកនៅឯណា? សូមជ្រើសរើសទីតាំងខាងក្រោម ឬវាយឈ្មោះទីកន្លែង (ឧ. CADT, ទួលគោក)។ "
+           "photo_off": "Photo search is not set up yet. Please type the dish name instead."},
+    "kh": {"know": "តើអ្នកចង់ដឹងអ្វី?", "recipe": "របៀបធ្វើ", "time": "រយៈពេលចម្អិន", "where": "ញ៉ាំនៅណា",
+           "other_guesses": "ម្ហូបផ្សេងទៀតដែលអាចជាទៅរួច", "more": "លទ្ធផលបន្ថែម",
+           "no_more": "មិនមានលទ្ធផលទៀតទេ។", "more_first": "សូមប្រាប់ខ្ញុំជាមុនសិនថាចង់ញ៉ាំអ្វី ឧ. “គុយទាវ ទួលគោក” រួចនិយាយថា “បន្ថែម” ខ្ញុំនឹងបង្ហាញកន្លែងបន្ទាប់។", "share": "ចែករំលែកទីតាំងរបស់ខ្ញុំ",
+           "ask_loc": "តើអ្នកនៅឯណា? សូមជ្រើសរើសទីតាំងខាងក្រោម ឬវាយឈ្មោះទីកន្លែង (ឧ. CADT, ទួលគោក)។ "
                       "វារក្សាទុកតែក្នុងអង្គចងចាំ សម្រាប់ការសន្ទនានេះ។",
-           "share_loc": "📱 នៅលើទូរស័ព្ទ អ្នកក៏អាចចែករំលែកទីតាំងពិតប្រាកដ ដោយចុចប៊ូតុងខាងក្រោម (មិនមែនលើកុំព្យូទ័រ)។",
+           "share_loc": "នៅលើទូរស័ព្ទ អ្នកក៏អាចចែករំលែកទីតាំងពិតប្រាកដ ដោយចុចប៊ូតុងខាងក្រោម (មិនមែនលើកុំព្យូទ័រ)។",
            "full_recipe": "រូបមន្តពេញនៅ {source}",
            "home_recipe": "រូបមន្តធ្វើតាមផ្ទះបែបខ្មែរ៖ គ្រួសារនីមួយៗធ្វើខុសគ្នាបន្តិច ហើយពេលវេលាគ្រាន់តែប្រហាក់ប្រហែល។",
-           "new": "🆕 ការសន្ទនាថ្មី។ តើអ្នកចង់ញ៉ាំអ្វី?",
-           "loc_got": "📍 បានទទួលទីតាំង (រក្សាទុកតែក្នុងអង្គចងចាំ /deleteme លុបវាចោល)។",
+           "new": "ការសន្ទនាថ្មី។ តើអ្នកចង់ញ៉ាំអ្វី?",
+           "loc_got": "បានទទួលទីតាំង (រក្សាទុកតែក្នុងអង្គចងចាំ /deleteme លុបវាចោល)។",
            "searching": " កំពុងស្វែងរក…", "send_dish": " សូមផ្ញើឈ្មោះម្ហូប។",
-           "spot": "📍 ទីតាំងរបស់អ្នកឥឡូវនៅជិត {name} (រក្សាទុកតែក្នុងអង្គចងចាំ /deleteme លុបវាចោល)។",
-           "try": " សាកល្បង៖ ភីហ្សា ជិតខ្ញុំ", "from": "📍 យល់ព្រម ពី {place}។ កំពុងស្វែងរក…",
-           "not_found": "📍 ខ្ញុំរកមិនឃើញ “{place}” លើផែនទីទេ។ សូមចុចទីតាំងខាងលើ ឬសាកឈ្មោះពេញ។",
-           "no_map": "⚠️ ខ្ញុំរកមិនឃើញ “{place}” លើផែនទីទេ ដូច្នេះគ្មានចម្ងាយទេ។ សាកឈ្មោះពេញ ឬនិយាយ 'ជិតខ្ញុំ'។",
-           "photo_off": "📷 ការស្វែងរកតាមរូបថតមិនទាន់ដំណើរការទេ។ សូមវាយឈ្មោះម្ហូបជំនួសវិញ។"},
+           "spot": "ទីតាំងរបស់អ្នកឥឡូវនៅជិត {name} (រក្សាទុកតែក្នុងអង្គចងចាំ /deleteme លុបវាចោល)។",
+           "try": " សាកល្បង៖ ភីហ្សា ជិតខ្ញុំ", "from": "យល់ព្រម ពី {place}។ កំពុងស្វែងរក…",
+           "not_found": "ខ្ញុំរកមិនឃើញ “{place}” លើផែនទីទេ។ សូមចុចទីតាំងខាងលើ ឬសាកឈ្មោះពេញ។",
+           "no_map": "ខ្ញុំរកមិនឃើញ “{place}” លើផែនទីទេ ដូច្នេះគ្មានចម្ងាយទេ។ សាកឈ្មោះពេញ ឬនិយាយ 'ជិតខ្ញុំ'។",
+           "photo_off": "ការស្វែងរកតាមរូបថតមិនទាន់ដំណើរការទេ។ សូមវាយឈ្មោះម្ហូបជំនួសវិញ។"},
 }
-LANG_LABELS = {"auto": "🔄 Auto / ស្វ័យប្រវត្តិ", "en": "🇬🇧 English", "kh": "🇰🇭 ខ្មែរ"}
+LANG_LABELS = {"auto": "Auto / ស្វ័យប្រវត្តិ", "en": "English", "kh": "ខ្មែរ"}
 LANG_WORDS = {"auto": "auto", "en": "en", "eng": "en", "english": "en", "អង់គ្លេស": "en", "kh": "kh", "km": "kh",
               "khmer": "kh", "ខ្មែរ": "kh", "ស្វ័យប្រវត្តិ": "auto"}
-LANG_ASK = "🌐 Language / ភាសា\nWhich language should I use? / តើខ្ញុំគួរប្រើភាសាអ្វី?"
-LANG_SET = {"auto": "🔄 Auto: I answer in the language you write in.\n🔄 ស្វ័យប្រវត្តិ៖ ខ្ញុំឆ្លើយតាមភាសាដែលអ្នកសរសេរ។",
-            "en": "🇬🇧 English: I will answer in English, even when you write in Khmer.",
-            "kh": "🇰🇭 ខ្មែរ៖ ខ្ញុំនឹងឆ្លើយជាភាសាខ្មែរ ទោះបីអ្នកសរសេរជាភាសាអង់គ្លេសក៏ដោយ។"}
+LANG_ASK = "Language / ភាសា\nWhich language should I use? / តើខ្ញុំគួរប្រើភាសាអ្វី?"
+LANG_SET = {"auto": "Auto: I answer in the language you write in.\nស្វ័យប្រវត្តិ៖ ខ្ញុំឆ្លើយតាមភាសាដែលអ្នកសរសេរ។",
+            "en": "English: I will answer in English, even when you write in Khmer.",
+            "kh": "ខ្មែរ៖ ខ្ញុំនឹងឆ្លើយជាភាសាខ្មែរ ទោះបីអ្នកសរសេរជាភាសាអង់គ្លេសក៏ដោយ។"}
 
 
 def chosen_lang(context):
@@ -336,7 +336,7 @@ async def _guard(update, kind) -> bool:
 def map_buttons(numbered):
     """[(number, row), ...] -> Google Maps buttons, numbered like the list, two per row."""
     short = lambda name: name if len(name) <= 20 else name[:19].rstrip() + "…"
-    buttons = [InlineKeyboardButton(f"📍 {n}. {short(str(r.name))}", url=maps_url(r.lat, r.lng, r.name, getattr(r, "city", ""))) for n, r in numbered]
+    buttons = [InlineKeyboardButton(f"{n}. {short(str(r.name))}", url=maps_url(r.lat, r.lng, r.name, getattr(r, "city", ""))) for n, r in numbered]
     return [buttons[k:k + 2] for k in range(0, len(buttons), 2)]
 
 
@@ -359,7 +359,7 @@ NEAR_SPOTS = [   # (button label, lat, lng): well-known landmarks, so "near me" 
 
 def spots_keyboard():
     """Ten landmark buttons, two per row. Tapping one sets 'where I am' (see spot_callback)."""
-    buttons = [InlineKeyboardButton(f"📍 {name}", callback_data=f"spot:{i}") for i, (name, _, _) in enumerate(NEAR_SPOTS)]
+    buttons = [InlineKeyboardButton(name, callback_data=f"spot:{i}") for i, (name, _, _) in enumerate(NEAR_SPOTS)]
     return InlineKeyboardMarkup([buttons[i:i + 2] for i in range(0, len(buttons), 2)])
 
 
@@ -377,7 +377,7 @@ def webapp_ready() -> bool:
 def webapp_keyboard():
     if not webapp_ready():
         return None
-    return InlineKeyboardMarkup([[InlineKeyboardButton("🍜 Open the app / បើកកម្មវិធី", web_app=WebAppInfo(url=WEBAPP_URL))]])
+    return InlineKeyboardMarkup([[InlineKeyboardButton("Open the app / បើកកម្មវិធី", web_app=WebAppInfo(url=WEBAPP_URL))]])
 
 
 @follows_language
@@ -453,8 +453,8 @@ def current_model(context):
 
 async def model_cmd(update, context):
     await update.message.reply_text(
-        "🤖 Which AI model should write the short answer? Every answer still comes only from the places I find. "
-        "If a model is busy, another one from the list answers.\n🤖 ជ្រើសរើសម៉ូដែល AI៖",
+        "Which AI model should write the short answer? Every answer still comes only from the places I find. "
+        "If a model is busy, another one from the list answers.\nជ្រើសរើសម៉ូដែល AI៖",
         reply_markup=models_keyboard(current_model(context)))
 
 
@@ -482,7 +482,7 @@ async def privacy_cmd(update, context):
 async def deleteme_cmd(update, context):
     await clear_pending_voice(context)
     context.user_data.clear()                # location + last results
-    await update.message.reply_text("🗑️ Your saved location was deleted. / ទីតាំងរបស់អ្នកត្រូវបានលុប។")
+    await update.message.reply_text("Your saved location was deleted. / ទីតាំងរបស់អ្នកត្រូវបានលុប។")
 
 
 @follows_language
@@ -496,11 +496,11 @@ async def setlocation_cmd(update, context):
         return
     spot = await asyncio.to_thread(geocode_place, place)
     if not spot:
-        await update.message.reply_text(f"I could not find “{place}” on the map. Try the full name, or share your 📍 location.")
+        await update.message.reply_text(f"I could not find “{place}” on the map. Try the full name, or share your location.")
         return
     context.user_data["location"] = spot                       # memory only
     pending = context.user_data.pop("pending_query", None)
-    await update.message.reply_text(f"📍 Your location is now {place} (kept in memory only, /deleteme forgets it)."
+    await update.message.reply_text(f"Your location is now {place} (kept in memory only, /deleteme forgets it)."
                                     + (" Searching…" if pending else " Now try: pizza near me"),
                                     reply_markup=ReplyKeyboardRemove())
     if pending:
@@ -509,10 +509,10 @@ async def setlocation_cmd(update, context):
 
 async def stats_cmd(update, context):
     if update.effective_user.id not in ADMIN_IDS:
-        await update.message.reply_text("⛔ Admins only.")
+        await update.message.reply_text("Admins only.")
         return
     lines = [f"{k}: {v}" for k, v in sorted(STATS.items())] + [f"unique users: {len(_seen_users)}"]
-    await update.message.reply_text("📊 Bot stats (since start)\n" + "\n".join(lines))
+    await update.message.reply_text("Bot stats (since start)\n" + "\n".join(lines))
 
 
 async def send_results(message, context, results, lang, intro="", warning="", origin="", with_menu=False):
@@ -552,11 +552,11 @@ async def run_query(message, context, query, user_loc=None, rewritten=False):
                                       expansion.get("hyde"))
     unchecked = unverified_note(results, lang)               # "under $5" when the data has no prices for these places
     if unchecked:
-        warning = "\n".join(x for x in (warning, f"ℹ️ {html.escape(unchecked, quote=False)}") if x)
+        warning = "\n".join(x for x in (warning, f"{html.escape(unchecked, quote=False)}") if x)
     lead = search_lead(results, lang, origin or None) if len(results) else ""   # no AI: the cards list the places
     intro = html.escape(lead, quote=False)
     if rewritten:
-        intro = f"🔎 <i>{html.escape(query, quote=False)}</i>" + (f"\n\n{intro}" if intro else "")
+        intro = f"<i>{html.escape(query, quote=False)}</i>" + (f"\n\n{intro}" if intro else "")
     # a named place and "menu" / "what does it have": its dishes under the card
     with_menu = bool(results.attrs.get("filters", {}).get("named_place")) and "menu" in asked_fields(query)
     await send_results(message, context, results, lang, intro, warning, origin, with_menu)
@@ -929,21 +929,21 @@ async def dish_callback(update, context):
 # ---------- voice: a spoken question -> text, then the user chooses a text or a voice answer ----------
 
 VOICE_TEXT = {
-    "en": {"off": "🎤 Voice is not available right now. Please type your question.",
-           "long": f"🎤 That voice message is too long. Please keep it to {MAX_VOICE_SECONDS} seconds or less.",
-           "big": f"🎤 Please send an audio file of {MAX_VOICE_MB} MB or less.",
-           "unclear": "🎤 I couldn't hear that. Please try again, or type your question.",
-           "choose": "🎤 How should I answer?", "text": "📝 Reply as text", "voice": "🔊 Reply as voice",
-           "heard_btn": "👁 What I heard", "heard": "🎤 I heard: “{text}”",
+    "en": {"off": "Voice is not available right now. Please type your question.",
+           "long": f"That voice message is too long. Please keep it to {MAX_VOICE_SECONDS} seconds or less.",
+           "big": f"Please send an audio file of {MAX_VOICE_MB} MB or less.",
+           "unclear": "I couldn't hear that. Please try again, or type your question.",
+           "choose": "How should I answer?", "text": "Reply as text", "voice": "Reply as voice",
+           "heard_btn": "What I heard", "heard": "I heard: “{text}”",
            "gone": "Send the voice message again, please.",
-           "pick": "🔊 Voice settings / ការកំណត់សំឡេង\n\nWho reads the answers, and how should I answer a voice "
+           "pick": "Voice settings / ការកំណត់សំឡេង\n\nWho reads the answers, and how should I answer a voice "
                    "message?\nអ្នកណាអានចម្លើយ ហើយតើខ្ញុំគួរឆ្លើយសារសំឡេងបែបណា?"},
-    "kh": {"off": "🎤 សំឡេងមិនទាន់អាចប្រើបានឥឡូវនេះទេ។ សូមវាយសំណួររបស់អ្នក។",
-           "long": f"🎤 សារសំឡេងនេះវែងពេក។ សូមកុំឱ្យលើស {MAX_VOICE_SECONDS} វិនាទី។",
-           "big": f"🎤 សូមផ្ញើឯកសារសំឡេងដែលមានទំហំមិនលើស {MAX_VOICE_MB} MB។",
-           "unclear": "🎤 ខ្ញុំស្តាប់មិនបានទេ។ សូមព្យាយាមម្តងទៀត ឬវាយសំណួររបស់អ្នក។",
-           "choose": "🎤 តើអ្នកចង់ឱ្យខ្ញុំឆ្លើយបែបណា?", "text": "📝 ឆ្លើយជាអក្សរ", "voice": "🔊 ឆ្លើយជាសំឡេង",
-           "heard_btn": "👁 អ្វីដែលខ្ញុំបានឮ", "heard": "🎤 ខ្ញុំបានឮ៖ “{text}”",
+    "kh": {"off": "សំឡេងមិនទាន់អាចប្រើបានឥឡូវនេះទេ។ សូមវាយសំណួររបស់អ្នក។",
+           "long": f"សារសំឡេងនេះវែងពេក។ សូមកុំឱ្យលើស {MAX_VOICE_SECONDS} វិនាទី។",
+           "big": f"សូមផ្ញើឯកសារសំឡេងដែលមានទំហំមិនលើស {MAX_VOICE_MB} MB។",
+           "unclear": "ខ្ញុំស្តាប់មិនបានទេ។ សូមព្យាយាមម្តងទៀត ឬវាយសំណួររបស់អ្នក។",
+           "choose": "តើអ្នកចង់ឱ្យខ្ញុំឆ្លើយបែបណា?", "text": "ឆ្លើយជាអក្សរ", "voice": "ឆ្លើយជាសំឡេង",
+           "heard_btn": "អ្វីដែលខ្ញុំបានឮ", "heard": "ខ្ញុំបានឮ៖ “{text}”",
            "gone": "សូមផ្ញើសារសំឡេងម្តងទៀត។"},
 }
 REPLY_MODES = ("ask", "voice", "text")      # how a voice message is answered: ask each time, or always voice / text
@@ -1130,9 +1130,9 @@ def voices_keyboard(gender, mode):
     tick = lambda on, label: ("✓ " if on else "") + label
     return InlineKeyboardMarkup([
         [InlineKeyboardButton(tick(g == gender, label), callback_data=f"vgender:{g}")
-         for g, label in (("female", "👩 Female / ស្រី"), ("male", "👨 Male / ប្រុស"))],
+         for g, label in (("female", "Female / ស្រី"), ("male", "Male / ប្រុស"))],
         [InlineKeyboardButton(tick(m == mode, label), callback_data=f"vmode:{m}")
-         for m, label in (("ask", "❓ Ask / សួរ"), ("voice", "🔊 Voice / សំឡេង"), ("text", "📝 Text / អក្សរ"))],
+         for m, label in (("ask", "Ask / សួរ"), ("voice", "Voice / សំឡេង"), ("text", "Text / អក្សរ"))],
     ])
 
 

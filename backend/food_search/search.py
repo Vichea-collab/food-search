@@ -4,12 +4,12 @@ import contextvars
 import json
 import logging
 import math
+import os
 import re
 import time
 import unicodedata
 from datetime import datetime
 from functools import lru_cache
-from pathlib import Path
 
 import chromadb
 import numpy as np
@@ -20,7 +20,12 @@ from chromadb.config import Settings
 from rank_bm25 import BM25Okapi
 from rapidfuzz import fuzz, process
 
-from .config import *  # noqa: F401,F403  (paths + settings)
+from .config import (
+    CHEAP_MAX_USD, CHROMA_DIR, DATA_DIR, DISTANCE_WEIGHT, EMBED_CANDIDATES, EMBED_MODEL,
+    FUSION_AS_CANDIDATES, FUSION_MAIN_WEIGHT, FUZZY_MIN, HOME_CITY_BONUS, HYBRID_WEIGHT,
+    KHR_PER_USD, LATE_HOUR, MIN_EMBED_SIM, NEAR_POOL, RATING_BOOST, RERANK_MODEL,
+    RERANK_TOP, RRF_K, TOP_K, TYPO_CUTOFF, TZ,
+)
 
 log = logging.getLogger("food_search")
 
@@ -926,7 +931,7 @@ PRICE_RE = re.compile(r"(?:under|below|less than|cheaper than|max|<|ក្រោ
 # "rated 4+", "rating above 4.5", "4 stars", "at least 4 stars", "ផ្កាយ 4" -> min_rating
 RATING_RE = re.compile(r"\b(?:rated|rating|ratings|stars?)\s*(?:of\s+|above\s+|over\s+|at least\s+|>=?\s*)?"
                        r"(\d(?:\.\d)?)\s*\+?(?:\s*stars?)?|(?:at least\s+|over\s+|above\s+)?\b(\d(?:\.\d)?)\s*\+?\s*"
-                       r"(?:stars?|⭐|-star)|ផ្កាយ\s*(\d(?:\.\d)?)", re.I)
+                       r"(?:stars?|\u2b50|-star)|ផ្កាយ\s*(\d(?:\.\d)?)", re.I)
 FILTER_PHRASES = [  # (regex, filter name, value)
     (r"\bopen (?:right )?now\b|បើកឥឡូវ|កំពុងបើក|បើកពេលនេះ", "open_now", True),
     (r"\bopen late\b|\blate night\b|\blate\b|បើកយប់|យប់ជ្រៅ|ពេលយប់", "open_late", True),
