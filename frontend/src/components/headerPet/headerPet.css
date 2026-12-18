@@ -4,11 +4,12 @@
    Ported from the PMS app's header-pet. Colours live in PetSprite.tsx as presentation
    attributes, one block per character; this file only owns geometry and motion, which every
    character shares. */
-/* The track spans the header, with space above it for the pets' jumps and reactions. */
+/* The track is the header itself: same size, laid over it, so the pets walk the full width along its bottom line, in
+   front of the logo and the buttons. The header must be a positioned box. Only the sprites take clicks. */
 .header-pet-lane {
-  position: relative;
-  z-index: 0;
-  height: 26px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -23,7 +24,7 @@
   /* the component shows it once it has measured the bar */
 }
 
-.header-pet-lane > .header-pet { inset: -32px 0 0; overflow: clip; }
+.header-pet-lane > .header-pet { overflow-x: clip; overflow-y: visible; }   /* never wider than the header; jumps may rise */
 
 .header-pet .pet-root {
   position: absolute;

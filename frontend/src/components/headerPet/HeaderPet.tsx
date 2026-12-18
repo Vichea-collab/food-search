@@ -9,8 +9,8 @@ import "./headerPet.css";
  * Little mascots that walk along the header, stop to look around and now and then do a trick (ported from the PMS
  * app). Click one and it spins and pops an emoji; two that walk into each other say hello.
  *
- * Place this after the header controls so the pets get a full-width track along the bottom.
- * CSS collapses the track on narrow screens and for reduced motion.
+ * Put it inside the header (a positioned box): it lays itself over the whole header, so the pets walk its full width along
+ * the bottom line, in front of the logo and the buttons. CSS hides it on narrow screens and for reduced motion.
  *
  * Who walks, and whether anyone does, is chosen in <PetPicker /> and kept in localStorage (petConfig.ts); the keys
  * are the same as the PMS app's.

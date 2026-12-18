@@ -22,6 +22,7 @@
 /* ---------- header ---------- */
 
 .bar {
+  position: relative;                     /* the pets' track is laid over it */
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
