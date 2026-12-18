@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useReducer, useRef } from "react";
 import { useI18n } from "../../i18n/I18nContext";
-import { useMediaQuery } from "../../lib/useMediaQuery";
 import { PetSprite } from "./PetSprite";
 import { usePetConfig } from "./petConfig";
 import { PetEngine } from "./petEngine";
@@ -10,16 +9,14 @@ import "./headerPet.css";
  * Little mascots that walk along the header, stop to look around and now and then do a trick (ported from the PMS
  * app). Click one and it spins and pops an emoji; two that walk into each other say hello.
  *
- * Put it between the left and right parts of a header: it fills the free space there (`flex: 1`), so the pets never
- * cover the bot name or the buttons. Purely decorative: only the sprites take clicks. Wide screens only, and not
- * for people who asked their system for less motion.
+ * Place this after the header controls so the pets get a full-width track along the bottom.
+ * CSS collapses the track on narrow screens and for reduced motion.
  *
  * Who walks, and whether anyone does, is chosen in <PetPicker /> and kept in localStorage (petConfig.ts); the keys
  * are the same as the PMS app's.
  */
 export function HeaderPet() {
   const { t } = useI18n();
-  const wide = useMediaQuery("(min-width: 720px)");
   const hostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<PetEngine | null>(null);
   const { enabled, characters } = usePetConfig();
@@ -33,11 +30,11 @@ export function HeaderPet() {
 
   // who walks, then whether anyone may (in this order: a newly picked pet is placed once the loop runs)
   useEffect(() => { engineRef.current?.setRoster(characters); }, [characters]);
-  useEffect(() => { engineRef.current?.setAllowed(wide && enabled); }, [wide, enabled]);
+  useEffect(() => { engineRef.current?.setAllowed(enabled); }, [enabled]);
 
   const engine = engineRef.current;
   return (
-    <div className="header-pet-lane" aria-hidden="true">
+    <div className="header-pet-lane" aria-hidden="true" hidden={!enabled || characters.length === 0}>
       <div className="header-pet" ref={hostRef}>
         {engine?.pets.map((pet) => (
           <Fragment key={pet.key}>

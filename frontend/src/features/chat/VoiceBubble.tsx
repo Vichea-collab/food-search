@@ -56,6 +56,7 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
   const { t } = useI18n();
   const bubbleId = useId();
   const audio = useRef<HTMLAudioElement>(null);
+  const playedAutomatically = useRef<string | null>(null);
   const [peaks, setPeaks] = useState<number[]>(() => Array(BARS).fill(0.25));
   const [seconds, setSeconds] = useState(0);
   const [at, setAt] = useState(0);
@@ -64,13 +65,17 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
   const [showText, setShowText] = useState(false);
 
   useEffect(() => {                             // playing one voice message pauses any other playing bubble
+    const player = audio.current;
     const onOtherPlay = (e: Event) => {
       if ((e as CustomEvent<string>).detail !== bubbleId && audio.current && !audio.current.paused) {
         audio.current.pause();
       }
     };
     window.addEventListener(PLAY_EVENT, onOtherPlay);
-    return () => window.removeEventListener(PLAY_EVENT, onOtherPlay);
+    return () => {
+      window.removeEventListener(PLAY_EVENT, onOtherPlay);
+      player?.pause();
+    };
   }, [bubbleId]);
 
   useEffect(() => {                             // a speed chosen on another voice message applies here too
@@ -100,7 +105,10 @@ export function VoiceBubble({ url, mine = false, autoPlay = false, label, transc
   }, [url]);
 
   useEffect(() => {
-    if (url && autoPlay) audio.current?.play().catch(() => undefined);   // blocked (e.g. iPhone): the user taps play
+    if (url && autoPlay && playedAutomatically.current !== url) {
+      playedAutomatically.current = url;
+      audio.current?.play().catch(() => undefined);   // if autoplay is blocked, the user can tap play
+    }
   }, [url, autoPlay]);
 
   const toggle = () => {

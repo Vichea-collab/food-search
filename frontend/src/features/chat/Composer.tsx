@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type Ref, type FormEvent, type KeyboardEvent,
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type Ref, type FormEvent, type KeyboardEvent,
          type PointerEvent as ReactPointerEvent } from "react";
 import { PhotoShotDialog } from "../../components/hoopShot/PhotoShotDialog";
 import { Icon, type IconName } from "../../components/Icon";
@@ -6,6 +6,7 @@ import { useI18n } from "../../i18n/I18nContext";
 import type { StringKey } from "../../i18n/strings";
 import { haptic } from "../../lib/telegram";
 import { useMediaQuery } from "../../lib/useMediaQuery";
+import { useObjectUrl } from "../../lib/useObjectUrl";
 import { startRecording, voiceSupported, type Recording } from "../../lib/voice";
 import type { ModelOption } from "../../lib/types";
 
@@ -72,7 +73,8 @@ export function Composer({
   const { t } = useI18n();
   const narrow = useMediaQuery("(max-width: 440px)");    // phones: a placeholder that fits
   const [text, setText] = useState("");
-  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);   // chosen, not sent yet
+  const [photo, setPhoto] = useState<File | null>(null);   // chosen, not sent yet
+  const photoUrl = useObjectUrl(photo);
   const box = useRef<HTMLTextAreaElement>(null);
   const [shotOpen, setShotOpen] = useState(false);        // the centered photo dialog (the basketball upload)
   const form = useRef<HTMLFormElement>(null);
@@ -105,8 +107,6 @@ export function Composer({
     el.style.height = `${Math.min(el.scrollHeight, MAX_HEIGHT)}px`;
   };
 
-  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
-  useEffect(() => () => recording.current?.cancel(), []);           // leaving the page: release the microphone
   useEffect(() => {
     if (!rec) return;
     const tick = window.setInterval(() => setRec((r) => (r ? { ...r, seconds: r.seconds + 1 } : r)), 1000);
@@ -137,7 +137,7 @@ export function Composer({
     }
   };
   const toggleMic = () => (recording.current ? void finishRecording() : void beginRecording());
-  const cancelMic = () => {
+  const cancelMic = useCallback(() => {
     micToken.current++;
     press.current = null;
     setHolding(false);
@@ -145,7 +145,8 @@ export function Composer({
     recording.current?.cancel();
     recording.current = null;
     setRec(null);
-  };
+  }, []);
+  useEffect(() => cancelMic, [cancelMic]);
 
   // As in Telegram: hold the microphone to talk and let go to send; slide left to cancel. A quick tap instead keeps
   // recording until the next tap (also the way for keyboards and screen readers, through click).
@@ -210,7 +211,7 @@ export function Composer({
 
   const attach = (file?: File | null) => {
     if (!file || !file.type.startsWith("image/")) return;
-    setPhoto({ file, url: URL.createObjectURL(file) });
+    setPhoto(file);
     requestAnimationFrame(() => box.current?.focus());     // ready for an optional question
   };
 
@@ -221,7 +222,7 @@ export function Composer({
     if (busy || (!photo && !text.trim())) return;
     const command = /^\/(new|photo)\s*$/i.exec(text.trim());
     if (photo) {
-      onPhoto(photo.file, text.trim());
+      onPhoto(photo, text.trim());
       setPhoto(null);
     } else if (command && (command[1].toLowerCase() === "new" ? onNewChat : photoSearch)) {
       runCommand(command[1].toLowerCase() as CommandName);       // done here, nothing to ask the server
@@ -306,7 +307,7 @@ export function Composer({
       )}
       {photo && (
         <div className="composer-attach">
-          <img src={photo.url} alt="" />
+          <img src={photoUrl} alt="" />
           <p>{t("photoReady")}</p>
           <button type="button" className="icon-btn ghost" aria-label={t("photoRemove")} title={t("photoRemove")}
                   onClick={() => setPhoto(null)}>

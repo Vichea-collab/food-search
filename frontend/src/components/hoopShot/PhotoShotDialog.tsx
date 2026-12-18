@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { Icon } from "../Icon";
 import { useI18n } from "../../i18n/I18nContext";
 import type { StringKey } from "../../i18n/strings";
+import { showTelegramBack } from "../../lib/telegram";
+import { useObjectUrl } from "../../lib/useObjectUrl";
 import { ShotEngine, HOOP_W, RIM } from "./shotEngine";
 import "./photoShot.css";
 
@@ -23,6 +25,8 @@ const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).inclu
  *  through the hoop. `onPick` gets the photo the moment it scores (or is dropped in), and the dialog closes itself. */
 export function PhotoShotDialog({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (file: File) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;   // the back button must call the latest onClose without re-running the effect below
 
   // a native modal <dialog>: centered, dimmed backdrop, Esc closes, focus stays inside. Layout effect: the dialog must be
   // showing before the body's effects measure the stage.
@@ -32,6 +36,11 @@ export function PhotoShotDialog({ open, onClose, onPick }: { open: boolean; onCl
     if (open && !d.open) {
       d.showModal();
       d.querySelector<HTMLElement>("[data-autofocus]")?.focus();   // the browser would pick the close button
+      const hideBack = showTelegramBack(() => closeRef.current());   // Telegram's own back button closes it too
+      return () => {
+        d.close();
+        hideBack();
+      };
     }
     if (!open && d.open) d.close();
   }, [open]);
@@ -52,7 +61,8 @@ export function PhotoShotDialog({ open, onClose, onPick }: { open: boolean; onCl
 
 function ShotBody({ onPick, onClose }: { onPick: (file: File) => void; onClose: () => void }) {
   const { t } = useI18n();
-  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const photoUrl = useObjectUrl(photo);
   const [status, setStatus] = useState<StringKey>("shotStart");
   const [popKey, setPopKey] = useState(0);
 
@@ -85,7 +95,7 @@ function ShotBody({ onPick, onClose }: { onPick: (file: File) => void; onClose: 
         onScore: () => {
           setStatus("shotScore");
           setPopKey((n) => n + 1);
-          if (latest.current.photo) latest.current.onPick(latest.current.photo.file);
+          if (latest.current.photo) latest.current.onPick(latest.current.photo);
         },
         onMiss: () => setStatus("shotMiss"),
         onSettled: () => latest.current.onClose(),
@@ -101,15 +111,16 @@ function ShotBody({ onPick, onClose }: { onPick: (file: File) => void; onClose: 
   useEffect(() => {
     engine.current?.setReady(!!photo);
     engine.current?.reset();
-    return () => { if (photo) URL.revokeObjectURL(photo.url); };
   }, [photo]);
 
-  const choose = (file?: File | null): file is File => {
-    if (!file) return false;
-    if (!file.type.startsWith("image/")) { setStatus("shotNotPhoto"); return false; }
-    setPhoto({ file, url: URL.createObjectURL(file) });
+  const choose = (file?: File) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setStatus("shotNotPhoto");
+      return;
+    }
+    setPhoto(file);
     setStatus("shotReady");
-    return true;
   };
 
   // a photo dropped on the dialog goes straight in (no need to shoot)
@@ -120,7 +131,7 @@ function ShotBody({ onPick, onClose }: { onPick: (file: File) => void; onClose: 
     zone.current?.classList.remove("hot");
     const file = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith("image/"));
     if (!file) { setStatus("shotNotPhoto"); return; }
-    setPhoto({ file, url: URL.createObjectURL(file) });
+    setPhoto(file);
     engine.current?.swish();
     setStatus("shotDropped");
     setPopKey((n) => n + 1);
@@ -208,10 +219,10 @@ function ShotBody({ onPick, onClose }: { onPick: (file: File) => void; onClose: 
           }}
         >
           <div className="shot-ball-in">
-            {photo ? <img src={photo.url} alt="" draggable={false} /> : <span className="shot-ball-empty"><Icon name="camera" /></span>}
+            {photoUrl ? <img src={photoUrl} alt="" draggable={false} /> : <span className="shot-ball-empty"><Icon name="camera" /></span>}
           </div>
         </div>
-        <p className="shot-caption" ref={caption}>{photo ? photo.file.name : t("shotNeed")}</p>
+        <p className="shot-caption" ref={caption}>{photo ? photo.name : t("shotNeed")}</p>
       </div>
 
       <p className="shot-status" aria-live="polite">{t(status)}</p>

@@ -4,13 +4,12 @@
    Ported from the PMS app's header-pet. Colours live in PetSprite.tsx as presentation
    attributes, one block per character; this file only owns geometry and motion, which every
    character shares. */
-/* The lane: the free space between the left and right parts of a header (give it flex: 1 by being a flex child). The pets
-   roam inside it, so they never cover the bot name or the buttons. */
+/* The track spans the header, with space above it for the pets' jumps and reactions. */
 .header-pet-lane {
   position: relative;
-  flex: 1 1 0;
-  align-self: stretch;
-  min-width: 0;
+  z-index: 0;
+  height: 26px;
+  pointer-events: none;
 }
 
 .header-pet {
@@ -23,6 +22,8 @@
   visibility: hidden;
   /* the component shows it once it has measured the bar */
 }
+
+.header-pet-lane > .header-pet { inset: -32px 0 0; overflow: clip; }
 
 .header-pet .pet-root {
   position: absolute;
@@ -984,7 +985,9 @@
   100% { width: 26px; opacity: 0; }
 }
 
-/* Someone who asked the OS to calm animations down does not want pets. */
+@media (width < 720px) {
+  .header-pet-lane { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .header-pet { display: none; }
+  .header-pet-lane { display: none; }
 }

@@ -77,7 +77,7 @@ export function Pipeline({ result, total, topK }: { result: DemoAskResponse | nu
 
   return (
     <section className="demo-card" aria-label="Pipeline">
-      <h2 className="demo-card-title">{result ? "How this answer was made" : "How an answer is made"}</h2>
+      <h2 className="demo-card-title">{result ? "Steps for this answer" : "Answer steps"}</h2>
       <ol className="demo-timeline">
         {TITLES.map((title, i) => (
           <li key={title} className={`demo-tl${result ? " done" : ""}`}>

@@ -75,11 +75,12 @@ export function ProfilePanel({
   // on phones: focus moves in when it opens; Escape and Telegram's back button close it
   useEffect(() => {
     if (!showOpen) return;
-    requestAnimationFrame(() => closeBtn.current?.focus());
+    const focusFrame = requestAnimationFrame(() => closeBtn.current?.focus({ preventScroll: true }));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     const hideBack = showTelegramBack(onClose);
     return () => {
+      cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", onKey);
       hideBack();
     };
@@ -112,7 +113,7 @@ export function ProfilePanel({
             <Icon name="plus" />
             <span>{t("newChat")}</span>
           </button>
-          <Link className="act-btn" to="/demo">
+          <Link className="act-btn" to="/demo" onClick={showOpen ? onClose : undefined}>
             <Icon name="chart" />
             <span>{t("howItWorks")}</span>
           </Link>

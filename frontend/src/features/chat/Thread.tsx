@@ -27,12 +27,14 @@ export function Thread({
   const { t, lang } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const items = useRef(new Map<number, HTMLDivElement>());
+  const lastScroll = useRef<ScrollRequest | null>(null);
   const [farFromEnd, setFarFromEnd] = useState(false);
 
   // a new reply: show its start (long answers are read from the top); while typing: the end
   useLayoutEffect(() => {
     const thread = ref.current;
-    if (!thread || !scroll) return;
+    if (!thread || !scroll || scroll === lastScroll.current) return;
+    lastScroll.current = scroll;
     if (scroll.mode === "end") thread.scrollTop = thread.scrollHeight;
     else items.current.get(scroll.id)?.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
   }, [scroll]);

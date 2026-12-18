@@ -1,5 +1,5 @@
-import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Activity, Component, lazy, Suspense, useState, type ComponentType, type ReactNode } from "react";
+import { BrowserRouter, Navigate, useMatch } from "react-router-dom";
 import { I18nProvider } from "./i18n/I18nContext";
 import { ThemeProvider } from "./theme/ThemeContext";
 
@@ -42,19 +42,38 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: boole
 const ChatPage = lazyWithRetry(() => import("./features/chat/ChatPage").then((m) => ({ default: m.ChatPage })));
 const DemoPage = lazyWithRetry(() => import("./features/demo/DemoPage").then((m) => ({ default: m.DemoPage })));
 
+function Pages() {
+  const isChat = !!useMatch("/");
+  const isDemo = !!useMatch("/demo");
+  const [visitedChat, setVisitedChat] = useState(isChat);
+  const [visitedDemo, setVisitedDemo] = useState(isDemo);
+  if (isChat && !visitedChat) setVisitedChat(true);
+  if (isDemo && !visitedDemo) setVisitedDemo(true);
+  // Keep each visited page's conversation in memory and pause its effects while it is hidden.
+  return (
+    <>
+      {!isChat && !isDemo && <Navigate to="/" replace />}
+      {visitedChat && (
+        <Suspense fallback={null}>
+          <Activity mode={isChat ? "visible" : "hidden"}><ChatPage /></Activity>
+        </Suspense>
+      )}
+      {visitedDemo && (
+        <Suspense fallback={null}>
+          <Activity mode={isDemo ? "visible" : "hidden"}><DemoPage /></Activity>
+        </Suspense>
+      )}
+    </>
+  );
+}
+
 export function App() {
   return (
     <AppErrorBoundary>
       <ThemeProvider>
         <I18nProvider>
           <BrowserRouter>
-            <Suspense fallback={null}>
-              <Routes>
-                <Route path="/" element={<ChatPage />} />
-                <Route path="/demo" element={<DemoPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Suspense>
+            <Pages />
           </BrowserRouter>
         </I18nProvider>
       </ThemeProvider>

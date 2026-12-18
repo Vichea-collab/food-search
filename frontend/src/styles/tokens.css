@@ -31,7 +31,13 @@
 
   --safe-top: max(env(safe-area-inset-top), var(--tg-safe-area-inset-top, 0px));
   --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
+  --safe-right: max(env(safe-area-inset-right), var(--tg-safe-area-inset-right, 0px));
   --content-top: var(--tg-content-safe-area-inset-top, 0px);
+  /* the visible height: Telegram reports its own (it changes with the keyboard and when the app expands) */
+  --vh: 100dvh;
+  /* what a centred dialog may use: the visible height less the notch, Telegram's top buttons and the home bar, and a 12px margin */
+  --dlg-h: calc(var(--vh) - 24px - var(--safe-top) - var(--content-top) - var(--safe-bottom));
   color-scheme: light;
 }
 
@@ -49,6 +55,8 @@
   --shadow: none;
   color-scheme: dark;
 }
+
+:root.tg { --vh: var(--tg-viewport-height, 100dvh); }
 
 /* Inside Telegram, theme "Auto": the user's Telegram colours */
 :root.tg:not([data-theme]) {

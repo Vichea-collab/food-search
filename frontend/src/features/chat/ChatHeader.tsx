@@ -39,30 +39,31 @@ export function ChatHeader({
 
   return (
     <header className="bar">
-      <button className="who" type="button" aria-controls="profile" aria-expanded={profileOpen} onClick={onOpenProfile}>
-        <Avatar size="md" />
-        <span className="who-text">
-          <span className="who-name" lang={htmlLang(lang)}>{t("appName")}</span>
-          <StatusLine status={status} />
-        </span>
-      </button>
-      {/* the free space between the bot and the buttons: the pet walks here */}
-      <HeaderPet />
-      <div className="bar-actions">
-        <PetPicker />
-        <button className="icon-btn" type="button" aria-label={t("themeIs", { v: themeName })} title={themeName} onClick={cycle}>
-          <Icon name={themeIcon} />
+      <div className="bar-inner">
+        <button className="who" type="button" aria-controls="profile" aria-expanded={profileOpen} onClick={onOpenProfile}>
+          <Avatar size="md" />
+          <span className="who-text">
+            <span className="who-name" lang={htmlLang(lang)}>{t("appName")}</span>
+            <StatusLine status={status} />
+          </span>
         </button>
-        <button
-          className="icon-btn lang"
-          type="button"
-          aria-label="Change language"
-          lang={lang === "kh" ? "en" : "km"}
-          onClick={() => setLang(lang === "kh" ? "en" : "kh")}
-        >
-          {lang === "kh" ? "EN" : "ខ្មែរ"}
-        </button>
+        <div className="bar-actions">
+          <PetPicker />
+          <button className="icon-btn" type="button" aria-label={t("themeIs", { v: themeName })} title={themeName} onClick={cycle}>
+            <Icon name={themeIcon} />
+          </button>
+          <button
+            className="icon-btn lang"
+            type="button"
+            aria-label="Change language"
+            lang={lang === "kh" ? "en" : "km"}
+            onClick={() => setLang(lang === "kh" ? "en" : "kh")}
+          >
+            {lang === "kh" ? "EN" : "ខ្មែរ"}
+          </button>
+        </div>
       </div>
+      <HeaderPet />
     </header>
   );
 }

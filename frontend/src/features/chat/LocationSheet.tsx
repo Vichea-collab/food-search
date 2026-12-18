@@ -42,7 +42,11 @@ export function LocationSheet({
       setPlace("");
       d.showModal();
       body.current?.focus(); // start at the top, so screen readers read the question first
-      return showTelegramBack(() => onDone({ kind: "skip" }));
+      const hideBack = showTelegramBack(() => onDone({ kind: "skip" }));
+      return () => {
+        d.close();
+        hideBack();
+      };
     }
     if (!open && d.open) d.close();
   }, [open, onDone]);
@@ -83,51 +87,55 @@ export function LocationSheet({
       onClick={(e) => e.target === dialog.current && onDone({ kind: "skip" })} /* tap outside the card */
     >
       <div className="sheet-body" ref={body} tabIndex={-1}>
-        <span className="sheet-icon" aria-hidden="true"><Icon name="pin" /></span>
-        <h2 className="sheet-title" id="locTitle">{t("locTitle")}</h2>
-        <p className="sheet-text" id="locText">{t("locText")}</p>
-        {problem && (
-          <p className="sheet-error" role="alert">{t(problem === "denied" ? "locErrDenied" : "locErrUnavailable")}</p>
-        )}
-        <button className="sheet-primary" type="button" disabled={finding} onClick={allow}>
-          {t(finding ? "locFinding" : "locAllow")}
-        </button>
-        {problem === "denied" && canOpenLocationSettings() && (
-          <button className="sheet-settings" type="button" onClick={openLocationSettings}>{t("openSettings")}</button>
-        )}
-        <form className="sheet-place" onSubmit={usePlace}>
-          <label htmlFor="locPlace">{t("locOrType")}</label>
-          <div className="sheet-place-row">
-            <input
-              id="locPlace"
-              ref={placeInput}
-              type="text"
-              maxLength={60}
-              autoComplete="off"
-              enterKeyHint="search"
-              placeholder={t("locPlaceholder")}
-              value={place}
-              onChange={(e) => setPlace(e.target.value)}
-            />
-            <button type="submit">{t("locUsePlace")}</button>
-          </div>
-        </form>
-        <div className="sheet-areas">
-          <span className="sheet-areas-title">{t("popularAreas")}</span>
-          <div className="sheet-chips">
-            {POPULAR_HUBS.map((hub) => (
-              <button
-                key={hub.name}
-                type="button"
-                className="sheet-chip"
-                onClick={() => onDone({ kind: "place", place: hub.name })}
-              >
-                📍 {lang === "kh" ? hub.labelKh : hub.labelEn}
-              </button>
-            ))}
+        <div className="sheet-col">
+          <span className="sheet-icon" aria-hidden="true"><Icon name="pin" /></span>
+          <h2 className="sheet-title" id="locTitle">{t("locTitle")}</h2>
+          <p className="sheet-text" id="locText">{t("locText")}</p>
+          {problem && (
+            <p className="sheet-error" role="alert">{t(problem === "denied" ? "locErrDenied" : "locErrUnavailable")}</p>
+          )}
+          <button className="sheet-primary" type="button" disabled={finding} onClick={allow}>
+            {t(finding ? "locFinding" : "locAllow")}
+          </button>
+          {problem === "denied" && canOpenLocationSettings() && (
+            <button className="sheet-settings" type="button" onClick={openLocationSettings}>{t("openSettings")}</button>
+          )}
+          <button className="sheet-secondary" type="button" onClick={() => onDone({ kind: "skip" })}>{t("locSkip")}</button>
+        </div>
+        <div className="sheet-col">
+          <form className="sheet-place" onSubmit={usePlace}>
+            <label htmlFor="locPlace">{t("locOrType")}</label>
+            <div className="sheet-place-row">
+              <input
+                id="locPlace"
+                ref={placeInput}
+                type="text"
+                maxLength={60}
+                autoComplete="off"
+                enterKeyHint="search"
+                placeholder={t("locPlaceholder")}
+                value={place}
+                onChange={(e) => setPlace(e.target.value)}
+              />
+              <button type="submit">{t("locUsePlace")}</button>
+            </div>
+          </form>
+          <div className="sheet-areas">
+            <span className="sheet-areas-title">{t("popularAreas")}</span>
+            <div className="sheet-chips">
+              {POPULAR_HUBS.map((hub) => (
+                <button
+                  key={hub.name}
+                  type="button"
+                  className="sheet-chip"
+                  onClick={() => onDone({ kind: "place", place: hub.name })}
+                >
+                  📍 {lang === "kh" ? hub.labelKh : hub.labelEn}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-        <button className="sheet-secondary" type="button" onClick={() => onDone({ kind: "skip" })}>{t("locSkip")}</button>
       </div>
     </dialog>
   );

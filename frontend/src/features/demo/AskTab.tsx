@@ -19,7 +19,6 @@ function originNote(o: DemoAskResponse["origin"]): string | undefined {
 }
 
 let turnId = 0;
-const ignoreVoiceChoice = () => {};
 
 /** Chat on the left; how the last answer was made on the right (steps, scored rows, the exact prompt). */
 export function AskTab({ config }: { config: AppConfig | null }) {
@@ -50,7 +49,7 @@ export function AskTab({ config }: { config: AppConfig | null }) {
         at: new Date(),
         data: {
           kind: "search", query: q, lang: res.steps.lang, answer: res.answer, provider: res.provider,
-          model_label: res.model_label, unverified_note: note,
+          unverified_note: note,
         },
       }]);
       setLast(res);
@@ -69,14 +68,14 @@ export function AskTab({ config }: { config: AppConfig | null }) {
 
   return (
     <div className="demo-ask">
-      <div className="demo-ask-chat">
+      <div className="demo-ask-chat demo-ask-workspace">
         <div className="demo-toolbar">
           <label htmlFor="demoModel">AI model</label>
           <div className="select-wrap">
             <select id="demoModel" value={model ?? config?.default_model ?? ""} onChange={(e) => setModel(e.target.value)}
                     disabled={!config}>
               {config?.models.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
-              {config && <option value={config.no_llm}>No AI model (plain result cards)</option>}
+              {config && <option value={config.no_llm}>No AI model</option>}
             </select>
           </div>
           <button type="button" className="demo-btn ghost" disabled={busy || turns.length === 0}
@@ -90,16 +89,16 @@ export function AskTab({ config }: { config: AppConfig | null }) {
             <div className="demo-thread-empty">
               <Avatar size="xl" />
               <p className="demo-thread-empty-title">Ask for a dish, a place or a time</p>
-              <p className="demo-muted">Each answer's steps appear in the panel beside it.</p>
+              <p className="demo-muted">See how each answer was made in the steps panel.</p>
             </div>
           ) : (
             turns.map((turn, index) => (
               <MessageView key={turn.id} message={turn} isLatest={!busy && index === turns.length - 1}
-                           onSuggestion={ask} onChooseVoice={ignoreVoiceChoice} />
+                           onSuggestion={ask} />
             ))
           )}
           {busy && (
-            <MessageView message={{ id: -1, kind: "pending" }} onSuggestion={ask} onChooseVoice={ignoreVoiceChoice} />
+            <MessageView message={{ id: -1, kind: "pending" }} onSuggestion={ask} />
           )}
         </div>
 

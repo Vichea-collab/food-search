@@ -4,6 +4,7 @@ import { Icon } from "../../components/Icon";
 import { Markdown } from "../../components/Markdown";
 import { api, ApiError } from "../../lib/api";
 import { useImageDrop } from "../../lib/useImageDrop";
+import { useObjectUrl } from "../../lib/useObjectUrl";
 import type { DemoPhotoResponse } from "../../lib/types";
 import { HoopDrop } from "./HoopDrop";
 import { Meter } from "./Meter";
@@ -15,7 +16,7 @@ const minutes = (n: number) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` $
  *  Beside it: the three models compared on the test set (food_classification.ipynb). */
 export function PhotoTab() {
   const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const preview = useObjectUrl(file);
   const [res, setRes] = useState<DemoPhotoResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -23,7 +24,10 @@ export function PhotoTab() {
   // the basketball shot: while a photo is "in the air" the hoop stays on screen, then the photo takes its place
   const [shot, setShot] = useState(0);
   const shotTimer = useRef<number>(0);
-  useEffect(() => () => window.clearTimeout(shotTimer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(shotTimer.current);
+    setShot(0);
+  }, []);
 
   /** `shoot`: play the hoop animation of the drop card (not needed when the photo came from the dialog, which had its own). */
   const run = async (f: File, shoot = true) => {
@@ -31,14 +35,12 @@ export function PhotoTab() {
       setErr("That file is not a photo.");
       return;
     }
-    if (preview) URL.revokeObjectURL(preview);
     if (shoot && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShot((n) => n + 1);
       window.clearTimeout(shotTimer.current);
       shotTimer.current = window.setTimeout(() => setShot(0), 1250);
     }
     setFile(f);
-    setPreview(URL.createObjectURL(f));
     setErr(null);
     setRes(null);
     setBusy(true);
@@ -66,7 +68,7 @@ export function PhotoTab() {
           {preview && !shot ? (
             <img src={preview} alt={file?.name ?? "Your photo"} />
           ) : (
-            <HoopDrop drag={drag} shot={shot} thumb={preview} />
+            <HoopDrop drag={drag} shot={shot} thumb={preview ?? null} />
           )}
           {busy && !shot && <div className="photo-busy" aria-label="Classifying"><i /><i /><i /></div>}
         </div>

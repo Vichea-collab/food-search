@@ -3,7 +3,9 @@
 .shot-dialog {
   --rim: #e2662b;
   padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); color: var(--ink);
-  width: min(520px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto;
+  width: min(520px, calc(100vw - 24px - var(--safe-left) - var(--safe-right))); max-width: none;
+  inset: calc(var(--safe-top) + var(--content-top)) var(--safe-right) var(--safe-bottom) var(--safe-left);   /* centred in the free area */
+  max-height: var(--dlg-h); overflow: auto; overscroll-behavior: contain;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
 }
 .shot-dialog[open] { animation: shot-in .22s ease-out; }
@@ -24,7 +26,7 @@
 .shot-btn:disabled { opacity: .5; cursor: default; }
 
 /* ---------- the court ---------- */
-.shot-stage { position: relative; height: clamp(350px, 56dvh, 440px); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.shot-stage { position: relative; height: clamp(300px, calc(var(--vh) * .56), 440px); overflow: hidden; user-select: none; -webkit-user-select: none; }
 
 .shot-hoop { position: absolute; top: 12px; left: 50%; height: 210px; margin-left: -160px; }
 .shot-zone {
@@ -98,6 +100,16 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; transition: opacity .2s;
 }
 .shot-status { min-height: 1.4em; margin: 0; padding: 4px 20px 16px; text-align: center; font-size: var(--t-sm); color: var(--muted); }
+
+/* A phone on its side: too short for the title above the court, so the title and buttons go to the left of it. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .shot-dialog { width: min(780px, calc(100vw - 24px - var(--safe-left) - var(--safe-right))); }
+  .shot-body { grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .shot-head { grid-column: 1; grid-row: 1; padding-bottom: 8px; }
+  .shot-actions { grid-column: 1; grid-row: 2; flex-direction: column; align-items: stretch; padding-top: 0; }
+  .shot-status { grid-column: 1; grid-row: 3; align-self: end; padding: 8px 20px 16px; }
+  .shot-stage { grid-column: 2; grid-row: 1 / 4; height: calc(var(--dlg-h) - 2px); min-height: 280px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .shot-dialog[open], .shot-net.swish, .shot-pop[data-on], .shot-ball.idle .shot-ball-in, .shot-ball.idle.enter .shot-ball-in { animation: none; }

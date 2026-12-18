@@ -10,9 +10,6 @@ const pad = (h: number) => `${String(Math.round(h) % 24).padStart(2, "0")}:00`;
 export const hoursText = (open: number, close: number, allDay: string) =>
   (open === 0 && close === 24) || open === close ? allDay : `${pad(open)}–${pad(close)}`;
 
-export const trimNumber = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-export const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
-
 const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
 export const timeText = (date: Date) => timeFormat.format(date);
 

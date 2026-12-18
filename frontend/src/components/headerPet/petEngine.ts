@@ -54,6 +54,8 @@ export interface Pet {
 
 const SPRITE_W = 22;
 const SPRITE_H = 30;
+/** The drawn legs stop this far above the bottom of the sprite box (36-unit drawing, feet at 33.4), so the feet land on the line. */
+const FOOT_GAP = 2;
 const LEFT_RESERVE = 6;
 const BASE_SPEED = 34;   // px per second
 const TRICK_MS = 800;
@@ -207,7 +209,7 @@ export class PetEngine {
   private barHeight() { return this.host.clientHeight || 56; }
 
   private restingY(pet: Pet) {
-    const baseline = Math.max(0, this.barHeight() - SPRITE_H - 3);
+    const baseline = Math.max(0, this.barHeight() - SPRITE_H + FOOT_GAP);   // feet on the bottom line of the lane
     return Math.max(0, baseline - (LIFT[pet.state] ?? 0));
   }
 

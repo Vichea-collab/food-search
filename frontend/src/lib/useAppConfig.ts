@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { api, ApiError } from "./api";
+import type { AppConfig } from "./types";
 
 const CHECK_EVERY_MS = 15_000;
 
-/** True while the backend answers. Asks the server every 15 s (and when the tab comes back or the network
- *  returns); a refused request (e.g. 429) still means the server is up, only no answer / a 5xx means it is down. */
-export function useServerReachable(): boolean {
+/** One request loads the app settings and checks whether the server is reachable. */
+export function useAppConfig() {
+  const [config, setConfig] = useState<AppConfig | null>(null);
   const [up, setUp] = useState(true);
 
   useEffect(() => {
@@ -13,7 +14,12 @@ export function useServerReachable(): boolean {
     const check = () => {
       api
         .config()
-        .then(() => alive && setUp(true))
+        .then((value) => {
+          if (!alive) return;
+          setConfig(value);
+          setUp(true);
+        })
+        // A rate limit still indicates that the server is up. Keep the last usable config.
         .catch((e) => alive && setUp(e instanceof ApiError && e.kind === "client"));
     };
     const goOffline = () => setUp(false);
@@ -32,5 +38,5 @@ export function useServerReachable(): boolean {
     };
   }, []);
 
-  return up;
+  return { config, up };
 }

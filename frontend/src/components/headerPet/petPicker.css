@@ -1,5 +1,6 @@
 /* The pet picker: a paw button in the header and the panel under it. Uses the app's design tokens. */
 .pet-picker { position: relative; flex: none; }
+@media (width < 720px) { .pet-picker { display: none; } }
 
 .pet-picker-panel {
   position: absolute; top: calc(100% + 10px); right: 0; z-index: 30;
@@ -13,7 +14,7 @@
 
 /* on / off switch */
 .pet-switch {
-  display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; border: 0; background: none;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 0; border: 0; background: none;
   font-size: var(--t-sm); font-weight: 500; color: var(--ink);
 }
 .pet-switch-track {

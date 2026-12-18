@@ -2,10 +2,8 @@
  *  model, and the server has no audio converter, so the recording is turned into a small 16 kHz mono WAV here
  *  (a minute is about 1.9 MB). Nothing is stored: the recording lives in memory until it is sent. */
 
-export const MAX_RECORD_SECONDS = 60;
+const MAX_RECORD_SECONDS = 60;
 const SAMPLE_RATE = 16000;
-
-export class MicDenied extends Error {}
 
 export interface Recording {
   /** Stops and returns the recording as a WAV (null when it was cancelled or empty). */
@@ -22,12 +20,7 @@ export const voiceSupported = (): boolean =>
   typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
 
 export async function startRecording(): Promise<Recording> {
-  let stream: MediaStream;
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-  } catch {
-    throw new MicDenied();
-  }
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   const recorder = new MediaRecorder(stream);
   const chunks: Blob[] = [];
   recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);

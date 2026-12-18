@@ -62,7 +62,7 @@ export const DEFAULT_PET_CHARACTERS: PetCharacterId[] = ["web-hero"];
 export const PET_ENABLED_KEY = "header-pet";
 export const PET_CHARACTERS_KEY = "header-pet-characters";
 
-export const isPetCharacterId = (value: string): value is PetCharacterId =>
+const isPetCharacterId = (value: string): value is PetCharacterId =>
   PET_CHARACTERS.some((c) => c.id === value);
 
 export const petCharacterMeta = (id: PetCharacterId): PetCharacterMeta =>

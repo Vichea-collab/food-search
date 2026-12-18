@@ -10,7 +10,7 @@ import { RecipeCard } from "./RecipeCard";
 import { VoiceBubble } from "./VoiceBubble";
 import type { Message } from "./useChat";
 
-function Time({ at }: { at: Date; model?: string | null }) {
+function Time({ at }: { at: Date }) {
   return (
     <p className="time">
       <time dateTime={at.toISOString()}>{timeText(at)}</time>
@@ -95,7 +95,7 @@ function DishReply({ data, at, emotion, onAsk, shown, onShown }: {
       {data.no_match && <div className="bubble">{data.no_match}</div>}
       {results.length > 0 && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />
-      <Time at={at} model={byAi ? data.model_label : null} />
+      <Time at={at} />
     </BotRow>
   );
 }
@@ -111,7 +111,7 @@ function RecipeReply({ data, at, emotion, onAsk }: { data: ChatResponse; at: Dat
       </div>
       {data.recipe && <RecipeCard recipe={data.recipe} focus={data.focus} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />
-      <Time at={at} model={byAi ? data.model_label : null} />
+      <Time at={at} />
     </BotRow>
   );
 }
@@ -124,6 +124,7 @@ function Reply({ data, at, emotion, onAsk, shown, onShown }: {
   if (data.kind === "dish" && data.dish) return <DishReply data={data} at={at} emotion={emotion} onAsk={onAsk} shown={shown} onShown={onShown} />;
   if (data.kind === "recipe") return <RecipeReply data={data} at={at} emotion={emotion} onAsk={onAsk} />;
   const results = data.results ?? [];
+  const byAi = data.provider === "gemini" || data.provider === "ollama";
   const o = data.origin;
   const note =
     o?.kind === "me" ? t("fromMe")
@@ -132,37 +133,25 @@ function Reply({ data, at, emotion, onAsk, shown, onShown }: {
     : o?.kind === "not_found" ? t("notFound", { name: o.name })
     : null;
   if (data.kind === "followup" || data.kind === "chat") {      // an answer about places already shown, or small talk
-    const byAi = data.provider === "gemini" || data.provider === "ollama";
     const tabular = data.shape === "list" || data.shape === "table";        // the answer already holds the details
     return (
       <BotRow emotion={emotion}>
         <div className={`bubble answer${data.shape === "table" ? " wide" : ""}`}>
-          {byAi && (
-            <div className="ai-badge">
-              <span className="ai-sparkle" aria-hidden="true">✨</span>
-              <span>{t("aiBadge")}</span>
-            </div>
-          )}
+          {byAi && <AiBadge />}
           <Markdown text={data.answer ?? ""} />
         </div>
         {results.length > 0 && !tabular && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
         <AskNext items={data.suggestions} onAsk={onAsk} />
-        <Time at={at} model={byAi ? data.model_label : null} />
+        <Time at={at} />
       </BotRow>
     );
   }
-  const byAi = data.provider === "gemini" || data.provider === "ollama";
   return (
     <BotRow emotion={emotion}>
       {data.search_query && <p className="note searched">{t("searchedFor", { q: data.search_query })}</p>}
       {data.answer ? (
         <div className="bubble answer">
-          {byAi && (
-            <div className="ai-badge">
-              <span className="ai-sparkle" aria-hidden="true">✨</span>
-              <span>{t("aiBadge")}</span>
-            </div>
-          )}
+          {byAi && <AiBadge />}
           <Markdown text={data.answer} />
         </div>
       ) : data.no_match ? (
@@ -174,7 +163,7 @@ function Reply({ data, at, emotion, onAsk, shown, onShown }: {
       {data.unverified_note && <p className="note">{data.unverified_note}</p>}
       {results.length > 0 && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />
-      <Time at={at} model={byAi ? data.model_label : null} />
+      <Time at={at} />
     </BotRow>
   );
 }
@@ -219,7 +208,7 @@ export function MessageView({
   /** a reply's list shows this many places now (the "Show more" button, or "more" typed in the box) */
   onShown?: (id: number, n: number) => void;
   onSuggestion: (q: string) => void;
-  onChooseVoice: (id: number, text: string, mode: "text" | "voice") => void;
+  onChooseVoice?: (id: number, text: string, mode: "text" | "voice") => void;
 }) {
   const { t, list } = useI18n();
   switch (m.kind) {
@@ -250,6 +239,7 @@ export function MessageView({
         </UserRow>
       );
     case "voice-choice":
+      if (!onChooseVoice) return null;
       return (
         <BotRow emotion="loading">
           <div className="bubble">{t("voiceHeard")}</div>

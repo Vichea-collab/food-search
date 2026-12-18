@@ -5,7 +5,7 @@ import { storage } from "../lib/storage";
 import { inTelegram, paintTelegram, setupTelegram } from "../lib/telegram";
 
 export type ThemePref = "light" | "dark" | "auto";
-export const THEME_ORDER: ThemePref[] = ["auto", "light", "dark"];
+const THEME_ORDER: ThemePref[] = ["auto", "light", "dark"];
 
 interface Theme {
   pref: ThemePref;
