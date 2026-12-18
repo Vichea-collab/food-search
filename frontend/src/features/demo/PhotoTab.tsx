@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PhotoShotDialog } from "../../components/hoopShot/PhotoShotDialog";
 import { Icon } from "../../components/Icon";
 import { Markdown } from "../../components/Markdown";
 import { api, ApiError } from "../../lib/api";
@@ -18,19 +19,20 @@ export function PhotoTab() {
   const [res, setRes] = useState<DemoPhotoResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [dialog, setDialog] = useState(false);      // the centered upload dialog
   // the basketball shot: while a photo is "in the air" the hoop stays on screen, then the photo takes its place
   const [shot, setShot] = useState(0);
   const shotTimer = useRef<number>(0);
   useEffect(() => () => window.clearTimeout(shotTimer.current), []);
 
-  const run = async (f: File) => {
+  /** `shoot`: play the hoop animation of the drop card (not needed when the photo came from the dialog, which had its own). */
+  const run = async (f: File, shoot = true) => {
     if (!f.type.startsWith("image/")) {
       setErr("That file is not a photo.");
       return;
     }
     if (preview) URL.revokeObjectURL(preview);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (shoot && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShot((n) => n + 1);
       window.clearTimeout(shotTimer.current);
       shotTimer.current = window.setTimeout(() => setShot(0), 1250);
@@ -68,9 +70,8 @@ export function PhotoTab() {
           )}
           {busy && !shot && <div className="photo-busy" aria-label="Classifying"><i /><i /><i /></div>}
         </div>
-        <input ref={input} type="file" accept="image/*" hidden
-               onChange={(e) => { const f = e.target.files?.[0]; if (f) void run(f); e.target.value = ""; }} />
-        <button type="button" className="demo-btn primary photo-pick" disabled={busy} onClick={() => input.current?.click()}>
+        <PhotoShotDialog open={dialog} onClose={() => setDialog(false)} onPick={(f) => void run(f, false)} />
+        <button type="button" className="demo-btn primary photo-pick" disabled={busy} onClick={() => setDialog(true)}>
           <Icon name="camera" />
           {preview ? "Try another photo" : "Choose a photo"}
         </button>

@@ -1,5 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type Ref, type FormEvent, type KeyboardEvent,
          type PointerEvent as ReactPointerEvent } from "react";
+import { PhotoShotDialog } from "../../components/hoopShot/PhotoShotDialog";
 import { Icon, type IconName } from "../../components/Icon";
 import { useI18n } from "../../i18n/I18nContext";
 import type { StringKey } from "../../i18n/strings";
@@ -73,7 +74,7 @@ export function Composer({
   const [text, setText] = useState("");
   const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);   // chosen, not sent yet
   const box = useRef<HTMLTextAreaElement>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
+  const [shotOpen, setShotOpen] = useState(false);        // the centered photo dialog (the basketball upload)
   const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);     // opened with the "/" button
   const [dismissed, setDismissed] = useState(false);   // Esc on a typed "/…"
@@ -203,7 +204,7 @@ export function Composer({
     setMenuOpen(false);
     clearText();
     if (name === "new") onNewChat?.();
-    else fileInput.current?.click();
+    else setShotOpen(true);
     if (name !== "photo") requestAnimationFrame(() => box.current?.focus());
   };
 
@@ -264,16 +265,7 @@ export function Composer({
 
   return (
     <form ref={form} className="composer" autoComplete="off" onSubmit={submit}>
-      <input
-        ref={fileInput}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={(e) => {
-          attach(e.target.files?.[0]);
-          e.target.value = "";
-        }}
-      />
+      <PhotoShotDialog open={shotOpen} onClose={() => setShotOpen(false)} onPick={attach} />
       {menuShown && (
         <ul className="cmd-menu" id="cmd-menu" role="listbox" aria-label={t("commands")}>
           {shown.map((c, i) => (
@@ -325,7 +317,7 @@ export function Composer({
       <div className="composer-box">
         {photoSearch && (
           <button type="button" className="icon-btn ghost photo-btn" aria-label={t("photo")} disabled={busy}
-                  onClick={() => fileInput.current?.click()}>
+                  onClick={() => setShotOpen(true)}>
             <Icon name="camera" />
           </button>
         )}

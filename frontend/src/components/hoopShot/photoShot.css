@@ -1,0 +1,105 @@
+/* The photo dialog with the basketball upload. Orange rim; everything else uses the app's design tokens. */
+
+.shot-dialog {
+  --rim: #e2662b;
+  padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); color: var(--ink);
+  width: min(520px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.shot-dialog[open] { animation: shot-in .22s ease-out; }
+.shot-dialog::backdrop { background: rgba(8, 14, 24, .6); backdrop-filter: blur(3px); }
+@keyframes shot-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+.shot-body { display: grid; }
+.shot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 14px 4px 20px; }
+.shot-title { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.shot-sub { margin: 2px 0 0; color: var(--muted); font-size: var(--t-sm); }
+.shot-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 0; }
+.shot-btn {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); font-size: var(--t-sm); font-weight: 500;
+}
+.shot-btn:hover:not(:disabled) { border-color: var(--rim); color: var(--rim); }
+.shot-btn.ghost { background: none; }
+.shot-btn:disabled { opacity: .5; cursor: default; }
+
+/* ---------- the court ---------- */
+.shot-stage { position: relative; height: clamp(350px, 56dvh, 440px); overflow: hidden; user-select: none; -webkit-user-select: none; }
+
+.shot-hoop { position: absolute; top: 12px; left: 50%; height: 210px; margin-left: -160px; }
+.shot-zone {
+  position: absolute; left: 60px; top: 0; width: 200px; height: 124px; z-index: 1;
+  display: grid; justify-items: center; align-content: start; padding-top: 10px;
+  border: 1.5px dashed var(--line); border-radius: 16px; background: var(--surface); text-align: center;
+  transition: background .18s, border-color .18s;
+}
+.shot-zone .ico { width: 18px; height: 18px; color: var(--muted); }
+.shot-zone-title { margin: 3px 0 0; font-size: var(--t-md); font-weight: 600; line-height: 1.2; }
+.shot-zone-sub { margin: 1px 0 0; font-size: var(--t-xs); color: var(--muted); }
+.shot-zone.hot { border-color: var(--rim); background: color-mix(in srgb, var(--rim) 14%, var(--surface)); }
+
+.shot-hoop-svg { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.shot-board { fill: none; stroke: var(--rim); stroke-width: 2.4; }
+.shot-bracket { fill: var(--rim); opacity: .85; }
+.shot-rim { fill: none; stroke: var(--rim); stroke-width: 5; }
+.shot-net { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; opacity: .8; transform-box: fill-box; transform-origin: 50% 0; }
+.shot-net.swish { animation: shot-swish .55s ease-out; }
+@keyframes shot-swish {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(.9, 1.16); }
+  60%  { transform: scale(1.04, .95); }
+  100% { transform: scale(1, 1); }
+}
+.shot-pop {
+  position: absolute; left: 240px; top: 84px; z-index: 6; font-size: 1.6rem; font-weight: 700; color: var(--rim);
+  opacity: 0; pointer-events: none;
+}
+.shot-pop[data-on] { animation: shot-pop .95s ease-out; }
+@keyframes shot-pop {
+  0%   { opacity: 0; transform: translateY(10px) scale(.6); }
+  25%  { opacity: 1; transform: translateY(-4px) scale(1.1); }
+  70%  { opacity: 1; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(1); }
+}
+
+/* ---------- aiming ---------- */
+.shot-dots i { position: absolute; left: -3px; top: -3px; z-index: 4; width: 6px; height: 6px; border-radius: 50%; background: var(--rim); pointer-events: none; }
+.shot-aim { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.shot-aim .shot-band { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .75; }
+.shot-aim .shot-arrow { stroke: var(--rim); stroke-width: 5; stroke-linecap: round; }
+.shot-aim path { fill: var(--rim); }
+.shot-aim.on .shot-arrow { stroke: var(--open); }
+.shot-aim.on path { fill: var(--open); }
+
+/* ---------- the photo that gets shot ---------- */
+.shot-ball {
+  position: absolute; left: -28px; top: -28px; z-index: 5; width: 56px; height: 56px;
+  cursor: grab; touch-action: none; will-change: transform; transition: opacity .3s;
+}
+.shot-ball::after { content: ""; position: absolute; inset: -16px; }     /* a bigger target for a thumb */
+.shot-ball.grab { cursor: grabbing; }
+.shot-ball.in-net { z-index: 2; }                                       /* behind the net once it has scored */
+.shot-ball.gone { opacity: 0; }
+.shot-ball:focus-visible { outline: 2px solid var(--rim); outline-offset: 6px; }
+.shot-ball-in { width: 100%; height: 100%; }
+.shot-ball-in img, .shot-ball-empty {
+  display: grid; place-items: center; width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
+  border: 2.5px solid #fff; background: #fff; color: #5a6474; box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+}
+.shot-ball-empty .ico { width: 24px; height: 24px; }
+.shot-ball.idle .shot-ball-in { animation: shot-bob 2.6s ease-in-out infinite; }
+.shot-ball.idle.enter .shot-ball-in { animation: shot-enter .35s ease-out, shot-bob 2.6s ease-in-out .35s infinite; }
+@keyframes shot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes shot-enter { from { transform: scale(.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.shot-caption {
+  position: absolute; z-index: 1; width: 160px; margin: 0; transform: translateX(-50%);
+  text-align: center; font-size: var(--t-xs); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; transition: opacity .2s;
+}
+.shot-status { min-height: 1.4em; margin: 0; padding: 4px 20px 16px; text-align: center; font-size: var(--t-sm); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-dialog[open], .shot-net.swish, .shot-pop[data-on], .shot-ball.idle .shot-ball-in, .shot-ball.idle.enter .shot-ball-in { animation: none; }
+  .shot-pop[data-on] { opacity: 1; }
+}
