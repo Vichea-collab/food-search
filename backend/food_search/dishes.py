@@ -275,15 +275,16 @@ def _top(probs, k):
              "confidence": round(float(q), 3)} for q, i in zip(p.tolist(), idx.tolist())]
 
 
-# ======================= is it food at all? =======================
-# The dish model only knows dishes, so a selfie still gets "Lasagna (15% sure)". Before guessing, CLIP (already used
-# for the search) sorts the photo into food / person / animal / place / text. Measured on 60 Food-101 and 60 Khmer
-# photos each: food scored >= 0.66 (all but one >= 0.93); a selfie scores 0.00.
-NOT_FOOD_AT = 0.40        # CLIP's chance of "food" below this: not a dish (the photo is not kept)
+# ======================= photo screening =======================
+# OpenCLIP screens the photo before the dish model ranks its supported classes.
+NOT_FOOD_AT = 0.40
 NOT_FOOD_GROUPS = {
     "food": ["a photo of food", "a plate of cooked food", "a dish served in a restaurant", "a bowl of soup or noodles",
-             "a dessert or cake", "street food", "a drink in a cup", "a close-up photo of a meal",
+             "a dessert or cake", "street food", "a close-up photo of a meal",
              "a market stall selling food", "ingredients and fruit"],
+    "drink": ["a photo of a beverage in a cup or glass", "a cup of coffee or a latte",
+              "a glass of iced tea or bubble tea", "a glass of juice or a smoothie",
+              "a bottle or can of a beverage"],
     "person": ["a photo of a person", "a selfie of a person's face", "a portrait of a man", "a portrait of a woman",
                "a group of people", "a photo of a child"],
     "animal": ["a photo of an animal", "a photo of a dog", "a photo of a cat", "a photo of a bird"],
@@ -296,8 +297,10 @@ _gate = {}
 
 @torch.no_grad()
 def not_food(img):
-    """A PIL photo -> "person" / "animal" / "place" / "text" when it clearly is not a photo of food, else None
-    (also None when CLIP is not available: then the dish model guesses as before)."""
+    """Return the reason for skipping dish classification, or None if the photo passes.
+
+    If OpenCLIP is unavailable, let the dish model handle the photo.
+    """
     try:
         from .search import DEVICE, load_clip
         model, preprocess, tokenizer = load_clip()
@@ -311,13 +314,16 @@ def not_food(img):
         v = model.encode_image(preprocess(img).unsqueeze(0).to(DEVICE)).float()
         v = v / v.norm(dim=-1, keepdim=True)
         p = (100 * v @ _gate["text"].T).softmax(1)[0].cpu()
-        groups = [float(p[_gate["owner"] == i].sum()) for i in range(len(NOT_FOOD_GROUPS))]
+        scores = {group: float(p[_gate["owner"] == i].sum()) for i, group in enumerate(NOT_FOOD_GROUPS)}
     except Exception as e:
         log.warning("food check skipped (%s)", e)
         return None
-    if groups[0] >= NOT_FOOD_AT:
+    strongest = max(scores, key=scores.__getitem__)
+    if strongest == "drink":
+        return "drink"
+    if scores["food"] >= NOT_FOOD_AT:
         return None
-    return list(NOT_FOOD_GROUPS)[max(range(1, len(groups)), key=lambda i: groups[i])]
+    return max((group for group in scores if group != "food"), key=scores.__getitem__)
 
 
 def classify(path, k=3) -> list:
@@ -340,6 +346,8 @@ def recognise(path, k=3) -> dict:
 
 TEXT = {
     "en": {
+           "not_food_drink": "This looks like a drink. Photo classification supports dishes only. "
+                             "Please send a photo of a dish.",
            "not_food_person": "That looks like a person 😄, not a dish. Send me a photo of food and I'll tell you what "
                               "it is, or ask me where to eat something.",
            "not_food_animal": "That looks like an animal 🐾, not a dish. Send me a photo of food and I'll tell you what "
@@ -377,6 +385,8 @@ TEXT = {
            "chill": "chilling", "marinate": "marinating", "rise": "letting the dough rise", "freeze": "freezing",
            "rest": "resting", "soak": "soaking"},
     "kh": {
+           "not_food_drink": "រូបនេះមើលទៅដូចជាភេសជ្ជៈ។ មុខងារសម្គាល់តាមរូបថតស្គាល់តែមុខម្ហូបប៉ុណ្ណោះ។ "
+                             "សូមផ្ញើរូបថតមុខម្ហូប។",
            "not_food_person": "នេះមើលទៅដូចជាមនុស្ស 😄 មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "
                               "ឬសួរខ្ញុំថាត្រូវញ៉ាំនៅឯណា។",
            "not_food_animal": "នេះមើលទៅដូចជាសត្វ 🐾 មិនមែនម្ហូបទេ។ សូមផ្ញើរូបថតម្ហូបមក ខ្ញុំនឹងប្រាប់ថាជាអ្វី "

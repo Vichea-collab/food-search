@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Avatar } from "../../components/Avatar";
 import { Icon } from "../../components/Icon";
-import { Markdown } from "../../components/Markdown";
 import { api, ApiError } from "../../lib/api";
 import type { AppConfig, DemoAskResponse } from "../../lib/types";
+import { MessageView } from "../chat/Messages";
+import type { Message } from "../chat/useChat";
+import "../chat/chat.css";
 import { Pipeline } from "./Pipeline";
 import { RowsTable } from "./RowsTable";
 
@@ -16,16 +18,13 @@ function originNote(o: DemoAskResponse["origin"]): string | undefined {
   return undefined;
 }
 
-type Turn =
-  | { id: number; role: "user"; text: string }
-  | { id: number; role: "bot"; text: string; note?: string; modelLabel?: string | null; error?: boolean };
-
 let turnId = 0;
+const ignoreVoiceChoice = () => {};
 
 /** Chat on the left; how the last answer was made on the right (steps, scored rows, the exact prompt). */
 export function AskTab({ config }: { config: AppConfig | null }) {
   const [model, setModel] = useState<string | null>(null);
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [turns, setTurns] = useState<Message[]>([]);
   const [last, setLast] = useState<DemoAskResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
@@ -40,18 +39,24 @@ export function AskTab({ config }: { config: AppConfig | null }) {
     const q = query.trim().slice(0, 200);
     if (!q || busy) return;
     setText("");
-    setTurns((t) => [...t, { id: ++turnId, role: "user", text: q }]);
+    setTurns((t) => [...t, { id: ++turnId, kind: "user-text", text: q, at: new Date() }]);
     setBusy(true);
     try {
       const res = await api.demoAsk(q, model ?? config?.default_model ?? null);
       const note = [originNote(res.origin), res.unverified_note].filter(Boolean).join(" ") || undefined;
-      setTurns((t) => [...t, { id: ++turnId, role: "bot", text: res.answer, note, modelLabel: res.model_label }]);
+      setTurns((t) => [...t, {
+        id: ++turnId,
+        kind: "reply",
+        at: new Date(),
+        data: {
+          kind: "search", query: q, lang: res.steps.lang, answer: res.answer, provider: res.provider,
+          model_label: res.model_label, unverified_note: note,
+        },
+      }]);
       setLast(res);
     } catch (e) {
-      const message = e instanceof ApiError && e.kind === "client" && e.message !== "client" ? e.message
-        : e instanceof ApiError && e.kind === "offline" ? "Couldn't reach the server. Check your connection and try again."
-        : "Something went wrong on the server. Try again.";
-      setTurns((t) => [...t, { id: ++turnId, role: "bot", text: message, error: true }]);
+      const error = e instanceof ApiError ? e : new ApiError("server");
+      setTurns((t) => [...t, { id: ++turnId, kind: "error", error, at: new Date() }]);
     } finally {
       setBusy(false);
     }
@@ -80,7 +85,7 @@ export function AskTab({ config }: { config: AppConfig | null }) {
           </button>
         </div>
 
-        <div className="demo-thread" ref={thread} aria-live="polite">
+        <div className="demo-thread" ref={thread} aria-live="polite" aria-busy={busy}>
           {turns.length === 0 ? (
             <div className="demo-thread-empty">
               <Avatar size="xl" />
@@ -88,33 +93,13 @@ export function AskTab({ config }: { config: AppConfig | null }) {
               <p className="demo-muted">Each answer's steps appear in the panel beside it.</p>
             </div>
           ) : (
-            turns.map((turn) =>
-              turn.role === "user" ? (
-                <div key={turn.id} className="demo-turn user"><p className="demo-bubble">{turn.text}</p></div>
-              ) : (
-                <div key={turn.id} className="demo-turn bot">
-                  <Avatar size="sm" />
-                  <div>
-                    <div className={`demo-bubble${turn.error ? " error" : ""}`}>
-                      {turn.modelLabel && (
-                        <div className="demo-ai-badge">
-                          <span aria-hidden="true">✨</span>
-                          <span>{turn.modelLabel}</span>
-                        </div>
-                      )}
-                      <Markdown text={turn.text} />
-                    </div>
-                    {turn.note && <p className="demo-note">{turn.note}</p>}
-                  </div>
-                </div>
-              ),
-            )
+            turns.map((turn, index) => (
+              <MessageView key={turn.id} message={turn} isLatest={!busy && index === turns.length - 1}
+                           onSuggestion={ask} onChooseVoice={ignoreVoiceChoice} />
+            ))
           )}
           {busy && (
-            <div className="demo-turn bot">
-              <Avatar size="sm" />
-              <div className="demo-bubble demo-typing" aria-label="Answering"><i /><i /><i /></div>
-            </div>
+            <MessageView message={{ id: -1, kind: "pending" }} onSuggestion={ask} onChooseVoice={ignoreVoiceChoice} />
           )}
         </div>
 
