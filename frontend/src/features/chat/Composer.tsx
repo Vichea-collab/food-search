@@ -2,6 +2,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Cli
          type PointerEvent as ReactPointerEvent } from "react";
 import { PhotoShotDialog } from "../../components/hoopShot/PhotoShotDialog";
 import { Icon, type IconName } from "../../components/Icon";
+import { ZoomablePhoto } from "../../components/PhotoViewer";
 import { useI18n } from "../../i18n/I18nContext";
 import type { StringKey } from "../../i18n/strings";
 import { haptic } from "../../lib/telegram";
@@ -307,7 +308,7 @@ export function Composer({
       )}
       {photo && (
         <div className="composer-attach">
-          <img src={photoUrl} alt="" />
+          {photoUrl && <ZoomablePhoto src={photoUrl} />}
           <p>{t("photoReady")}</p>
           <button type="button" className="icon-btn ghost" aria-label={t("photoRemove")} title={t("photoRemove")}
                   onClick={() => setPhoto(null)}>

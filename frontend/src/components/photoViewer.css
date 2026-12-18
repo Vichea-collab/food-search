@@ -1,0 +1,34 @@
+/* a photo in the chat opens full screen (PhotoViewer.tsx) */
+.photo-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--bubble); }
+.composer-attach .photo-open { flex: none; border-radius: 10px; }
+
+.photo-viewer {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: rgb(8 10 16 / .96); color: #fff;
+}
+.pv-stage {
+  width: 100%; height: 100%; overflow: hidden;
+  touch-action: none;                        /* pinch and drag are ours, not the browser's */
+  user-select: none; -webkit-user-select: none;
+  cursor: zoom-in;
+}
+.pv-stage.zoomed { cursor: grab; }
+.pv-stage.zoomed:active { cursor: grabbing; }
+.pv-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.pv-btn {
+  display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 22px; background: rgb(255 255 255 / .14); color: #fff;
+  font: inherit; cursor: pointer;
+}
+.pv-btn:hover:not(:disabled) { background: rgb(255 255 255 / .26); }
+.pv-btn:disabled { opacity: .4; cursor: default; }
+.pv-close { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); background: rgb(0 0 0 / .55); }
+.pv-close:hover:not(:disabled) { background: rgb(0 0 0 / .75); }
+.pv-bar {
+  position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; gap: 6px; padding: 6px; border-radius: 30px; background: rgb(0 0 0 / .55);
+}
+.pv-level { min-width: 68px; font-variant-numeric: tabular-nums; }

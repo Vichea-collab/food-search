@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Avatar, type BotEmotion } from "../../components/Avatar";
 import { Icon } from "../../components/Icon";
 import { Markdown } from "../../components/Markdown";
+import { ZoomablePhoto } from "../../components/PhotoViewer";
 import { LangScope, useI18n } from "../../i18n/I18nContext";
 import { timeText } from "../../lib/format";
 import type { ChatResponse } from "../../lib/types";
@@ -254,7 +255,7 @@ export function MessageView({
     case "user-photo":
       return (
         <UserRow>
-          <img className="bubble" src={m.url} alt="" />
+          <ZoomablePhoto className="bubble" src={m.url} />
           {m.text && <div className="bubble photo-caption">{m.text}</div>}
           <Time at={m.at} />
         </UserRow>

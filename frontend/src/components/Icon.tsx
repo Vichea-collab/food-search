@@ -17,6 +17,7 @@ const PATHS = {
   ),
   send: <path d="M5 12h13M13 6l6 6-6 6" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
   chart: <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />,
   chat: <path d="M4 5h16v11H9l-5 4z" />,
   translate: <path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 8-7 9M13 21l4-10 4 10M14.5 17.5h5" />,
