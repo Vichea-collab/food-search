@@ -1,4 +1,6 @@
 import { Avatar } from "../../components/Avatar";
+import { HeaderPet } from "../../components/headerPet/HeaderPet";
+import { PetPicker } from "../../components/headerPet/PetPicker";
 import { Icon, type IconName } from "../../components/Icon";
 import { useI18n } from "../../i18n/I18nContext";
 import { htmlLang } from "../../i18n/strings";
@@ -44,7 +46,10 @@ export function ChatHeader({
           <StatusLine status={status} />
         </span>
       </button>
+      {/* the free space between the bot and the buttons: the pet walks here */}
+      <HeaderPet />
       <div className="bar-actions">
+        <PetPicker />
         <button className="icon-btn" type="button" aria-label={t("themeIs", { v: themeName })} title={themeName} onClick={cycle}>
           <Icon name={themeIcon} />
         </button>

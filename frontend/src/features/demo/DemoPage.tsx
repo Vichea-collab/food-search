@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Avatar } from "../../components/Avatar";
+import { HeaderPet } from "../../components/headerPet/HeaderPet";
+import { PetPicker } from "../../components/headerPet/PetPicker";
 import { Icon, type IconName } from "../../components/Icon";
 import { api } from "../../lib/api";
 import type { AppConfig } from "../../lib/types";
@@ -58,7 +60,10 @@ export function DemoPage() {
             <p className="demo-name">Klean Nham (ឃ្លានញ៉ាំ)</p>
             <StatusLine status={serverUp ? "online" : "offline"} />
           </div>
+          {/* the free space between the bot and the buttons: the pet walks here */}
+          <HeaderPet />
           <div className="demo-head-actions">
+            <PetPicker />
             <button type="button" className="icon-btn" aria-label={`Theme: ${pref}. Change theme`} title={pref} onClick={cycle}>
               <Icon name={themeIcon} />
             </button>

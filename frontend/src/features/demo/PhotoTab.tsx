@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "../../components/Icon";
 import { Markdown } from "../../components/Markdown";
 import { api, ApiError } from "../../lib/api";
 import { useImageDrop } from "../../lib/useImageDrop";
 import type { DemoPhotoResponse } from "../../lib/types";
+import { HoopDrop } from "./HoopDrop";
 import { Meter } from "./Meter";
 
 const pct = (x: number | null | undefined) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
@@ -18,6 +19,10 @@ export function PhotoTab() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  // the basketball shot: while a photo is "in the air" the hoop stays on screen, then the photo takes its place
+  const [shot, setShot] = useState(0);
+  const shotTimer = useRef<number>(0);
+  useEffect(() => () => window.clearTimeout(shotTimer.current), []);
 
   const run = async (f: File) => {
     if (!f.type.startsWith("image/")) {
@@ -25,6 +30,11 @@ export function PhotoTab() {
       return;
     }
     if (preview) URL.revokeObjectURL(preview);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShot((n) => n + 1);
+      window.clearTimeout(shotTimer.current);
+      shotTimer.current = window.setTimeout(() => setShot(0), 1250);
+    }
     setFile(f);
     setPreview(URL.createObjectURL(f));
     setErr(null);
@@ -50,19 +60,13 @@ export function PhotoTab() {
   return (
     <div className="demo-ask demo-photo" {...bind}>
       <div className="demo-ask-chat">
-        <div
-          className={`photo-drop${drag ? " drag" : ""}${preview ? " has-photo" : ""}`}
-        >
-          {preview ? (
+        <div className={`photo-drop${drag ? " drag" : ""}${preview && !shot ? " has-photo" : " hoop-zone"}`}>
+          {preview && !shot ? (
             <img src={preview} alt={file?.name ?? "Your photo"} />
           ) : (
-            <div className="photo-drop-empty">
-              <span className="photo-drop-icon"><Icon name="camera" /></span>
-              <p className="demo-thread-empty-title">{drag ? "Release to classify it" : "Drop a food photo here"}</p>
-              <p className="demo-muted">or choose one. It is classified, then deleted (never stored).</p>
-            </div>
+            <HoopDrop drag={drag} shot={shot} thumb={preview} />
           )}
-          {busy && <div className="photo-busy" aria-label="Classifying"><i /><i /><i /></div>}
+          {busy && !shot && <div className="photo-busy" aria-label="Classifying"><i /><i /><i /></div>}
         </div>
         <input ref={input} type="file" accept="image/*" hidden
                onChange={(e) => { const f = e.target.files?.[0]; if (f) void run(f); e.target.value = ""; }} />

@@ -1,0 +1,48 @@
+/* The pet picker: a paw button in the header and the panel under it. Uses the app's design tokens. */
+.pet-picker { position: relative; flex: none; }
+
+.pet-picker-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 30;
+  width: min(340px, calc(100vw - 24px)); padding: 14px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+  box-shadow: 0 8px 28px rgba(21, 32, 46, 0.18);
+}
+.pet-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pet-picker-title { margin: 0; font-size: var(--t-base); font-weight: 600; }
+.pet-picker-hint { margin: 4px 0 12px; font-size: var(--t-xs); color: var(--muted); }
+
+/* on / off switch */
+.pet-switch {
+  display: inline-flex; align-items: center; gap: 8px; padding: 2px 0; border: 0; background: none;
+  font-size: var(--t-sm); font-weight: 500; color: var(--ink);
+}
+.pet-switch-track {
+  position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--line); transition: background .15s;
+}
+.pet-switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .15s;
+}
+.pet-switch[aria-checked="true"] .pet-switch-track { background: var(--tarp); }
+.pet-switch[aria-checked="true"] .pet-switch-knob { transform: translateX(16px); }
+
+/* one tile per character */
+.pet-picker-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pet-tile {
+  display: grid; justify-items: center; gap: 4px; padding: 8px 2px 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+  font-size: 0.6875rem; line-height: 1.2; color: var(--muted); text-align: center;
+}
+.pet-tile:hover { border-color: var(--tarp); }
+.pet-tile[aria-pressed="true"] { border-color: var(--tarp); background: var(--tarp-soft); color: var(--tarp); font-weight: 600; }
+.pet-tile-name { overflow-wrap: anywhere; }
+
+/* the preview: the pets' own sprite and CSS, but as a normal inline box instead of the roaming layer */
+.header-pet.pet-preview {
+  position: static; inset: auto; display: block; width: 22px; height: 30px; margin-top: 2px;
+  visibility: visible; pointer-events: none; z-index: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-pet.pet-preview { display: block; }
+  .header-pet.pet-preview * { animation: none !important; }
+}
